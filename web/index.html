@@ -529,7 +529,9 @@ async function files(list,shot){const fs=[...list];for(const f of fs){let im;try
     await commit(await render(im,(im.width-w)/2,(im.height-h)/2,w,h,false,d),d,imported?fs.length===1:"shot")}catch(e){loi(e);toast(tr("fail"))}finally{im?.close()}}}
 
 /* ---------- Xem ảnh ---------- */
-function show(p,b=null){cur=p;base=b;$("pv").src=url(p);$("vT").textContent=p.nt?tr("noTime"):p.ts?`${day(new Date(p.ts))} ${clock(new Date(p.ts))}`:p.name.slice(7,22).replace(/(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d).*/,"$3/$2/$1 $4:$5");$("vnW").hidden=!b;$("vNote").value=b?b.d.note:"";arm(false);if(!$("dView").open)$("dView").showModal()}
+/* Hiện ảnh nhỏ ngay, giải mã xong ảnh gốc thì thay vào đúng kích thước đó */
+function pvSet(p){const e=$("pv"),fit=()=>{const w=e.naturalWidth,h=e.naturalHeight;if(w){const k=Math.min((e.parentNode.clientWidth-36||innerWidth-36)/w,innerHeight*.62/h);e.style.width=w*k+"px"}};e.style.width="";e.onload=fit;if(!p.th){e.src=url(p);return}e.src=urlT(p);const i=new Image;i.src=url(p);i.decode().catch(()=>{}).then(()=>{if(cur===p&&$("dView").open)e.src=url(p)})}
+function show(p,b=null){cur=p;base=b;pvSet(p);$("vT").textContent=p.nt?tr("noTime"):p.ts?`${day(new Date(p.ts))} ${clock(new Date(p.ts))}`:p.name.slice(7,22).replace(/(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d).*/,"$3/$2/$1 $4:$5");$("vnW").hidden=!b;$("vNote").value=b?b.d.note:"";arm(false);if(!$("dView").open)$("dView").showModal()}
 let armed=false;function arm(v){armed=v;$("vDel").textContent=tr(v?"del2":"del")}
 $("vNote").onchange=async()=>{if(!base)return;const b=base,p=cur;b.d.note=$("vNote").value.trim();const r=await render(b.raw,0,0,b.raw.width,b.raw.height,false,b.d,false);const n={...p,blob:r.blob,th:r.th,url:null,urlT:null,note:b.d.note};if(cur===p){cur=n;$("pv").src=url(n)}await put(n);if(n.uri||st.after==="gal")autoSave(n)};
 $("vDel").onclick=async()=>{if(!armed)return arm(true);const p=cur;mem=mem.filter(x=>x.id!==p.id);grid();$("dView").close();try{await tx("readwrite",s=>s.delete(p.id))}catch{}};
