@@ -26,10 +26,14 @@ mo_lai()
 adb("shell", "am", "start", "-W", "-n", f"{P}/.MainActivity"); time.sleep(12)
 adb("emu", "geo", "fix", "107.98472", "21.53389"); time.sleep(6); anh("1-mo")
 
+CO_Y = None   # kết quả kiểm tra văng, chốt trước khi bài thử cố ý làm văng app
+def chot():
+    global CO_Y; log = adb("logcat", "-d", t=60); CO_Y = bool(re.search(rf"FATAL EXCEPTION.*\n.*Process: {P}", log) or re.search(rf"Fatal signal.*\n?.*{P}", log) or f"ANR in {P}" in log)
+
 def ket_thuc(ma):
-    print("\n".join("VET " + x[:220] for x in adb("logcat", "-b", "crash", "-d", t=60).splitlines()[:60]))
+    print("\n".join("VET " + x[:220] for x in adb("logcat", "-b", "crash", "-d", t=60).splitlines() if "crashpad" not in x))
     log = adb("logcat", "-d", t=60); (A / "logcat.txt").write_text(log, encoding="utf-8")
-    van = re.search(rf"FATAL EXCEPTION.*\n.*Process: {P}", log) or f"ANR in {P}" in log
+    van = CO_Y is None and re.search(rf"FATAL EXCEPTION.*\n.*Process: {P}", log) or CO_Y is None and f"ANR in {P}" in log or CO_Y
     if van: loi.append("ứng dụng văng hoặc treo")
     if loi:
         for d in adb("shell", "dumpsys", "activity", "exit-info", P).splitlines()[:60]: print("LYDO", d[:300])
@@ -158,6 +162,7 @@ def vang_android():
     return r
 
 buoc("báo lỗi: đồng ý và che dữ liệu", bao_loi)
+chot()
 buoc("tự dựng lại khi WebView chết", chet_hien_thi)
 buoc("nhớ vị trí lỗi khi app văng", vang_android); anh("9-baoloi")
 ket_thuc(0)
