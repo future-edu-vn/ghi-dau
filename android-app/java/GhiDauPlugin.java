@@ -23,8 +23,6 @@ import android.print.PrintManager;
 import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.OrientationEventListener;
-import android.webkit.RenderProcessGoneDetail;
-import android.webkit.WebView;
 import androidx.activity.OnBackPressedCallback;
 import androidx.core.content.FileProvider;
 import com.getcapacitor.JSObject;
@@ -32,7 +30,6 @@ import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
-import com.getcapacitor.WebViewListener;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
@@ -57,26 +54,11 @@ public class GhiDauPlugin extends Plugin {
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private OrientationEventListener huong;
     private int gocCu = -1;
-    private static long lanDungLai = 0;
 
     @Override
     public void load() {
         File[] cu = thuMuc().listFiles();
         if (cu != null) for (File f : cu) xoa(f);
-
-        // Máy ít RAM có thể tắt tiến trình hiển thị của WebView. Không xử lý thì Android tắt luôn cả app, nên dựng lại màn hình
-        bridge.addWebViewListener(new WebViewListener() {
-            @Override
-            public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
-                boolean vang = Build.VERSION.SDK_INT >= 26 && d.didCrash();
-                BaoLoi.ghi(getContext(), vang ? "Tiến trình hiển thị của WebView bị văng" : "Hệ thống tắt tiến trình hiển thị của WebView, thường do thiếu bộ nhớ");
-                long gio = System.currentTimeMillis();
-                if (gio - lanDungLai < 15000) return false; // lặp lại liên tục thì để app đóng, tránh vòng lặp
-                lanDungLai = gio;
-                getActivity().runOnUiThread(() -> getActivity().recreate());
-                return true;
-            }
-        });
 
         huong = new OrientationEventListener(getContext()) {
             @Override
