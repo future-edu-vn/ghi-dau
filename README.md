@@ -26,5 +26,6 @@ Tệp `.apk` mới nhất ở mục [Releases](../../releases). Dùng cho Androi
 ## Dành cho người phát triển
 - `web/` toàn bộ ứng dụng. `android-app/` phần đóng gói Android. `tools/` bài thử và ký.
 - Đẩy mã lên `main`: GitHub tự build và bấm thử trên máy ảo.
+- Tự sửa lỗi: quy trình trong [TU-SUA-LOI.md](TU-SUA-LOI.md), mã nhận báo lỗi trong `thu-log/`.
 - Phát hành: sửa `android-app/thay-doi.txt`, rồi bấm Actions > Ghi Dấu > Run workflow.
 - Giấy phép thư viện: `web/lib/GIAY-PHEP.txt`.

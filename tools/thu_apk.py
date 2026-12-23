@@ -127,4 +127,17 @@ def giong(t):
 buoc("đọc chữ tiếng Việt", lambda: giong(js("X();E('toolsB').click();HTMLInputElement.prototype.click=()=>{};document.querySelectorAll('.tl button')[2].click();" + mau + "E('fShot').files=dt.files;E('fShot').dispatchEvent(new Event('change'));await C(()=>E('dCrop').open,'cắt');await D(1500);E('cOk').click();await C(()=>E('dOcr').open,'ocr');await D(1500);E('oL').value='vi';E('oGo').click();await C(()=>E('ot').value,'đọc chữ',150000);return E('ot').value.replace(/\\n+/g,' / ')"))); anh("6-docchu"); js("X();E('toolsB').click();return 1"); time.sleep(1.5); anh("7-congcu"); js("X();E('edit').click();E('styB').click();return 1"); time.sleep(1.5); anh("8-kieuchu"); js("X();E('toolsB').click();E('dTools').close();E('dDoc').showModal();return 1")
 buoc("xuất PDF có mật khẩu", lambda: (js("E('dOcr').close();E('dExp').click();E('eName').value='ThuKhoa';E('ePass').value='abc123';E('ePdf').click();await D(9000);X();return 1"), co(r"ThuKhoa\.pdf"))[1])
 
+def bao_loi():
+    global ws
+    # Thay hàm gửi mạng bằng bản giả: bài thử không gửi gì lên bảng log thật
+    GIA = "window.G=[];window.F0=window.F0||fetch;window.fetch=async(u,o)=>{if(String(u).includes('script.google.com')){G.push(o.body);return new Response(window.TL||'ok')}return F0(u,o)};"
+    js("X();localStorage.removeItem('ghidau.baoloi');localStorage.removeItem('ghidau.loi');" + GIA + "NAT.bao('handled','thu',new TypeError('Lỗi ở 21.53389, a@b.com, '+(GD.st.place||'x')));setTimeout(()=>{throw new Error('Lỗi thử')},0);await C(()=>NAT.coLoi()===2,'ghi lỗi');await NAT.gui();if(G.length)throw new Error('Gửi khi chưa đồng ý');return 1")
+    js("NAT.dongY(true);await C(()=>!NAT.coLoi(),'gửi');const s=G.join();if(/21\\.533|a@b|Móng|Liên Khu/.test(s))throw new Error('Lộ dữ liệu: '+s);const o=JSON.parse(G[0]);if(o.app!=='ghidau'||!/^[0-9a-f]{12}$/.test(o.fingerprint)||!/^1\\.0\\.\\d+$/.test(o.version))throw new Error(G[0]);window.TL='qua nhieu';NAT.bao('handled','thu2',new TypeError('b'));await C(()=>NAT.coLoi()===1,'ghi');await NAT.gui();if(NAT.coLoi()!==1)throw new Error('Xóa khi máy chủ chưa nhận');NAT.dongY(false);if(NAT.coLoi())throw new Error('Không xóa khi từ chối');localStorage.removeItem('ghidau.baoloi');return 1")
+    # Văng thật ở phần Android rồi mở lại
+    adb("shell", "am", "crash", P); time.sleep(4); adb("shell", "input", "keyevent", "4")
+    adb("shell", "am", "force-stop", P); adb("shell", "am", "start", "-W", "-n", f"{P}/.MainActivity"); time.sleep(9)
+    ws = noi(); r = js("const D=t=>new Promise(r=>setTimeout(r,t));for(let i=0;i<20&&!document.getElementById('dLoi').open;i++)await D(500);return JSON.stringify([document.getElementById('dLoi').open,JSON.parse(localStorage.getItem('ghidau.loi')||'[]').map(x=>[x.type,x.where,x.detail.slice(0,70)])])")
+    if not r.startswith("[true") or "android" not in r: raise RuntimeError(r)
+    return r
+buoc("báo lỗi: hỏi đồng ý, che dữ liệu, nhớ lỗi văng", bao_loi); anh("9-baoloi")
 ket_thuc(0)

@@ -151,6 +151,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <h3 class="h3" data-t="about"></h3>
 <p class="note" data-t="a1"></p><p class="note" data-t="a2"></p>
 <p class="note nat" data-t="autoPN"></p>
+<label class="sw nat"><span data-t="erS"></span><input type="checkbox" id="erS"></label><p class="note nat" data-t="erN"></p>
 <p class="note nat" id="ver"></p><a class="go nat" id="upd" hidden target="_blank" rel="noopener" style="display:grid;place-items:center;min-height:44px;border-radius:12px;text-decoration:none" href="https://github.com/future-edu-vn/ghi-dau/releases/latest"></a>
 </div></dialog>
 <dialog id="dAlbum" class="full"><div class="head"><h2 data-t="album"></h2><button data-x data-a="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="body">
@@ -170,6 +171,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <button class="go" id="rGo" data-t="rGo"></button></div></dialog>
 <dialog id="dPdf" class="full"><div class="head"><h2 id="pdfT"></h2><button data-x data-a="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="body">
 <div class="row"><button class="go" id="pSave" data-t="pSave"></button><button class="alt" id="pShare" data-t="share"></button><button class="alt nat" id="pPrint" data-t="print"></button></div><div id="pages"></div></div></dialog>
+<dialog id="dLoi"><div class="head"><h2 data-t="erT"></h2></div><div class="body"><p style="margin:0" data-t="erM"></p><p class="note" data-t="erN"></p><div class="row"><button class="alt" id="erK" data-t="erNo"></button><button class="go" id="erC" data-t="erYes"></button></div></div></dialog>
 <div id="toast" popover="manual" role="status"></div>
 
 <script>
@@ -295,6 +297,12 @@ origN:["Mỗi lần chụp có 2 ảnh: một có dấu, một không.","Each sh
 fnP:["Chữ đầu tên tệp","File name starts with","文件名前缀","파일 이름 앞부분","ファイル名の先頭","คำนำหน้าชื่อไฟล์","Awalan nama file","Inicio del nombre de archivo"],
 fnJ:["Thêm tên công việc vào tên tệp","Add job name to file name","文件名加入工作名称","파일 이름에 작업명 추가","ファイル名に作業名を追加","เพิ่มชื่องานในชื่อไฟล์","Tambahkan nama pekerjaan","Añadir el nombre del trabajo"],
 fnL:["Thêm địa điểm vào tên tệp","Add place to file name","文件名加入地点","파일 이름에 장소 추가","ファイル名に場所を追加","เพิ่มสถานที่ในชื่อไฟล์","Tambahkan tempat","Añadir el lugar"],
+erT:["Ghi Dấu vừa gặp lỗi","Ghi Dấu ran into a problem","Ghi Dấu 遇到了问题","Ghi Dấu에 문제가 발생했습니다","Ghi Dấuで問題が発生しました","Ghi Dấu พบข้อผิดพลาด","Ghi Dấu mengalami masalah","Ghi Dấu tuvo un problema"],
+erM:["Bạn có đồng ý gửi báo lỗi này và các lỗi sau để sửa ở bản tới không?","Send this and future error reports so they can be fixed in the next version?","是否发送此错误及今后的错误报告，以便在下个版本修复？","다음 버전에서 고칠 수 있도록 이 오류와 이후 오류 보고를 보내시겠습니까?","次の版で修正できるよう、今回と今後のエラー報告を送信しますか？","ส่งรายงานข้อผิดพลาดนี้และครั้งต่อไปเพื่อแก้ไขในเวอร์ชันหน้าหรือไม่","Kirim laporan kesalahan ini dan berikutnya agar diperbaiki di versi mendatang?","¿Enviar este y los próximos informes de error para corregirlos en la siguiente versión?"],
+erN:["Chỉ gồm nội dung lỗi, đời máy, phiên bản Android và ứng dụng. Không gửi ảnh, vị trí, tài liệu hay chữ bạn nhập.","Includes only the error, phone model, Android and app versions. No photos, location, documents or text you typed.","仅包含错误内容、手机型号、Android 和应用版本。不发送照片、位置、文档或您输入的文字。","오류 내용, 기기 모델, Android 및 앱 버전만 포함합니다. 사진, 위치, 문서, 입력한 글은 보내지 않습니다.","エラー内容、機種、Androidとアプリの版だけを含みます。写真、位置、書類、入力した文字は送りません。","มีเฉพาะข้อผิดพลาด รุ่นเครื่อง เวอร์ชัน Android และแอป ไม่ส่งภาพ ตำแหน่ง เอกสาร หรือข้อความที่พิมพ์","Hanya berisi kesalahan, model ponsel, versi Android dan aplikasi. Tanpa foto, lokasi, dokumen, atau teks Anda.","Solo incluye el error, el modelo, y las versiones de Android y de la app. Sin fotos, ubicación, documentos ni texto escrito."],
+erYes:["Đồng ý gửi","Send reports","同意发送","보내기","送信する","ตกลงส่ง","Kirim","Enviar"],
+erNo:["Không gửi","Don't send","不发送","보내지 않기","送信しない","ไม่ส่ง","Jangan kirim","No enviar"],
+erS:["Tự gửi báo lỗi","Send error reports","自动发送错误报告","오류 보고 자동 전송","エラー報告を自動送信","ส่งรายงานข้อผิดพลาดอัตโนมัติ","Kirim laporan kesalahan","Enviar informes de error"],
 autoP:["Tự điền địa chỉ theo vị trí","Fill in address from location","根据位置自动填写地址","위치로 주소 자동 입력","位置から住所を自動入力","กรอกที่อยู่จากตำแหน่งอัตโนมัติ","Isi alamat otomatis dari lokasi","Rellenar dirección según la ubicación"],
 autoPN:["Dùng dịch vụ địa chỉ của Android, có thể gửi tọa độ tới nhà cung cấp dịch vụ đó. Tắt đi nếu muốn tự nhập.","Uses Android's address service, which may send coordinates to its provider. Turn off to type it yourself.","使用 Android 地址服务，可能会向其提供商发送坐标。关闭后可自行填写。","Android 주소 서비스를 사용하며 제공업체로 좌표가 전송될 수 있습니다. 직접 입력하려면 끄세요.","Androidの住所サービスを使用し、座標が提供元に送信されることがあります。自分で入力する場合はオフにしてください。","ใช้บริการที่อยู่ของ Android ซึ่งอาจส่งพิกัดไปยังผู้ให้บริการ ปิดหากต้องการพิมพ์เอง","Memakai layanan alamat Android yang dapat mengirim koordinat ke penyedianya. Matikan untuk mengetik sendiri.","Usa el servicio de direcciones de Android, que puede enviar las coordenadas a su proveedor. Desactívelo para escribirla."],
 oTilt:["Xoay dấu theo hướng cầm máy","Rotate stamp with the phone","水印随手机方向旋转","휴대폰 방향에 맞춰 스탬프 회전","端末の向きに合わせて回転","หมุนตราตามทิศทางเครื่อง","Putar cap sesuai arah ponsel","Girar el sello con el teléfono"],
@@ -305,7 +313,7 @@ ver:["Phiên bản","Version","版本","버전","バージョン","เวอร�
 upd:["Tải bản mới","Download new version","下载新版本","새 버전 다운로드","新しい版をダウンロード","ดาวน์โหลดเวอร์ชันใหม่","Unduh versi baru","Descargar la nueva versión"],
 noTime:["Không rõ giờ chụp","Capture time unknown","拍摄时间未知","촬영 시간 알 수 없음","撮影日時不明","ไม่ทราบเวลาถ่าย","Waktu foto tidak diketahui","Hora de captura desconocida"]
 };
-const NAT=window.NAT||null;
+const NAT=window.NAT||null,loi=(e,w="app")=>NAT?.bao("handled",w,e);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const sys=(navigator.language||"vi").slice(0,2);
 const st=Object.assign({lang:LK.includes(sys)?sys:"en",slang:"",tpl:"basic",pos:"bl",sDate:true,sPlace:true,sGps:true,job:"",by:"",place:"",note:"",check:"in",stage:"before",logo:"",places:[],rTitle:"",rBy:"",rSum:"",rPer:2,font:0,scale:100,ink:"#ffffff",acc:"#d4291c",shade:true,ls:100,lo:100,ratio:"3:4",ql:3,timer:0,filt:0,oGrid:false,oMir:true,oSnd:false,oOrig:false,fnP:"GhiDau",fnJ:false,fnL:false,autoP:true,oTilt:true,autoS:true,folder:"GhiDau"},store.get("ghidau.v1",{}));
@@ -451,7 +459,7 @@ async function commit(res,d,open=true){const now=Date.now()*100+(seq++%100),p={i
   if(st.oOrig){const b=await new Promise(r=>res.raw.toBlob(r,"image/jpeg",QL[st.ql][1]));if(b)await put({id:now-1,name:p.name.replace(/\.jpg$/,"_goc.jpg"),blob:b,nt:p.nt,note:p.note,ts:p.ts})}
   await put(p);if(open)show(p,{raw:res.raw,d});autoSave(p);if(st.oOrig){const g=mem.find(x=>x.id===p.id-1);g&&autoSave(g)}}
 /* Lưu thẳng vào thư viện; khi sửa ghi chú thì thay bản vừa lưu */
-let asQ=Promise.resolve();const autoSave=p=>{if(!NAT||!st.autoS)return;asQ=asQ.then(async()=>{const o=mem.find(x=>x.id===p.id);if(!o)return;const u=await NAT.save(p.blob,p.name,st.folder,o.uri);const q=mem.find(x=>x.id===p.id);if(q){q.uri=u;if(cur?.id===p.id)cur.uri=u;tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}}).catch(()=>toast(tr("fail")))};
+let asQ=Promise.resolve();const autoSave=p=>{if(!NAT||!st.autoS)return;asQ=asQ.then(async()=>{const o=mem.find(x=>x.id===p.id);if(!o)return;const u=await NAT.save(p.blob,p.name,st.folder,o.uri);const q=mem.find(x=>x.id===p.id);if(q){q.uri=u;if(cur?.id===p.id)cur.uri=u;tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}}).catch(e=>{loi(e);toast(tr("fail"))})};
 /* Tiếng chụp tạo bằng âm thanh ngắn, không cần tệp */
 let ac=null;function click(){if(!st.oSnd)return;try{ac||=new AudioContext;ac.resume();for(const t of[0,.07]){const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.03,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3*.5;n.buffer=b;n.connect(ac.destination);n.start(ac.currentTime+t)}}catch{}}
 let cd=0;function countdown(n){return new Promise(ok=>{const e=$("count");e.hidden=false;const end=v=>{clearInterval(cd);cd=0;e.hidden=true;countdown.stop=null;ok(v)};countdown.stop=()=>end(false);e.textContent=n;cd=setInterval(()=>{--n?e.textContent=n:end(true)},1000)})}
@@ -462,7 +470,7 @@ async function shoot(){
   await commit(await render(V,(vw-w)/2,(vh-h)/2,w,h,facing==="user"&&st.oMir,d,true,tiltNow()),d)}
 async function files(list,shot){const fs=[...list];for(const f of fs){let im;try{im=await createImageBitmap(f);const x=await exif(f),old=x.t&&Date.now()-x.t>6e5,imported=!shot||!!old;
     const d={t:x.t||(shot?new Date:null),gps:x.gps||(imported?null:gps),imported,note:st.note};let w=im.width,h=im.height;if(!imported){const[a,b]=st.ratio.split(":").map(Number),q=w>h?Math.max(a,b)/Math.min(a,b):Math.min(a,b)/Math.max(a,b);if(w/h>q*1.01)w=h*q;else if(w/h<q/1.01)h=w/q}
-    await commit(await render(im,(im.width-w)/2,(im.height-h)/2,w,h,false,d),d,fs.length===1)}catch{toast(tr("fail"))}finally{im?.close()}}}
+    await commit(await render(im,(im.width-w)/2,(im.height-h)/2,w,h,false,d),d,fs.length===1)}catch(e){loi(e);toast(tr("fail"))}finally{im?.close()}}}
 
 /* ---------- Xem ảnh ---------- */
 function show(p,b=null){cur=p;base=b;$("pv").src=url(p);$("vT").textContent=p.nt?tr("noTime"):p.ts?`${day(new Date(p.ts))} ${clock(new Date(p.ts))}`:p.name.slice(7,22).replace(/(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d).*/,"$3/$2/$1 $4:$5");$("vnW").hidden=!b;$("vNote").value=b?b.d.note:"";arm(false);if(!$("dView").open)$("dView").showModal()}
@@ -470,8 +478,8 @@ let armed=false;function arm(v){armed=v;$("vDel").textContent=tr(v?"del2":"del")
 $("vNote").onchange=async()=>{if(!base)return;const b=base,p=cur;b.d.note=$("vNote").value.trim();const r=await render(b.raw,0,0,b.raw.width,b.raw.height,false,b.d,false);const n={...p,blob:r.blob,url:null,note:b.d.note};if(cur===p){cur=n;$("pv").src=url(n)}await put(n);autoSave(n)};
 $("vDel").onclick=async()=>{if(!armed)return arm(true);const p=cur;mem=mem.filter(x=>x.id!==p.id);grid();$("dView").close();try{await tx("readwrite",s=>s.delete(p.id))}catch{}};
 let dl=null;const dlReady=Promise.resolve(window.claude?.use?.("downloads")).then(d=>dl=d).catch(()=>{});
-async function saveFile(blob,name){try{if(NAT){await NAT.save(blob,name,st.folder);return toast(tr("saved"))}if(window.claude?.use){if(!dl)await Promise.race([dlReady,new Promise(r=>setTimeout(r,4000))]);if(!dl)throw 0;await dl.save({filename:name,data:blob})}else{const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}toast(tr("saved"))}catch{toast(tr("fail"))}}
-async function shareFile(blob,name){try{if(NAT)return await NAT.share(blob,name);await navigator.share({files:[new File([blob],name,{type:blob.type})]})}catch(e){if(e?.name!=="AbortError")toast(tr("fail"))}}
+async function saveFile(blob,name){try{if(NAT){await NAT.save(blob,name,st.folder);return toast(tr("saved"))}if(window.claude?.use){if(!dl)await Promise.race([dlReady,new Promise(r=>setTimeout(r,4000))]);if(!dl)throw 0;await dl.save({filename:name,data:blob})}else{const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}toast(tr("saved"))}catch(e){loi(e);toast(tr("fail"))}}
+async function shareFile(blob,name){try{if(NAT)return await NAT.share(blob,name);await navigator.share({files:[new File([blob],name,{type:blob.type})]})}catch(e){if(e?.name!=="AbortError")loi(e),toast(tr("fail"))}}
 $("vSave").onclick=()=>saveFile(cur.blob,cur.name);
 $("vShare").onclick=()=>shareFile(cur.blob,cur.name);
 let canShare=false;try{canShare=!!NAT||!window.claude?.use&&navigator.canShare?.({files:[new File(["x"],"x.jpg",{type:"image/jpeg"})]})}catch{}$("vShare").hidden=$("pShare").hidden=!canShare;
@@ -520,8 +528,8 @@ $("rAll").onclick=()=>{sel=sel.length?[]:[...mem].reverse().map(p=>p.id);repUI()
 $("rGo").onclick=async()=>{if(making||!sel.length)return;making=true;const g=$("rGo");try{const by=new Map(mem.map(p=>[p.id,p])),r=await pdfPages(sel.map(i=>by.get(i)),i=>g.textContent=`${tr("rBusy")} ${i}/${sel.length}`);
     const n=new Date,z=v=>String(v).padStart(2,"0");pdf={blob:await pdfFile(r),name:`GhiDau_BaoCao_${n.getFullYear()}${z(n.getMonth()+1)}${z(n.getDate())}_${z(n.getHours())}${z(n.getMinutes())}.pdf`};
     document.querySelectorAll("#pages img").forEach(i=>URL.revokeObjectURL(i.src));$("pages").replaceChildren(...r.jpgs.map((b,i)=>{const m=new Image;m.src=URL.createObjectURL(b);m.alt=`${tr("rPage")} ${i+1}`;return m}));
-    $("pdfT").textContent=`${tr("rPage")}: ${r.jpgs.length}, ${(pdf.blob.size/1048576).toFixed(1)} MB`;$("dPdf").showModal()}catch{toast(tr("fail"))}making=false;g.textContent=tr("rGo")};
-$("pSave").onclick=()=>saveFile(pdf.blob,pdf.name);$("pShare").onclick=()=>shareFile(pdf.blob,pdf.name);$("pPrint").onclick=()=>NAT.print(pdf.blob,pdf.name).catch(()=>toast(tr("fail")));
+    $("pdfT").textContent=`${tr("rPage")}: ${r.jpgs.length}, ${(pdf.blob.size/1048576).toFixed(1)} MB`;$("dPdf").showModal()}catch(e){loi(e);toast(tr("fail"))}making=false;g.textContent=tr("rGo")};
+$("pSave").onclick=()=>saveFile(pdf.blob,pdf.name);$("pShare").onclick=()=>shareFile(pdf.blob,pdf.name);$("pPrint").onclick=()=>NAT.print(pdf.blob,pdf.name).catch(e=>{loi(e);toast(tr("fail"))});
 
 /* ---------- Vị trí ---------- */
 function locate(quiet){if(!navigator.geolocation)return quiet||toast(tr("gpsNo"));navigator.geolocation.getCurrentPosition(p=>{gps={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};$("gps").classList.add("on");draw();addr();quiet||toast(tr("gpsOk"));store.set("ghidau.gps",1)},()=>{gps=null;$("gps").classList.remove("on");draw();quiet||toast(tr("gpsNo"))},{enableHighAccuracy:true,timeout:12000,maximumAge:15000})}
@@ -560,17 +568,22 @@ $("styB").onclick=()=>{$("dEdit").close();$("dSty").showModal();setUI();styDraw(
 $("edit").onclick=()=>$("dEdit").showModal();$("set").onclick=()=>{setUI();$("dSet").showModal()};$("album").onclick=()=>$("dAlbum").showModal();
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-x]"))d.close()}));
 $("dView").addEventListener("close",()=>{base=null});
-let busy=false;$("shot").onclick=async()=>{if(countdown.stop)return countdown.stop();if(busy)return;busy=true;try{await shoot()}catch{toast(tr("fail"))}busy=false};
+let busy=false;$("shot").onclick=async()=>{if(countdown.stop)return countdown.stop();if(busy)return;busy=true;try{await shoot()}catch(e){loi(e);toast(tr("fail"))}busy=false};
 $("flip").onclick=()=>{facing=facing==="user"?"environment":"user";live().catch(()=>{off();toast(tr("fail"))})};
-$("torch").onclick=async()=>{try{await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:!torch}]});torch=!torch;$("torch").classList.toggle("on",torch)}catch{toast(tr("fail"))}};
+$("torch").onclick=async()=>{try{await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:!torch}]});torch=!torch;$("torch").classList.toggle("on",torch)}catch(e){loi(e);toast(tr("fail"))}};
 $("zoom").onclick=e=>e.target.dataset.z&&setZoom(+e.target.dataset.z);$("gps").onclick=()=>locate();
 $("cam").onchange=async e=>{await files(e.target.files,true);e.target.value=""};$("imp").onclick=()=>$("pick").click();$("pick").onchange=async e=>{await files(e.target.files,false);e.target.value=""};
 const loadLogo=()=>{if(!st.logo){logo=null;return draw()}const i=new Image;i.onload=()=>{logo=i;draw()};i.src=st.logo};
 $("logoB").onclick=()=>$("logoIn").click();$("logoX").onclick=()=>{st.logo="";keep();ui();loadLogo()};
-$("logoIn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const u=URL.createObjectURL(f),i=new Image;i.src=u;await i.decode();const k=Math.min(1,500/Math.max(i.width||500,i.height||500)),c=document.createElement("canvas");c.width=(i.width||500)*k;c.height=(i.height||500)*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);st.logo=c.toDataURL("image/png");keep();ui();loadLogo()}catch{toast(tr("fail"))}};
+$("logoIn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const u=URL.createObjectURL(f),i=new Image;i.src=u;await i.decode();const k=Math.min(1,500/Math.max(i.width||500,i.height||500)),c=document.createElement("canvas");c.width=(i.width||500)*k;c.height=(i.height||500)*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);st.logo=c.toDataURL("image/png");keep();ui();loadLogo()}catch(e){loi(e);toast(tr("fail"))}};
 ui();places();loadLogo();ro.observe($("view"));setInterval(draw,1000);fontReady().then(draw);
 document.querySelectorAll(".nat").forEach(e=>{if(!NAT)e.hidden=true});
 /* Nút Quay lại của Android: đóng bảng đang mở trên cùng, hết bảng thì ra màn hình chính */
+if(NAT){$("erS").checked=NAT.dongY()==="co";$("erS").onchange=()=>NAT.dongY($("erS").checked);
+  $("erC").onclick=()=>{NAT.dongY(true);$("erS").checked=true;$("dLoi").close()};$("erK").onclick=()=>{NAT.dongY(false);$("erS").checked=false;$("dLoi").close()};
+  /* Hỏi một lần, chỉ khi đã có lỗi và không có bảng nào đang mở */
+  const hoi=()=>{if(!NAT.dongY()&&NAT.coLoi()&&!document.querySelector("dialog[open]")&&!document.hidden)$("dLoi").showModal()};
+  NAT.khoiDong().catch(()=>{}).finally(()=>{setTimeout(hoi,4000);setInterval(()=>{hoi();NAT.gui()},60000)})}
 window.gdBack=()=>{if(countdown.stop){countdown.stop();return true}const d=[...document.querySelectorAll("dialog[open]")];if(!d.length)return false;(gdTop.filter(x=>x.open).at(-1)||d.at(-1)).close();return true};
 const gdTop=[],sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){const i=gdTop.indexOf(this);if(i>=0)gdTop.splice(i,1);gdTop.push(this);return sm.call(this)};
 if(NAT){$("ver").textContent=`${tr("ver")} 1.0.${NAT.info.build}`;live().catch(off).finally(()=>locate(true));

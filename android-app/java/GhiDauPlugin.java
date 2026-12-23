@@ -296,6 +296,17 @@ public class GhiDauPlugin extends Plugin {
         });
     }
 
+    @PluginMethod
+    public void loi(PluginCall call) {
+        io.execute(() -> {
+            JSObject j = new JSObject();
+            j.put("may", Build.MANUFACTURER + " " + Build.MODEL);
+            j.put("os", "Android " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")");
+            j.put("ds", BaoLoi.lay(getContext()).toString());
+            call.resolve(j);
+        });
+    }
+
     /** Tra địa chỉ bằng dịch vụ có sẵn của Android; máy không có dịch vụ này thì trả về rỗng. */
     @PluginMethod
     public void geocode(PluginCall call) {

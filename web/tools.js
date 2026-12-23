@@ -107,7 +107,7 @@ const jpg=(c,q=.88)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(0),"image/jpeg"
 const bytes=async b=>new Uint8Array(await b.arrayBuffer());
 const tick=()=>new Promise(r=>setTimeout(r,20));
 const cover=t=>{const e=$("cover");if(t){e.textContent=t;try{e.showPopover()}catch{}}else try{e.hidePopover()}catch{}};
-const work=async f=>{cover(tr("busy"));await tick();try{return await f()}catch(e){console.warn(e);toast(typeof e==="string"?tr(e):tr("fail"))}finally{cover()}};
+const work=async f=>{cover(tr("busy"));await tick();try{return await f()}catch(e){console.warn(e);window.NAT?.bao("handled","tools "+mode,e);toast(typeof e==="string"?tr(e):tr("fail"))}finally{cover()}};
 const libs={},lib=u=>libs[u]||=new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>{delete libs[u];no(new Error(u))};document.head.append(s)});
 const loadImg=async b=>createImageBitmap(b);
 

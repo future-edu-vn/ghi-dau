@@ -3,6 +3,7 @@
 Cập nhật: 23/12/2026
 
 - **Không thu thập:** ứng dụng không có tài khoản, quảng cáo hay thống kê. Nhà phát triển không nhận ảnh, vị trí, tài liệu hay nội dung bạn nhập.
+- **Báo lỗi, chỉ khi bạn đồng ý:** gồm nội dung lỗi, vị trí lỗi trong mã, đời máy, phiên bản Android, WebView và ứng dụng. Báo lỗi gửi tới một Google Sheet của nhà phát triển và chỉ dùng để sửa lỗi. Đổi lại được trong Cài đặt.
 - **Lưu trên máy:** ảnh, tài liệu, chữ ký, cài đặt nằm trong điện thoại của bạn. Gỡ ứng dụng sẽ xóa phần lưu bên trong ứng dụng; ảnh đã lưu vào thư viện vẫn còn.
 - **Camera:** dùng để chụp ảnh, quét tài liệu và mã QR.
 - **Vị trí:** dùng để in tọa độ và địa chỉ lên ảnh.
