@@ -68,6 +68,8 @@ import org.json.JSONObject;
 public class GhiDauPlugin extends Plugin implements LocationListener {
 
     private final ExecutorService io = Executors.newSingleThreadExecutor();
+    private final ExecutorService tieng = Executors.newSingleThreadExecutor();
+    private final NenAm nenAm = new NenAm();
     private final ExecutorService khoa = Executors.newSingleThreadExecutor();
     private OrientationEventListener huong;
     private int gocCu = -1;
@@ -130,6 +132,8 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
         thoiVT();
         io.shutdown();
         khoa.shutdown();
+        tieng.execute(nenAm::tat);
+        tieng.shutdown();
     }
 
     private File thuMuc() {
@@ -203,6 +207,22 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
                 call.resolve(j);
             } catch (Exception e) {
                 call.reject("Không đọc được tệp tạm", e);
+            }
+        });
+    }
+
+    /** Nén âm thanh của video. bat: mở bộ nén; data: PCM 16 bit; het: gói cuối. */
+    @PluginMethod
+    public void am(PluginCall call) {
+        tieng.execute(() -> {
+            try {
+                if (Boolean.TRUE.equals(call.getBoolean("bat"))) {
+                    nenAm.bat(call.getInt("tanSo", 48000), call.getInt("kenh", 1));
+                    call.resolve();
+                } else call.resolve(nenAm.nen(Base64.decode(call.getString("data", ""), Base64.DEFAULT), Boolean.TRUE.equals(call.getBoolean("het"))));
+            } catch (Exception e) {
+                nenAm.tat();
+                call.reject("Không nén được âm thanh", e);
             }
         });
     }
