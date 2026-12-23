@@ -57,9 +57,13 @@ video{object-fit:cover}#frz{object-fit:contain;background:#241212}#bay{position:
 </header>
 <main class="view" id="view"><div class="box" id="box"><canvas id="scene"></canvas><video id="video" playsinline muted hidden></video><canvas id="over"></canvas><img id="frz" alt="" hidden></div>
 <div class="ov" id="ov"><p class="hint" id="hint" style="margin:0"></p>
-<div class="qk"><button id="qS"></button><button id="qR"></button><button id="qT"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span></span></button><button id="qG"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/></svg></button><button id="qF"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><circle cx="8.500" cy="15" r="5"/><circle cx="15.500" cy="15" r="5"/></svg><span></span></button></div><div id="count" hidden></div>
+<div class="qk"><button id="qS"></button><button id="qR"></button><button id="qT"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span></span></button><button id="qG"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/></svg></button><button id="qF"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><circle cx="8.500" cy="15" r="5"/><circle cx="15.500" cy="15" r="5"/></svg><span></span></button></div><div id="count" hidden></div><div id="vT0" role="timer" hidden></div>
 <div class="zoom" id="zoom" hidden><button data-z="3">3×</button><button data-z="2">2×</button><button data-z="1" aria-pressed="true">1×</button></div></div></main>
 <style>
+.tr{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}.mo{display:flex;margin:10px 0 4px 12px;background:var(--soft);border-radius:22px}.mo button{display:flex;align-items:center;gap:6px;border-radius:22px;padding:0 11px;font-size:15px;font-weight:600}.mo svg.i{margin:0;width:22px;height:22px}.mo button:not([aria-pressed=true]) span{display:none}.mo [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.vid #shot svg{display:none}.vid #shot{display:grid;place-items:center}.vid #shot::after{content:"";width:34px;height:34px;border-radius:50%;background:#fff;margin:auto;transition:.15s}.quay #shot::after{border-radius:7px;width:28px;height:28px}.quay .top,.quay .tr,.quay .side,.quay .qk{opacity:.3;pointer-events:none}
+#vT0{position:absolute;top:12px;left:0;right:0;margin:auto;width:fit-content;background:var(--red);color:#fff;border-radius:18px;padding:5px 14px;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}.quay .qk{display:none}
+.grid .vd{position:relative}.grid .vd i{position:absolute;left:5px;bottom:5px;background:#241212c8;color:#fff;border-radius:9px;padding:1px 7px;font-style:normal;font-size:12px;font-weight:600}#vv{display:block;width:100%;max-height:62vh;background:#000;border-radius:6px}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 4px;scrollbar-width:none}
 .tabs button{flex:none;background:var(--soft);padding:0 16px;font-weight:500;font-size:15px}
 .tabs [aria-pressed=true],.seg [aria-pressed=true]{background:var(--red);color:#fff}
@@ -69,7 +73,7 @@ video{object-fit:cover}#frz{object-fit:contain;background:#241212}#bay{position:
 #shot{width:84px;height:84px;border-radius:50%;background:var(--red);color:#fff;box-shadow:inset 0 0 0 5px var(--red),inset 0 0 0 8px #fff;transition:transform .1s;padding:0}
 #shot:active{transform:scale(.93)}#shot svg{width:32px;height:32px}
 </style>
-<nav class="tabs" id="tabs"></nav>
+<div class="tr"><div class="mo"><button id="mA"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg><span data-t="mA"></span></button><button id="mV"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 11 6-4v10l-6-4z"/></svg><span data-t="mV"></span></button></div><nav class="tabs" id="tabs"></nav></div>
 <footer class="bar">
 <button class="side" id="album"><span class="ph" id="thumb"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg></span><span data-t="album"></span></button>
 <button class="side" id="edit"><span class="ph"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></span><span data-t="editS"></span></button>
@@ -144,6 +148,8 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <label class="sw"><span data-t="grid"></span><input type="checkbox" id="oGrid"></label>
 <label class="sw"><span data-t="mirror"></span><input type="checkbox" id="oMir"></label>
 <label class="sw"><span data-t="sound"></span><input type="checkbox" id="oSnd"></label>
+<div class="f"><b class="note" data-t="vq"></b><div class="seg" id="vq"></div></div>
+<label class="sw"><span data-t="oMic"></span><input type="checkbox" id="oMic"></label><p class="note" data-t="vqN"></p>
 <label class="sw nat"><span data-t="oTilt"></span><input type="checkbox" id="oTilt"></label>
 <h3 class="h3" data-t="hSave"></h3>
 <div class="f nat"><b class="note" data-t="afterT"></b><div class="seg" id="after"></div></div>
@@ -162,7 +168,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <dialog id="dAlbum" class="full"><div class="head"><h2 data-t="album"></h2><button data-x data-a="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="body">
 <div class="row"><button class="go" id="rep" data-t="report"></button><button class="alt" id="imp" data-t="imp"></button><button class="alt" id="aSel"></button></div><p class="note" id="empty" data-t="empty"></p><div class="grid" id="grid"></div><div id="aBar" hidden><b id="aN"></b><button class="alt" id="aSh" data-t="share"></button><button class="alt" id="aDel"></button></div></div></dialog>
 <dialog id="dView" class="full"><div class="head"><h2 id="vT"></h2><button data-x data-a="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="body">
-<img id="pv" alt=""><label class="f" id="vnW"><span data-t="note"></span><input id="vNote" maxlength="240"></label>
+<img id="pv" alt=""><video id="vv" controls playsinline hidden></video><label class="f" id="vnW"><span data-t="note"></span><input id="vNote" maxlength="240"></label>
 <div class="row"><button class="go" id="vSave" data-t="save"></button><button class="alt" id="vShare" data-t="share"></button><button class="alt" id="vDel" data-t="del"></button></div>
 <p class="note" id="vK" data-t="kyN" hidden></p><p class="note" id="vH"></p></div></dialog>
 <dialog id="dRep" class="full"><div class="head"><h2 data-t="report"></h2><button data-x data-a="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="body">
@@ -240,6 +246,18 @@ del:["Xóa","Delete","删除","삭제","削除","ลบ","Hapus","Eliminar"],
 del2:["Bấm lần nữa để xóa","Tap again to delete","再次点击以删除","한 번 더 누르면 삭제","もう一度押すと削除","แตะอีกครั้งเพื่อลบ","Ketuk lagi untuk menghapus","Pulse otra vez para eliminar"],
 hold:["Nếu không lưu được, nhấn giữ vào ảnh rồi chọn tải ảnh.","If saving fails, press and hold the photo and choose to download it.","如果无法保存，请长按照片并选择下载。","저장이 안 되면 사진을 길게 눌러 다운로드하세요.","保存できない場合は、写真を長押ししてダウンロードしてください。","หากบันทึกไม่ได้ ให้แตะค้างที่ภาพแล้วเลือกดาวน์โหลด","Jika gagal menyimpan, tekan lama foto lalu pilih unduh.","Si no se guarda, mantenga pulsada la foto y elija descargarla."],
 kyN:["Ảnh có mã xác thực. Zalo, Messenger nén ảnh sẽ làm mất mã, nên hãy gửi dạng tệp hoặc đưa vào báo cáo PDF.", "This photo has an authentication code. Messaging apps that compress photos remove it, so send it as a file or in a PDF report.", "照片带有验证码。会压缩图片的聊天应用会使其丢失，请以文件形式发送或放入 PDF 报告。", "인증 코드가 있는 사진입니다. 메신저가 압축하면 코드가 사라지므로 파일로 보내거나 PDF 보고서에 넣으세요.", "認証コード付きの写真です。圧縮されるとコードが失われるため、ファイルとして送るかPDFレポートに入れてください。", "ภาพมีรหัสยืนยัน แอปแชตที่บีบอัดภาพจะทำให้รหัสหาย ให้ส่งเป็นไฟล์หรือใส่ในรายงาน PDF", "Foto memiliki kode autentikasi. Aplikasi pesan yang mengompres foto akan menghapusnya, jadi kirim sebagai file atau dalam laporan PDF.", "La foto tiene un código de autenticación. Las apps que comprimen fotos lo eliminan; envíela como archivo o en un informe PDF."],
+mA:["Ảnh", "Photo", "照片", "사진", "写真", "ภาพ", "Foto", "Foto"],
+mV:["Video", "Video", "视频", "동영상", "動画", "วิดีโอ", "Video", "Vídeo"],
+vq:["Chất lượng video", "Video quality", "视频质量", "동영상 화질", "動画の画質", "คุณภาพวิดีโอ", "Kualitas video", "Calidad de vídeo"],
+oMic:["Ghi âm thanh khi quay", "Record sound with video", "录像时录音", "동영상 소리 녹음", "動画の音声を録音", "บันทึกเสียงขณะถ่ายวิดีโอ", "Rekam suara saat merekam video", "Grabar sonido con el vídeo"],
+vqN:["Video dài tối đa 10 phút và luôn lưu vào thư viện. 1080p nét hơn nhưng nặng gấp đôi và cần máy khỏe.", "Videos can be up to 10 minutes and are always saved to the gallery. 1080p is sharper but twice as large and needs a fast phone.", "视频最长 10 分钟，始终保存到手机相册。1080p 更清晰，但文件大一倍，需要性能较好的手机。", "동영상은 최대 10분이며 항상 갤러리에 저장됩니다. 1080p는 더 선명하지만 용량이 두 배이고 빠른 휴대폰이 필요합니다.", "動画は最長10分で、常にギャラリーに保存します。1080pは鮮明ですが容量は2倍で、高性能な端末が必要です。", "วิดีโอยาวได้ 10 นาทีและบันทึกลงแกลเลอรีเสมอ 1080p คมกว่าแต่ไฟล์ใหญ่สองเท่าและต้องใช้เครื่องแรง", "Video maksimal 10 menit dan selalu disimpan ke galeri. 1080p lebih tajam, tetapi ukurannya dua kali lipat dan perlu ponsel cepat.", "Los vídeos duran hasta 10 minutos y siempre se guardan en la galería. 1080p es más nítido, pero ocupa el doble y exige un teléfono rápido."],
+koMic:["Chưa có quyền micro. Video quay không có tiếng.", "Microphone not allowed. Recording without sound.", "没有麦克风权限，将无声录制。", "마이크 권한이 없어 소리 없이 녹화합니다.", "マイクが許可されていないため、音声なしで録画します。", "ไม่ได้รับอนุญาตใช้ไมค์ จะบันทึกโดยไม่มีเสียง", "Mikrofon tidak diizinkan. Merekam tanpa suara.", "Sin permiso de micrófono. Se graba sin sonido."],
+koVd:["Máy này chưa hỗ trợ quay video trong ứng dụng.", "This phone can't record video in the app.", "此手机不支持在应用内录像。", "이 휴대폰은 앱에서 동영상 녹화를 지원하지 않습니다.", "この端末ではアプリ内の録画に対応していません。", "เครื่องนี้ไม่รองรับการถ่ายวิดีโอในแอป", "Ponsel ini tidak mendukung perekaman video di aplikasi.", "Este teléfono no puede grabar vídeo en la app."],
+luuV:["Đang lưu video", "Saving video", "正在保存视频", "동영상 저장 중", "動画を保存中", "กำลังบันทึกวิดีโอ", "Menyimpan video", "Guardando vídeo"],
+matV:["Không mở được. Video có thể đã bị xóa khỏi thư viện.", "Can't open it. The video may have been deleted from the gallery.", "无法打开，视频可能已从相册删除。", "열 수 없습니다. 갤러리에서 삭제되었을 수 있습니다.", "開けません。ギャラリーから削除された可能性があります。", "เปิดไม่ได้ วิดีโออาจถูกลบจากแกลเลอรีแล้ว", "Tidak bisa dibuka. Video mungkin sudah dihapus dari galeri.", "No se puede abrir. Quizá se eliminó de la galería."],
+kyV:["Video có mã xác thực. Zalo, Messenger nén video sẽ làm mất mã, nên hãy gửi dạng tệp.", "This video has an authentication code. Messaging apps that compress videos remove it, so send it as a file.", "视频带有验证码。会压缩视频的聊天应用会使其丢失，请以文件形式发送。", "인증 코드가 있는 동영상입니다. 메신저가 압축하면 코드가 사라지므로 파일로 보내세요.", "認証コード付きの動画です。圧縮されるとコードが失われるため、ファイルとして送ってください。", "วิดีโอมีรหัสยืนยัน แอปแชตที่บีบอัดจะทำให้รหัสหาย ให้ส่งเป็นไฟล์", "Video memiliki kode autentikasi. Aplikasi pesan yang mengompresnya akan menghapus kode, jadi kirim sebagai file.", "El vídeo tiene un código de autenticación. Las apps que lo comprimen lo eliminan; envíelo como archivo."],
+g8:["Quay video có dấu", "Record a stamped video", "录制带水印的视频", "스탬프 동영상 찍기", "スタンプ付き動画を撮る", "ถ่ายวิดีโอพร้อมตรา", "Rekam video bercap", "Grabar un vídeo con sello"],
+g8d:["Bấm biểu tượng máy quay cạnh hàng mẫu dấu, rồi bấm nút đỏ để quay và dừng. Giờ trên video chạy theo giây, vị trí tự cập nhật khi bạn di chuyển.", "Tap the camcorder icon next to the stamp styles, then the red button to start and stop. The time runs by the second and the location updates as you move.", "点击水印样式旁的摄像机图标，再点红色按钮开始和停止。时间逐秒走动，移动时位置自动更新。", "스탬프 양식 옆 캠코더 아이콘을 누르고 빨간 버튼으로 시작하고 멈추세요. 시간은 초 단위로 흐르고 이동하면 위치가 바뀝니다.", "スタンプの横のビデオアイコンを押し、赤いボタンで開始と停止をします。時刻は秒単位で進み、移動すると位置も更新されます。", "แตะไอคอนกล้องวิดีโอข้างรูปแบบตรา แล้วแตะปุ่มแดงเพื่อเริ่มและหยุด เวลาเดินเป็นวินาทีและตำแหน่งอัปเดตเมื่อเคลื่อนที่", "Ketuk ikon kamera video di samping gaya cap, lalu tombol merah untuk mulai dan berhenti. Jam berjalan per detik dan lokasi diperbarui saat Anda bergerak.", "Pulse el icono de vídeo junto a los sellos y luego el botón rojo para empezar y parar. La hora avanza por segundos y la ubicación se actualiza al moverse."],
 spot:["Vị trí cụ thể", "Exact spot", "具体位置", "상세 위치", "詳細な場所", "จุดที่แน่นอน", "Titik lokasi", "Punto exacto"],
 spotI:["Vị trí cụ thể (tự nhập, ví dụ: tầng 3)", "Exact spot (typed by you, e.g. floor 3)", "具体位置（自行填写，如 3 楼）", "상세 위치(직접 입력, 예: 3층)", "詳細な場所（手入力、例: 3階）", "จุดที่แน่นอน (พิมพ์เอง เช่น ชั้น 3)", "Titik lokasi (isi sendiri, mis. lantai 3)", "Punto exacto (escrito por usted, p. ej. piso 3)"],
 khoa:["Ngày giờ, tọa độ và địa chỉ do ứng dụng tự ghi, không sửa được. Có thể ẩn địa chỉ hoặc tọa độ khi cần riêng tư.", "Date, time, coordinates and address are recorded by the app and can't be edited. You can hide the address or coordinates for privacy.", "日期、时间、坐标和地址由应用自动记录，不能修改。需要保护隐私时可隐藏地址或坐标。", "날짜, 시간, 좌표, 주소는 앱이 기록하며 수정할 수 없습니다. 개인정보를 위해 주소나 좌표를 숨길 수 있습니다.", "日時、座標、住所はアプリが記録し、編集できません。必要なら住所や座標を非表示にできます。", "วันที่ เวลา พิกัด และที่อยู่แอปบันทึกเอง แก้ไขไม่ได้ ซ่อนที่อยู่หรือพิกัดได้เพื่อความเป็นส่วนตัว", "Tanggal, jam, koordinat, dan alamat dicatat aplikasi dan tidak bisa diubah. Alamat atau koordinat bisa disembunyikan demi privasi.", "La app registra fecha, hora, coordenadas y dirección, y no se pueden editar. Puede ocultar la dirección o las coordenadas por privacidad."],
@@ -364,7 +382,7 @@ noTime:["Không rõ giờ chụp","Capture time unknown","拍摄时间未知","�
 const NAT=window.NAT||null,loi=(e,w="app")=>NAT?.bao("handled",w,e);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const sys=(navigator.language||"vi").slice(0,2);
-const st=Object.assign({lang:LK.includes(sys)?sys:"en",slang:"",tpl:"basic",pos:"bl",sPlace:true,sGps:true,job:"",by:"",place:"",note:"",check:"in",stage:"before",logo:"",places:[],rTitle:"",rBy:"",rSum:"",rPer:2,font:0,scale:100,ink:"#ffffff",acc:"#d4291c",shade:true,ls:100,lo:100,ratio:"3:4",ql:3,timer:0,filt:0,oGrid:false,oMir:true,oSnd:false,oOrig:false,fnP:"GhiDau",fnJ:false,fnL:false,autoP:true,oTilt:true,after:NAT?"gal":"app",folder:"GhiDau"},store.get("ghidau.v1",{}));
+const st=Object.assign({lang:LK.includes(sys)?sys:"en",slang:"",tpl:"basic",pos:"bl",sPlace:true,sGps:true,job:"",by:"",place:"",note:"",check:"in",stage:"before",logo:"",places:[],rTitle:"",rBy:"",rSum:"",rPer:2,font:0,scale:100,ink:"#ffffff",acc:"#d4291c",shade:true,ls:100,lo:100,ratio:"3:4",ql:3,timer:0,filt:0,vq:720,oMic:true,oGrid:false,oMir:true,oSnd:false,oOrig:false,fnP:"GhiDau",fnJ:false,fnL:false,autoP:true,oTilt:true,after:NAT?"gal":"app",folder:"GhiDau"},store.get("ghidau.v1",{}));
 if("autoS"in st){if(!store.get("ghidau.v1",{}).after)st.after=st.autoS?"gal":"ask";delete st.autoS}
 if("size"in st){if(store.get("ghidau.v1",{}).scale==null)st.scale=[80,100,130][st.size]??100;delete st.size}
 delete st.sDate;if(!st.v2){if(st.autoP&&NAT){st.place="";st.places=[]}st.v2=1}
@@ -395,7 +413,7 @@ const muiMay=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"
 let vg=store.get("ghidau.vung",null);const mui=()=>gps?.z||(vg&&Math.abs(now()-vg.t)<432e5?vg.z:muiMay());
 const gmt=(t,z)=>{const m=z?VUNG.lech(z,+t):-t.getTimezoneOffset();if(m==null)return"";const a=Math.abs(m);return `GMT${m<0?"-":"+"}${Math.floor(a/60)}${a%60?":"+String(a%60).padStart(2,"0"):""}`};
 const fmC={},fmt=(t,o,z)=>{const k=sl()+(z||"")+JSON.stringify(o);if(!fmC[k])try{fmC[k]=new Intl.DateTimeFormat(LANG[sl()][1],z?{...o,timeZone:z}:o)}catch{fmC[k]=new Intl.DateTimeFormat(LANG[sl()][1],o)}return fmC[k].format(t)};
-const clock=(t,z)=>fmt(t,{hour:"2-digit",minute:"2-digit",hourCycle:"h23"},z);
+let giay=false;const clock=(t,z)=>fmt(t,{hour:"2-digit",minute:"2-digit",...(giay?{second:"2-digit"}:{}),hourCycle:"h23"},z);
 const day=(t,z)=>fmt(t,{day:"2-digit",month:"2-digit",year:"numeric"},z);
 /* [năm, tháng, ngày, giờ, phút, giây] tại múi giờ z */
 const tach=(t,z)=>{const m=z?VUNG.lech(z,+t):null,d=new Date(+t+(m==null?-t.getTimezoneOffset():m)*6e4);return[d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),d.getUTCHours(),d.getUTCMinutes(),d.getUTCSeconds()]};
@@ -408,7 +426,7 @@ function wrap(c,text,max){const out=[];for(const para of String(text).split("\n"
     if(line&&c.measureText(line+p).width>max){out.push(line.trim());line=p.trimStart()}else line+=p}
   if(line.trim())out.push(line.trim())}return out}
 /* d: {t:Date|null, z: múi giờ, xt: giờ đã đối chiếu, gps, dc: địa chỉ, gia: vị trí giả lập, imported, note, st: thiết lập lúc chụp, logo} */
-function stamp(c,W,H,d){const giu=sx,lg=logo;sx=d.st||st;if("logo"in d)logo=d.logo;try{ve(c,W,H,d)}finally{sx=giu;logo=lg}}
+function stamp(c,W,H,d){const giu=sx,lg=logo,gg=giay;giay=!!d.giay;sx=d.st||st;if("logo"in d)logo=d.logo;try{ve(c,W,H,d)}finally{sx=giu;logo=lg;giay=gg}}
 function ve(c,W,H,d,fit=1){const st=sx;
   const L=sl(),A=st.acc,I=st.ink,OA=onAcc(),u=Math.min(W,H)/100*st.scale/100*FONTS[st.font][1]*fit,again=h=>h>H-pad*2&&fit>.35&&(c.restore(),ve(c,W,H,d,fit*Math.max(.7,Math.min(.95,(H-pad*2)/h))),true),pad=Math.min(W,H)*.04,T=k=>tr(k,L);
   const t=d.t,z=d.z,co=st.sGps?coordText(d.gps):"",note=d.note,noT=!t,mg=t&&!d.imported?gmt(t,z):"",cx=t&&!d.imported&&!d.xt?T("chuaDC"):"";
@@ -439,7 +457,7 @@ function ve(c,W,H,d,fit=1){const st=sx;
     const st2=st.tpl==="check"?st.check:st.tpl==="stage"?st.stage:"";
     if(st2)items.push({x:T(st2),s:4.4,w:700,col:OA,gap:0,pill:1});
     if(st.tpl!=="basic")add(st.tpl==="check"?st.by:st.job,5,700,I,1.6);
-    if(t){add(clock(t,z),st.tpl==="stage"?7:13,700,I,.6);add(`${week(t,z)}, ${day(t,z)}${mg?` (${mg})`:""}`,4.3,600,I,1.2);add(cx,3.4,500,I,.8)}else if(noT)add(T("noTime"),4.3,600,I,1.2);
+    if(t){add(clock(t,z),st.tpl==="stage"?7:giay?11:13,700,I,.6);add(`${week(t,z)}, ${day(t,z)}${mg?` (${mg})`:""}`,4.3,600,I,1.2);add(cx,3.4,500,I,.8)}else if(noT)add(T("noTime"),4.3,600,I,1.2);
     if(st.tpl==="basic")add(st.job,4.3,600,I,1);
     add(cu,3.8,600,I,1.2);add(pl,3.8,500,I,1.2);add(co,3.4,500,I,1);add(note,3.8,500,I,1.2);add(badge,3.8,700,I,1.2);
     let h=0,w=0;for(const i of items){c.font=font(i.s,i.w);i.wd=c.measureText(i.x).width+(i.pill?4*u:0);w=Math.max(w,i.wd);i.h=(i.pill?i.s*1.75:i.s*1.22)*u;h+=i.h+i.gap*u}
@@ -472,18 +490,18 @@ function scene(){const e=$("scene"),W=e.width,H=e.height,c=e.getContext("2d");
 
 /* ---------- Khung ngắm ---------- */
 let tilt=0;const tiltNow=()=>NAT&&st.oTilt?tilt:0;addEventListener("ghidauhuong",e=>{tilt=+e.goc||0;draw()});
-let stream=null,facing="environment",zoom=1,noLive=false,torch=false;
+let vid=false,stream=null,facing="environment",zoom=1,noLive=false,torch=false;
 const V=$("video");
 const ro=new ResizeObserver(layout);
 function layout(){const a=$("view"),ap=$("app"),cs=getComputedStyle(ap),aw=a.clientWidth,ah=ap.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-document.querySelector(".top").offsetHeight-$("tabs").offsetHeight-108;if(!aw||ah<60)return;const land=innerWidth>innerHeight&&innerHeight<560,q0=st.ratio.split(":"),r0=q0[0]/q0[1],R=land?1/r0:r0;let w=aw,h=w/R;if(h>ah){h=ah;w=h*R}
   const b=$("box");b.style.width=w+"px";b.style.height=h+"px";$("ov").style.width=w+"px";$("ov").style.height=h+"px";a.style.height=h+"px";$("ov").classList.toggle("thap",h<212);const p=Math.min(devicePixelRatio||1,2.5);for(const i of["scene","over"]){$(i).width=w*p;$(i).height=h*p}scene();draw()}
-function draw(){const o=$("over"),c=o.getContext("2d");c.clearRect(0,0,o.width,o.height);const g=stream?tiltNow():0,sw=g%180,OW=sw?o.height:o.width,OH=sw?o.width:o.height;c.save();c.translate(o.width/2,o.height/2);c.rotate(-g*Math.PI/180);c.translate(-OW/2,-OH/2);stamp(c,OW,OH,luc());c.restore();if(st.oGrid){const W=o.width,H=o.height;c.strokeStyle="#ffffffa0";c.lineWidth=devicePixelRatio||1;c.beginPath();for(const f of[1/3,2/3]){c.moveTo(W*f,0);c.lineTo(W*f,H);c.moveTo(0,H*f);c.lineTo(W,H*f)}c.stroke()}if($("dSty").open)styDraw()}
+function draw(){const o=$("over"),c=o.getContext("2d");c.clearRect(0,0,o.width,o.height);const g=stream?tiltNow():0,sw=g%180,OW=sw?o.height:o.width,OH=sw?o.width:o.height;c.save();c.translate(o.width/2,o.height/2);c.rotate(-g*Math.PI/180);c.translate(-OW/2,-OH/2);stamp(c,OW,OH,{...luc(),giay:vid});c.restore();if(st.oGrid){const W=o.width,H=o.height;c.strokeStyle="#ffffffa0";c.lineWidth=devicePixelRatio||1;c.beginPath();for(const f of[1/3,2/3]){c.moveTo(W*f,0);c.lineTo(W*f,H);c.moveTo(0,H*f);c.lineTo(W,H*f)}c.stroke()}if($("dSty").open)styDraw()}
 const FLT=["none","brightness(1.15) contrast(1.03)","contrast(1.25)","saturate(1.45) contrast(1.05)","grayscale(1) contrast(1.05)"],QL=[[640,.8],[1600,.82],[1920,.88],[2560,.9],[4160,.9],[4160,.96]];
 /* Xem trước trong bảng kiểu chữ */
 function styDraw(){const e=$("styC"),b=$("box"),R=b.clientWidth/b.clientHeight,r=Math.min(2.5,devicePixelRatio||1),mw=$("styP").clientWidth||360,mh=innerHeight*.36;let w=mw,h=w/R;if(h>mh){h=mh;w=h*R}if(e.width!==Math.round(w*r)||e.height!==Math.round(h*r)){e.width=Math.round(w*r);e.height=Math.round(h*r);e.style.width=w+"px"}const c=e.getContext("2d"),W=e.width,H=e.height;c.filter=FLT[st.filt];if(stream&&V.videoWidth){const vw=V.videoWidth,vh=V.videoHeight,k=Math.max(W/vw,H/vh);c.drawImage(V,(W-vw*k)/2,(H-vh*k)/2,vw*k,vh*k)}else c.drawImage($("scene"),0,0,W,H);c.filter="none";stamp(c,W,H,luc())}
 async function live(){
   if(!navigator.mediaDevices?.getUserMedia)throw 0;
-  stop();const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:3840},height:{ideal:2160}}});
+  stop();const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,...(vid?{width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}:{width:{ideal:3840},height:{ideal:2160}})}});
   stream=s;V.srcObject=s;await V.play();V.hidden=false;$("scene").hidden=true;$("hint").hidden=true;$("zoom").hidden=false;$("flip").hidden=false;
   const tk=s.getVideoTracks()[0];torch=false;$("torch").classList.remove("on");$("torch").hidden=!tk.getCapabilities?.().torch;setZoom(zoom);tk.onended=off;dispatchEvent(new Event("ghidaucam"));
 }
@@ -492,6 +510,9 @@ async function camSau(){const bat=!!stream,cu=facing;if(!bat||facing!=="environm
 function stop(){stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null}
 function off(){stop();V.hidden=true;$("scene").hidden=false;$("hint").hidden=false;for(const i of["zoom","flip","torch"])$(i).hidden=true}
 function setZoom(z){zoom=z;V.style.transform=`scale(${facing==="user"?-z:z},${z})`;document.querySelectorAll("[data-z]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.z===z))}
+/* Chuyển Ảnh / Video. Video dùng khung nhỏ hơn cho nhẹ máy */
+function cheDo(v,mo=true){vid=v;$("app").classList.toggle("vid",v);$("mA").setAttribute("aria-pressed",!v);$("mV").setAttribute("aria-pressed",v);draw();if(mo&&stream)live().catch(off)}
+$("mA").onclick=()=>vid&&cheDo(false);$("mV").onclick=()=>{if(vid)return;if(!window.VD?.duoc())return toast(tr("koVd"));cheDo(true)};
 let resume=false;
 document.addEventListener("visibilitychange",()=>{if(document.hidden){if(NAT){gps=null;gia=false}if(stream){resume=true;off()}}else{dongGio().then(draw);if(resume){resume=false;live().catch(off)}}});
 
@@ -521,7 +542,7 @@ const ban=()=>`1.0.${NAT?.info.build??0}`;
 async function kyAnh(blob,d,goc){if(!NAT?.ky||!d.t||d.imported||d.ngoai)return blob;try{d.ma||=XT.maMoi();const g=d.gps,an=d.st?.sGps===false,b=await XT.gan(blob,{loai:"anh",ma:d.ma+(goc?"-G":""),t:+d.t,z:d.z,xt:!!d.xt,g:g&&!an?[g.lat,g.lon,g.acc||0]:null,an:!!(g&&an),dc:d.st?.sPlace===false?"":d.dc||"",app:ban(),...(d.sua?{sua:d.sua}:{})},NAT.ky);if(b&&!goc)d.ky=true;return b||blob}catch(e){loi(e);return blob}}
 
 /* ---------- Kho ảnh trên máy ---------- */
-let mem=[];const rec=p=>({id:p.id,name:p.name,blob:p.blob,nt:p.nt,note:p.note,ts:p.ts,uri:p.uri,th:p.th,z:p.z,nk:p.nk,cho:p.cho,ky:p.ky});
+let mem=[];const rec=p=>({id:p.id,name:p.name,blob:p.blob,nt:p.nt,note:p.note,ts:p.ts,uri:p.uri,th:p.th,z:p.z,nk:p.nk,cho:p.cho,ky:p.ky,v:p.v,vb:p.vb});
 const DB=new Promise(ok=>{try{const q=indexedDB.open("ghidau",1);q.onupgradeneeded=()=>q.result.createObjectStore("p",{keyPath:"id"});q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch{ok(null)}});
 const tx=async(m,f)=>{const d=await DB;if(!d)throw 0;return new Promise((ok,no)=>{const t=d.transaction("p",m),q=f(t.objectStore("p"));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
 async function put(p){const i=mem.findIndex(x=>x.id===p.id);i<0?mem.unshift(p):mem[i]=p;grid();try{await tx("readwrite",s=>s.put(rec(p)))}catch{toast(tr("full"))}}
@@ -530,9 +551,10 @@ const url=p=>p.url||=URL.createObjectURL(p.blob);
 async function nho(src){const im=src instanceof Blob?await createImageBitmap(src):src,k=Math.min(1,360/Math.min(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(im,0,0,c.width,c.height);if(im!==src)im.close();return new Promise(r=>c.toBlob(r,"image/jpeg",.8))}
 let thQ=Promise.resolve();const cu=new Set,mat=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){mat.unobserve(e.target);const p=mem.find(x=>x.id===e.target.pid);if(!p)continue;if(p.th)e.target.src=urlT(p);else if(!cu.has(p.id)){cu.add(p.id);thQ=thQ.then(async()=>{try{p.th=await nho(p.blob);tx("readwrite",s=>s.put(rec(p))).catch(()=>{})}catch{}document.querySelectorAll("img").forEach(i=>{if(i.pid===p.id)i.src=urlT(p)})})}}},{rootMargin:"400px"});
 const urlT=p=>p.th?p.urlT||=URL.createObjectURL(p.th):url(p),anhN=p=>{const i=new Image;i.pid=p.id;i.alt=p.name;i.decoding="async";if(p.th)i.src=urlT(p);else mat.observe(i);return i};
+const dai=s=>{s=Math.round(s);return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};
 const nut=new Map;
 function grid(){$("empty").hidden=mem.length>0;const con=new Set(mem.map(p=>p.id));for(const k of nut.keys())if(!con.has(k))nut.delete(k);
-  const ds=mem.map(p=>{let n=nut.get(p.id);if(!n||n.p.blob!==p.blob||n.p.th!==p.th&&n.p!==p){const b=document.createElement("button");b.append(anhN(p));n={b};nut.set(p.id,n)}n.p=p;n.b.onclick=()=>aS?chonA(p.id):show(p,last1?.id===p.id?last1.b:null);return n.b}),g=$("grid");ds.forEach((b,i)=>{if(g.children[i]!==b)g.insertBefore(b,g.children[i]||null)});while(g.children.length>ds.length)g.lastChild.remove();
+  const ds=mem.map(p=>{let n=nut.get(p.id);if(!n||n.p.blob!==p.blob||n.p.th!==p.th&&n.p!==p){const b=document.createElement("button");b.append(anhN(p));if(p.v){b.className="vd";const i=document.createElement("i");i.textContent="▶ "+dai(p.v.s);b.append(i)}n={b};nut.set(p.id,n)}n.p=p;n.b.onclick=()=>aS?chonA(p.id):show(p,last1?.id===p.id?last1.b:null);return n.b}),g=$("grid");ds.forEach((b,i)=>{if(g.children[i]!==b)g.insertBefore(b,g.children[i]||null)});while(g.children.length>ds.length)g.lastChild.remove();
   const h=$("thumb"),o=h.querySelector("img"),k=mem[0]?mem[0].id+"|"+mem[0].blob.size:"";if(h.dataset.k!==k){h.dataset.k=k;o?.remove();h.firstElementChild.style.display=mem[0]?"none":"";if(mem[0]){const i=anhN(mem[0]);i.alt="";h.append(i)}}}
 /* Chọn nhiều ảnh trong Album để chia sẻ hoặc xóa một lượt */
 let aS=null,aX=false;function aUI(){for(const[id,n]of nut){const k=aS?aS.indexOf(id):-1;k>=0?n.b.dataset.n=k+1:delete n.b.dataset.n}$("aSel").textContent=tr(aS?"close":"chon");$("aSel").hidden=!mem.length;$("aBar").hidden=!aS?.length;$("aN").textContent=`${tr("rN")}: ${aS?.length||0}`;$("aDel").textContent=tr(aX?"del2":"del");$("aSh").hidden=!canShare}
@@ -561,8 +583,10 @@ function askSave(p){return new Promise(ok=>{const f=$("frz"),d=$("dAsk");f.src=u
   d.addEventListener("close",()=>{if(chon&&c!=="bo"&&$("askR").checked){st.after=c;keep();setUI()}f.hidden=true;f.removeAttribute("src");ok(c)},{once:true});d.showModal()})}
 function fly(p){const h=$("thumb"),a=$("box").getBoundingClientRect(),b=h.getBoundingClientRect();if(!h.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;$("bay")?.remove();const i=new Image;i.id="bay";i.alt="";i.src=url(p);Object.assign(i.style,{left:a.left+"px",top:a.top+"px",width:a.width+"px",height:a.height+"px",transformOrigin:"0 0"});document.body.append(i);
   const go=()=>{const m=i.animate([{transform:"none",opacity:1},{transform:"scale(.92)",opacity:1,offset:.2},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width},${b.height/a.height})`,opacity:.85}],{duration:480,easing:"cubic-bezier(.5,0,.2,1)"});m.onfinish=m.oncancel=()=>{i.remove();h.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:220})}};i.decode().then(go,()=>i.remove())}
+/* Ghi một video vừa quay vào Album */
+async function luuV({d,bia,uri,vb,s,ten,ky,co}){const id=Math.max(+now()*100+(seq++%100),(mem[0]?.id||0)+2),p={id,z:d.z,ky,name:ten,blob:bia,th:await nho(bia),note:d.note,ts:+d.t,uri,vb,v:{s,co}};await put(p);last1=null;fly(p);return p}
 /* Lưu thẳng vào thư viện; khi sửa ghi chú thì thay bản vừa lưu */
-let asQ=Promise.resolve();const autoSave=p=>{if(!NAT)return;asQ=asQ.then(async()=>{const o=mem.find(x=>x.id===p.id);if(!o)return;const u=await NAT.save(p.blob,p.name,st.folder,o.uri);const q=mem.find(x=>x.id===p.id);if(q){q.uri=u;q.cho=0;if(cur?.id===p.id)cur.uri=u;tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}}).catch(e=>{const q=mem.find(x=>x.id===p.id);if(q){q.cho=1;tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}loi(e);toast(tr("fail"))})};
+let asQ=Promise.resolve();const autoSave=p=>{if(!NAT||p.v)return;asQ=asQ.then(async()=>{const o=mem.find(x=>x.id===p.id);if(!o)return;const u=await NAT.save(p.blob,p.name,st.folder,o.uri);const q=mem.find(x=>x.id===p.id);if(q){q.uri=u;q.cho=0;if(cur?.id===p.id)cur.uri=u;tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}}).catch(e=>{const q=mem.find(x=>x.id===p.id);if(q){q.cho=1;tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}loi(e);toast(tr("fail"))})};
 /* Tiếng chụp tạo bằng âm thanh ngắn, không cần tệp */
 let ac=null;function click(){if(!st.oSnd)return;try{ac||=new AudioContext;ac.resume();for(const t of[0,.07]){const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.03,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3*.5;n.buffer=b;n.connect(ac.destination);n.start(ac.currentTime+t)}}catch{}}
 let cd=0;function countdown(n){return new Promise(ok=>{const e=$("count");e.hidden=false;const end=v=>{clearInterval(cd);cd=0;e.hidden=true;countdown.stop=null;ok(v)};countdown.stop=()=>end(false);e.textContent=n;cd=setInterval(()=>{--n?e.textContent=n:end(true)},1000)})}
@@ -578,15 +602,17 @@ async function files(list,shot){const fs=[...list];for(const f of fs){let im;try
 /* ---------- Xem ảnh ---------- */
 /* Hiện ảnh nhỏ ngay, giải mã xong ảnh gốc thì thay vào đúng kích thước đó */
 function pvSet(p){const e=$("pv"),fit=()=>{const w=e.naturalWidth,h=e.naturalHeight;if(w){const k=Math.min((e.parentNode.clientWidth-36||innerWidth-36)/w,innerHeight*.62/h);e.style.width=w*k+"px"}};e.style.width="";e.onload=fit;if(!p.th){e.src=url(p);return}e.src=urlT(p);const i=new Image;i.src=url(p);i.decode().catch(()=>{}).then(()=>{if(cur===p&&$("dView").open)e.src=url(p)})}
-function show(p,b=null){cur=p;base=b;pvSet(p);$("vT").textContent=p.nt?tr("noTime"):p.ts?`${day(new Date(p.ts),p.z)} ${clock(new Date(p.ts),p.z)}`:p.name.slice(7,22).replace(/(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d).*/,"$3/$2/$1 $4:$5");$("vK").hidden=!p.ky;$("vH").textContent=NAT?tr("delN"):tr("hold");$("vnW").hidden=!b;$("vNote").value=b?b.d.note:"";arm(false);if(!$("dView").open)$("dView").showModal()}
+/* Video phát thẳng từ thư viện của máy, app không giữ thêm một bản */
+function xemV(p){const v=$("vv");v.pause();v.hidden=!p.v;$("pv").hidden=!!p.v;$("vSave").hidden=!!(p.v&&NAT);if(v._u)URL.revokeObjectURL(v._u);v._u="";v.onerror=null;v.removeAttribute("src");if(!p.v){v.load();return}v.poster=url(p);v.src=p.vb?v._u=URL.createObjectURL(p.vb):NAT?.nguon(p.uri)||"";v.onerror=()=>{if(cur===p&&$("dView").open)toast(tr("matV"))}}
+function show(p,b=null){cur=p;base=b;pvSet(p);$("vT").textContent=p.nt?tr("noTime"):p.ts?`${day(new Date(p.ts),p.z)} ${clock(new Date(p.ts),p.z)}`:p.name.slice(7,22).replace(/(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d).*/,"$3/$2/$1 $4:$5");$("vK").hidden=!p.ky;$("vK").textContent=tr(p.v?"kyV":"kyN");xemV(p);$("vH").textContent=NAT?tr("delN"):tr("hold");$("vnW").hidden=!b;$("vNote").value=b?b.d.note:"";arm(false);if(!$("dView").open)$("dView").showModal()}
 let armed=false;function arm(v){armed=v;$("vDel").textContent=tr(v?"del2":"del")}
 $("vNote").onchange=async()=>{if(!base)return;const b=base,p=cur;b.d.note=$("vNote").value.trim();b.d.sua=+now();const r=await render(b.raw,0,0,b.raw.width,b.raw.height,false,b.d,false);const n={...p,blob:r.blob,th:r.th,url:null,urlT:null,note:b.d.note};if(cur===p){cur=n;$("pv").src=url(n)}await put(n);if(n.uri||st.after==="gal")autoSave(n)};
 $("vDel").onclick=async()=>{if(!armed)return arm(true);const p=cur;mem=mem.filter(x=>x.id!==p.id);grid();$("dView").close();try{await tx("readwrite",s=>s.delete(p.id))}catch{}};
 let dl=null;const dlReady=Promise.resolve(window.claude?.use?.("downloads")).then(d=>dl=d).catch(()=>{});
 async function saveFile(blob,name){try{if(NAT){await NAT.save(blob,name,st.folder);return toast(tr("saved"))}if(window.claude?.use){if(!dl)await Promise.race([dlReady,new Promise(r=>setTimeout(r,4000))]);if(!dl)throw 0;await dl.save({filename:name,data:blob})}else{const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}toast(tr("saved"))}catch(e){loi(e);toast(tr("fail"))}}
 async function shareFile(blob,name){try{if(NAT)return await NAT.share(blob,name);await navigator.share({files:[new File([blob],name,{type:blob.type})]})}catch(e){if(e?.name!=="AbortError")loi(e),toast(tr("fail"))}}
-$("vSave").onclick=()=>saveFile(cur.blob,cur.name);
-$("vShare").onclick=()=>shareFile(cur.blob,cur.name);
+$("vSave").onclick=()=>saveFile(cur.vb||cur.blob,cur.name);
+$("vShare").onclick=()=>cur.v&&NAT?NAT.shareN([cur]).catch(e=>{loi(e);toast(tr("fail"))}):shareFile(cur.vb||cur.blob,cur.name);
 let canShare=false;try{canShare=!!NAT||!window.claude?.use&&navigator.canShare?.({files:[new File(["x"],"x.jpg",{type:"image/jpeg"})]})}catch{}$("vShare").hidden=$("pShare").hidden=!canShare;
 
 /* ---------- Báo cáo PDF ---------- */
@@ -614,7 +640,7 @@ async function pdfPages(ps,step){const W=1654,H=2339,M=110,per=st.rPer,cols=per>
   for(let i=0;i<ps.length;i+=per){if(i){await end();start()}
     const cw=(W-M*2-gap*(cols-1))/cols,rh=(H-M-foot-y-gap*(rows-1))/rows,z=per>2?25:29,top=y;
     for(let j=0;j<per&&i+j<ps.length;j++){const p=ps[i+j],x=M+(j%cols)*(cw+gap),yy=top+Math.floor(j/cols)*(rh+gap);step(i+j+1);
-      c.font=f(z,500);const cl=wrap(c,`${T("rPhoto")} ${i+j+1}${p.note?". "+p.note:""}${p.nk?` (${T("imported")})`:""}`,cw),ch=cl.length*z*1.38+16,im=await createImageBitmap(p.blob),k=Math.min(cw/im.width,(rh-ch)/im.height),w=im.width*k,h=im.height*k;
+      c.font=f(z,500);const cl=wrap(c,`${T("rPhoto")} ${i+j+1}${p.v?` (Video ${dai(p.v.s)})`:""}${p.note?". "+p.note:""}${p.nk?` (${T("imported")})`:""}`,cw),ch=cl.length*z*1.38+16,im=await createImageBitmap(p.blob),k=Math.min(cw/im.width,(rh-ch)/im.height),w=im.width*k,h=im.height*k;
       c.imageSmoothingQuality="high";c.drawImage(im,x+(cw-w)/2,yy,w,h);im.close();c.fillStyle="#241212";cl.forEach((l,n)=>{const tw=c.measureText(l).width;c.fillText(l,x+(cw-tw)/2,yy+h+12+z+n*z*1.38)})}
     y=H}
   await end();
@@ -629,12 +655,12 @@ async function pdfFile({W,H,jpgs},o=false){const parts=[],off=[];let n=0;const e
   if(o)obj(3+N*3,XT.oPdf());const x=n,k=3+N*3+(o?1:0);w(`xref\n0 ${k}\n0000000000 65535 f \n`);for(let i=1;i<k;i++)w(String(off[i]).padStart(10,"0")+" 00000 n \n");w(`trailer\n<</Size ${k}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
   return new Blob(parts,{type:"application/pdf"})}
 $("aSel").onclick=()=>{aS=aS?null:[];aX=false;aUI()};$("dAlbum").addEventListener("close",()=>{aS=null;aX=false;aUI()});
-$("aSh").onclick=async()=>{const ps=aS.map(i=>mem.find(p=>p.id===i)).filter(Boolean);try{if(NAT)await NAT.shareN(ps);else await navigator.share({files:ps.map(p=>new File([p.blob],p.name,{type:p.blob.type}))})}catch(e){if(e?.name!=="AbortError")loi(e),toast(tr("fail"))}};
+$("aSh").onclick=async()=>{const ps=aS.map(i=>mem.find(p=>p.id===i)).filter(Boolean);try{if(NAT)await NAT.shareN(ps);else await navigator.share({files:ps.map(p=>new File([p.vb||p.blob],p.name,{type:(p.vb||p.blob).type}))})}catch(e){if(e?.name!=="AbortError")loi(e),toast(tr("fail"))}};
 $("aDel").onclick=async()=>{if(!aX){aX=true;return aUI()}const x=new Set(aS);aS=null;aX=false;mem=mem.filter(p=>!x.has(p.id));grid();aUI();for(const id of x)try{await tx("readwrite",s=>s.delete(id))}catch{}};
 $("rep").onclick=()=>{if(!mem.length)return toast(tr("empty"));repUI();$("dRep").showModal()};
 $("rAll").onclick=()=>{sel=sel.length?[]:[...mem].reverse().map(p=>p.id);repUI()};
 $("rGo").onclick=async()=>{if(making||!sel.length)return;making=true;const g=$("rGo");try{const by=new Map(mem.map(p=>[p.id,p])),r=await pdfPages(sel.map(i=>by.get(i)),i=>g.textContent=`${tr("rBusy")} ${i}/${sel.length}`);
-    let pb=await pdfFile(r,!!NAT?.ky);if(NAT?.ky)try{const ps=sel.map(i=>by.get(i));pb=await XT.ganPdf(pb,{loai:"bc",ma:XT.maMoi(),t:+now(),z:mui(),xt:!!gm,n:ps.length,nk:ps.filter(p=>p.ky).length,app:ban()},NAT.ky)||pb}catch(e){loi(e)}
+    let pb=await pdfFile(r,!!NAT?.ky);if(NAT?.ky)try{const ps=sel.map(i=>by.get(i));pb=await XT.ganPdf(pb,{loai:"bc",ma:XT.maMoi(),t:+now(),z:mui(),xt:!!gm,n:ps.length,nk:ps.filter(p=>p.ky&&!p.v).length,app:ban()},NAT.ky)||pb}catch(e){loi(e)}
     pdf={blob:pb,name:`GhiDau_BaoCao_${dau(now(),mui()).slice(0,13)}.pdf`};
     document.querySelectorAll("#pages img").forEach(i=>URL.revokeObjectURL(i.src));$("pages").replaceChildren(...r.jpgs.map((b,i)=>{const m=new Image;m.src=URL.createObjectURL(b);m.alt=`${tr("rPage")} ${i+1}`;return m}));
     $("pdfT").textContent=`${tr("rPage")}: ${r.jpgs.length}, ${(pdf.blob.size/1048576).toFixed(1)} MB`;$("dPdf").showModal()}catch(e){loi(e);toast(tr("fail"))}making=false;g.textContent=tr("rGo")};
@@ -658,15 +684,15 @@ function setUI(){
   swatch($("cInk"),INKS,"ink");swatch($("cAcc"),ACCS,"acc");
   for(const[i,k]of[["scl","scale"],["ls","ls"],["lo","lo"]]){$(i).value=st[k];$({scl:"scV",ls:"lsV",lo:"loV"}[i]).textContent=st[k]+"%"}
   $("logoW").hidden=!st.logo;
-  btns($("ratio"),RT.map(k=>[k,k]),()=>st.ratio,v=>{st.ratio=v;layout()},k=>k);btns($("timer"),[0,3,5,10].map(k=>[k,k]),()=>st.timer,v=>st.timer=v,k=>k?k+" s":tr("toff"));btns($("after"),["gal","ask","app"].map(k=>[k,"af_"+k]),()=>st.after,v=>st.after=v);btns($("filt"),FLT.map((_,i)=>[i,"fl"+i]),()=>st.filt,v=>st.filt=v);
+  btns($("ratio"),RT.map(k=>[k,k]),()=>st.ratio,v=>{st.ratio=v;layout()},k=>k);btns($("timer"),[0,3,5,10].map(k=>[k,k]),()=>st.timer,v=>st.timer=v,k=>k?k+" s":tr("toff"));btns($("after"),["gal","ask","app"].map(k=>[k,"af_"+k]),()=>st.after,v=>st.after=v);btns($("vq"),[720,1080].map(k=>[k,k]),()=>st.vq,v=>st.vq=v,k=>k+"p");btns($("filt"),FLT.map((_,i)=>[i,"fl"+i]),()=>st.filt,v=>st.filt=v);
   {const l=st.tpl==="check"?["in","out"]:st.tpl==="stage"?["before","during","after"]:null,k=st.tpl==="check"?"check":"stage",b=$("qS");b.hidden=!l;if(l){b.textContent=tr(st[k]);b.ariaLabel=tr(st.tpl)+": "+tr(st[k]);b.onclick=()=>{st[k]=l[(l.indexOf(st[k])+1)%l.length];keep();ui();draw()}}}
   $("ql").replaceChildren(...QL.map(([m],i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${tr("ql"+i)}, ${m} × ${m*3/4}`;return o}));$("ql").value=st.ql;
   $("qR").textContent=st.ratio;$("qR").ariaLabel=tr("ratio");$("qT").lastChild.textContent=st.timer?st.timer+" s":"";$("qT").ariaLabel=tr("timer");$("qT").setAttribute("aria-pressed",!!st.timer);$("qG").ariaLabel=tr("grid");$("qG").setAttribute("aria-pressed",st.oGrid);$("qF").lastChild.textContent=st.filt?tr("fl"+st.filt):"";$("qF").ariaLabel=tr("filt");$("qF").setAttribute("aria-pressed",!!st.filt);
-  for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt"])$(i).checked=st[i];V.style.filter=$("scene").style.filter=FLT[st.filt];$("fnX").textContent=nameOf(now(),mui(),luc().dc)+".jpg"}
+  for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt","oMic"])$(i).checked=st[i];V.style.filter=$("scene").style.filter=FLT[st.filt];$("fnX").textContent=nameOf(now(),mui(),luc().dc)+".jpg"}
 const cyc=(k,l)=>{st[k]=l[(l.indexOf(st[k])+1)%l.length];keep();setUI();layout()};
 function places(){$("places").replaceChildren(...st.places.map(v=>{const o=document.createElement("option");o.value=v;return o}))}
 function ui(){document.documentElement.lang=st.lang;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));document.querySelectorAll("[data-a]").forEach(e=>e.ariaLabel=tr(e.dataset.a));
-  for(const i of["shot","torch","flip","gps"])$(i).ariaLabel=tr(i);$("help").ariaLabel=tr("guide");$("hint").textContent=tr("sample");
+  for(const i of["shot","torch","flip","gps"])$(i).ariaLabel=tr(i);for(const i of["mA","mV"])$(i).ariaLabel=tr(i);$("help").ariaLabel=tr("guide");$("hint").textContent=tr("sample");
   btns($("tabs"),["basic","work","check","stage","mini"].map(k=>[k,k]),()=>st.tpl,v=>st.tpl=v);
   $("stWrap").hidden=!["check","stage"].includes(st.tpl);if(st.tpl==="check")btns($("stWrap"),[["in","in"],["out","out"]],()=>st.check,v=>st.check=v);if(st.tpl==="stage")btns($("stWrap"),["before","during","after"].map(k=>[k,k]),()=>st.stage,v=>st.stage=v);
   btns($("pos"),["tl","tr","bl","br"].map(k=>[k,k]),()=>st.pos,v=>st.pos=v);setUI();
@@ -676,17 +702,17 @@ for(const i of["sPlace","sGps"]){$(i).checked=st[i];$(i).onchange=()=>{st[i]=$(i
 $("lang").onchange=()=>{st.lang=$("lang").value;keep();ui();draw()};$("slang").onchange=()=>{st.slang=$("slang").value;keep();draw();addr()};
 $("qR").onclick=()=>cyc("ratio",RT);$("qT").onclick=()=>cyc("timer",[0,3,5,10]);$("qG").onclick=()=>cyc("oGrid",[false,true]);$("qF").onclick=()=>cyc("filt",[0,1,2,3,4]);
 for(const[i,k]of[["scl","scale"],["ls","ls"],["lo","lo"]])$(i).oninput=()=>{st[k]=+$(i).value;keep();$({scl:"scV",ls:"lsV",lo:"loV"}[i]).textContent=st[k]+"%";draw()};
-for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt"])$(i).onchange=()=>{st[i]=$(i).checked;keep();setUI();draw();if(i==="autoP"){hen=0;addr();draw()}};
+for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt","oMic"])$(i).onchange=()=>{st[i]=$(i).checked;keep();setUI();draw();if(i==="autoP"){hen=0;addr();draw()}};
 $("folder").value=st.folder;$("folder").oninput=()=>{st.folder=$("folder").value.trim()||"GhiDau";keep()};$("fnP").value=st.fnP;$("fnP").oninput=()=>{st.fnP=$("fnP").value;keep();$("fnX").textContent=nameOf(now(),mui(),luc().dc)+".jpg"};$("ql").onchange=()=>{st.ql=+$("ql").value;keep()};
 $("styB").onclick=()=>{$("dEdit").close();$("dSty").showModal();setUI();styDraw()};$("styR").onclick=()=>{Object.assign(st,{font:0,scale:100,ink:"#ffffff",acc:RED,shade:true,ls:100,lo:100,pos:"bl"});keep();ui();draw()};
-const GI=[["g1","M4 8h3l2-3h6l2 3h3v11H4zM8.500 13a3.500 3.500 0 1 0 7 0 3.500 3.500 0 0 0-7 0"],["g2","M4 6h16v5H4zM4 15h7v3H4zM15 15h5v3h-5z"],["g3","M4 20h4L19 9l-4-4L4 16zM13 7l4 4","edit"],["g4","M3 4h18v16H3zM4 17l5-5 4 4 3-3 4 4","album"],["g5","M6 3h8l5 5v13H6zM9 12h7M9 16h5","rep"],["g6","M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9h8M8 12h8M8 15h5","toolsB"],["g7","M12 8v5M12 16.500v.1M12 3l9.500 17h-19z"]];
+const GI=[["g1","M4 8h3l2-3h6l2 3h3v11H4zM8.500 13a3.500 3.500 0 1 0 7 0 3.500 3.500 0 0 0-7 0"],["g8","M3 7h12v10H3zM15 11l6-4v10l-6-4z"],["g2","M4 6h16v5H4zM4 15h7v3H4zM15 15h5v3h-5z"],["g3","M4 20h4L19 9l-4-4L4 16zM13 7l4 4","edit"],["g4","M3 4h18v16H3zM4 17l5-5 4 4 3-3 4 4","album"],["g5","M6 3h8l5 5v13H6zM9 12h7M9 16h5","rep"],["g6","M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9h8M8 12h8M8 15h5","toolsB"],["g7","M12 8v5M12 16.500v.1M12 3l9.500 17h-19z"]];
 function guide(){$("gl").replaceChildren(...GI.map(([k,d,to])=>{const li=document.createElement("li"),b=document.createElement("b"),p=document.createElement("p");li.innerHTML=`<span class="ph"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg></span>`;b.textContent=tr(k);p.textContent=tr(k+"d");li.append(b,p);if(to){const t=document.createElement("button");t.textContent=tr("gTry");t.onclick=()=>{$("dGuide").close();if(to==="rep")$("album").click();$(to).click()};li.append(t)}return li}));store.set("ghidau.huongdan",1);$("dGuide").showModal()}
 $("help").onclick=guide;$("gOk").onclick=()=>$("dGuide").close();$("moi").hidden=!!store.get("ghidau.dathu",0);
 $("toolsB").addEventListener("click",()=>{store.set("ghidau.dathu",1);$("moi").hidden=true});
 $("edit").onclick=()=>$("dEdit").showModal();$("set").onclick=()=>{setUI();$("dSet").showModal()};$("album").onclick=()=>{aUI();$("dAlbum").showModal()};
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-x]"))d.close()}));
-$("dView").addEventListener("close",()=>{base=null});
-let busy=false;$("shot").onclick=async()=>{if(countdown.stop)return countdown.stop();if(busy)return;busy=true;try{await shoot()}catch(e){loi(e);toast(tr("fail"))}busy=false};
+$("dView").addEventListener("close",()=>{base=null;const v=$("vv");v.onerror=null;v.pause();v.removeAttribute("src");v.load()});
+let busy=false;$("shot").onclick=async()=>{if(window.VD?.dang())return VD.dung();if(countdown.stop)return countdown.stop();if(busy)return;busy=true;try{if(vid&&stream){if(!st.timer||await countdown(st.timer))await VD.quay()}else await shoot()}catch(e){loi(e);toast(tr("fail"))}busy=false};
 $("flip").onclick=()=>{facing=facing==="user"?"environment":"user";live().catch(()=>{off();toast(tr("fail"))})};
 $("torch").onclick=async()=>{try{await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:!torch}]});torch=!torch;$("torch").classList.toggle("on",torch)}catch(e){loi(e);toast(tr("fail"))}};
 $("zoom").onclick=e=>e.target.dataset.z&&setZoom(+e.target.dataset.z);$("gps").onclick=()=>locate();
@@ -694,7 +720,7 @@ $("cam").onchange=async e=>{await files(e.target.files,true);e.target.value=""};
 const loadLogo=()=>{if(!st.logo){logo=null;return draw()}const i=new Image;i.onload=()=>{logo=i;draw()};i.src=st.logo};
 $("logoB").onclick=()=>$("logoIn").click();$("logoX").onclick=()=>{st.logo="";keep();ui();loadLogo()};
 $("logoIn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const u=URL.createObjectURL(f),i=new Image;i.src=u;await i.decode();const k=Math.min(1,500/Math.max(i.width||500,i.height||500)),c=document.createElement("canvas");c.width=(i.width||500)*k;c.height=(i.height||500)*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);st.logo=c.toDataURL("image/png");keep();ui();loadLogo()}catch(e){loi(e);toast(tr("fail"))}};
-ui();places();loadLogo();ro.observe($("app"));let phut="";setInterval(()=>{const m=Math.floor(now()/6e4)+"|"+!!viTri();if(m!==phut&&!document.hidden){phut=m;$("gps").classList.toggle("on",!!viTri());draw()}},1000);fontReady().then(draw);
+ui();cheDo(false,false);places();loadLogo();ro.observe($("app"));let phut="";setInterval(()=>{const m=Math.floor(now()/(vid?1e3:6e4))+"|"+!!viTri();if(m!==phut&&!document.hidden){phut=m;$("gps").classList.toggle("on",!!viTri());draw()}},1000);fontReady().then(draw);
 document.querySelectorAll(".nat").forEach(e=>{if(!NAT)e.hidden=true});
 /* Nút Quay lại của Android: đóng bảng đang mở trên cùng, hết bảng thì ra màn hình chính */
 if(NAT){$("erS").checked=NAT.dongY()==="co";$("erS").onchange=()=>NAT.dongY($("erS").checked);
@@ -702,16 +728,17 @@ if(NAT){$("erS").checked=NAT.dongY()==="co";$("erS").onchange=()=>NAT.dongY($("e
   /* Hỏi một lần, chỉ khi đã có lỗi và không có bảng nào đang mở */
   const hoi=()=>{if(!NAT.dongY()&&NAT.coLoi()&&!document.querySelector("dialog[open]")&&!document.hidden)$("dLoi").showModal()};
   NAT.khoiDong().catch(()=>{}).finally(()=>{setTimeout(hoi,4000);setInterval(()=>{hoi();NAT.gui()},60000)})}
-window.gdBack=()=>{if(countdown.stop){countdown.stop();return true}const d=[...document.querySelectorAll("dialog[open]")];if(!d.length)return false;(gdTop.filter(x=>x.open).at(-1)||d.at(-1)).close();return true};
+window.gdBack=()=>{if(window.VD?.dang()){VD.dung();return true}if(countdown.stop){countdown.stop();return true}const d=[...document.querySelectorAll("dialog[open]")];if(!d.length)return false;(gdTop.filter(x=>x.open).at(-1)||d.at(-1)).close();return true};
 const gdTop=[],sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){const i=gdTop.indexOf(this);if(i>=0)gdTop.splice(i,1);gdTop.push(this);return sm.call(this)};
 if(NAT){$("ver").textContent=`${tr("ver")} 1.0.${NAT.info.build}`;dongGio().then(draw);live().catch(off).finally(()=>{locate(true);if(!store.get("ghidau.huongdan",0))setTimeout(()=>{if(!document.querySelector("dialog[open]"))guide()},1500)});
   if(NAT.info.channel==="apk"&&NAT.info.build&&Date.now()-store.get("ghidau.upd",0)>72e6)fetch("https://api.github.com/repos/future-edu-vn/ghi-dau/releases/latest",{referrerPolicy:"no-referrer",credentials:"omit"}).then(r=>r.ok?r.json():null).then(j=>{store.set("ghidau.upd",Date.now());const n=+(/^v1\.0\.(\d+)$/.exec(j?.tag_name||"")||[])[1];if(n>NAT.info.build){const a=$("upd");a.hidden=false;a.textContent=`${tr("upd")} 1.0.${n}`;toast(a.textContent)}}).catch(()=>{})}
 else if(store.get("ghidau.gps",0)){locate(true)}setInterval(()=>{if(document.hidden)return;if(NAT)dongGio().then(draw);else if(gps)locate(true)},30000);
 tx("readonly",s=>s.getAll()).then(a=>{mem=[...mem,...a.sort((x,y)=>y.id-x.id)];grid();/* Ảnh chưa kịp vào thư viện lần trước thì lưu lại */setTimeout(()=>mem.filter(p=>p.cho&&!p.uri).forEach(autoSave),4000)}).catch(()=>{});
-window.GD={now,luc,ganExif,exif,camSau,$,S,LK,LANG,st,store,keep,tr,sl,toast,saveFile,shareFile,btns,wrap,FF,RED,put,ui,commit,clock,day,seqId:()=>Date.now()*100+(seq++%100),get canShare(){return canShare}};
+window.GD={x:{V,stamp,FLT,gmNow:()=>!!gm,nameOf,mui,luuV,loi,ban,get zoom(){return zoom},get facing(){return facing},get stream(){return stream},get logo(){return logo},tiltNow},now,luc,ganExif,exif,camSau,$,S,LK,LANG,st,store,keep,tr,sl,toast,saveFile,shareFile,btns,wrap,FF,RED,put,ui,commit,clock,day,seqId:()=>Date.now()*100+(seq++%100),get canShare(){return canShare}};
 }
 </script>
 <script src="xuly.js"></script>
 <script src="tools.js"></script>
+<script src="video.js"></script>
 </body>
 </html>

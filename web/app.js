@@ -11,7 +11,10 @@ window.NAT=on?{
   share:async(b,name)=>call("share",{id:await send(b),name,mime:b.type||"application/octet-stream"}),
   print:async(b,name)=>call("print",{id:await send(b),name}),
   geocode:async(lat,lon,lang)=>(await call("geocode",{lat,lon,lang})).text||""
-  ,shareN:async ps=>{const ds=[];for(const p of ps)ds.push({id:await send(p.blob),name:p.name});return call("shareN",{ds:JSON.stringify(ds)})},
+  ,shareN:async ps=>{const ds=[];for(const p of ps)ds.push(p.v?{uri:p.uri,name:p.name}:{id:await send(p.blob),name:p.name});return call("shareN",{ds:JSON.stringify(ds)})},
+  /* Video: ghi từng khúc vào đúng chỗ trong tệp tạm, băm, rồi đưa vào thư viện */
+  ghi:async(id,u,pos)=>call("write",{id,pos,data:await new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result.slice(r.result.indexOf(",")+1));r.onerror=no;r.readAsDataURL(new Blob([u]))})}),
+  bam:id=>call("bam",{id}),gui1:b=>send(b),luu1:async(id,name,mime,folder)=>(await call("save",{id,name,mime,folder,replace:""})).uri,nguon:u=>C.convertFileSrc(u),sang:on=>call("sang",{on}),
   ky:du=>call("ky",{du}),gio:()=>call("gio"),batVT:hoi=>call("batVT",{hoi:!!hoi}),
   loi:()=>call("loi")
 }:null;

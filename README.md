@@ -36,8 +36,12 @@ Android 7 trở lên · 8 ngôn ngữ: Việt, Anh, Trung, Hàn, Nhật, Thái, 
 - Chụp liên tiếp: ảnh bay về Album, máy sẵn sàng cho tấm sau.
 
 **Mã xác thực**
-- Mỗi ảnh chụp và mỗi báo cáo có chữ ký số tạo bằng khóa trong chip bảo mật của điện thoại.
-- Người nhận kiểm tra tệp có bị sửa không bằng **Quét & PDF** > **Kiểm tra ảnh, báo cáo**. Không cần tài khoản, không tải tệp lên mạng.
+- Mỗi ảnh, video và báo cáo có chữ ký số tạo bằng khóa trong chip bảo mật của điện thoại.
+- Người nhận kiểm tra tệp có bị sửa không bằng **Quét & PDF** > **Kiểm tra ảnh, video, báo cáo**. Không cần tài khoản, không tải tệp lên mạng.
+
+**Video có dấu**
+- Giờ chạy theo từng giây, tọa độ và địa chỉ tự cập nhật khi di chuyển.
+- Tệp MP4 720p hoặc 1080p, tối đa 10 phút, lưu vào thư viện. Bật hoặc tắt ghi âm.
 
 **Báo cáo**
 - Chọn nhiều ảnh, thêm chú thích, xuất một tệp PDF khổ A4.
@@ -59,6 +63,7 @@ Chỉ tải từ trang này. Mỗi bản phát hành có mã SHA-256 để đố
 | Muốn | Làm |
 |---|---|
 | Chụp ảnh có dấu | Bấm nút đỏ. Ảnh tự vào Album, chụp tiếp được ngay. |
+| Quay video có dấu | Bấm biểu tượng máy quay cạnh hàng mẫu dấu, bấm nút đỏ để quay và dừng. |
 | Đổi mẫu dấu | Vuốt hàng nút dưới khung ngắm. |
 | Sửa nội dung, font, màu, logo | Bấm **Sửa dấu**. |
 | Sửa ghi chú tấm vừa chụp | Mở **Album**, chạm vào ảnh đó. |
@@ -77,7 +82,7 @@ Bấm dấu **?** ở góc trên để xem hướng dẫn này trong ứng dụn
 - Chưa đối chiếu được giờ, chưa có vị trí hoặc gặp vị trí giả lập thì ảnh ghi rõ điều đó.
 - Máy đã can thiệp hệ thống vẫn có thể qua mặt ứng dụng, và ảnh có thể bị sửa bằng phần mềm khác. Dấu trên ảnh giúp ghi chép, không thay chứng cứ pháp lý.
 - Mã xác thực cho biết tệp chưa bị sửa từ lúc lưu. Mã không chứng minh cảnh trong ảnh là thật, ví dụ khi chụp lại một màn hình.
-- Zalo, Messenger nén ảnh sẽ làm mất mã. Hãy gửi dạng tệp hoặc đưa ảnh vào báo cáo PDF.
+- Zalo, Messenger nén ảnh, video sẽ làm mất mã. Hãy gửi dạng tệp hoặc đưa ảnh vào báo cáo PDF.
 - Chữ ký tay đặt lên PDF là hình ảnh, không phải chữ ký số theo quy định.
 - Ảnh chỉ giữ trong Album sẽ mất khi gỡ ứng dụng.
 - Ảnh và tài liệu được xử lý trên máy. Xem [Chính sách quyền riêng tư](CHINH-SACH-RIENG-TU.md).

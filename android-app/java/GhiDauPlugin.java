@@ -29,6 +29,7 @@ import android.print.PrintManager;
 import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.OrientationEventListener;
+import android.view.WindowManager;
 import androidx.activity.OnBackPressedCallback;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
@@ -46,6 +47,8 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.RandomAccessFile;
+import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -164,12 +167,54 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
     @PluginMethod
     public void write(PluginCall call) {
         io.execute(() -> {
-            try (OutputStream o = new FileOutputStream(tam(call), true)) {
-                o.write(Base64.decode(call.getString("data", ""), Base64.DEFAULT));
+            long pos = call.getData().optLong("pos", -1);
+            try {
+                byte[] b = Base64.decode(call.getString("data", ""), Base64.DEFAULT);
+                if (pos < 0) {
+                    try (OutputStream o = new FileOutputStream(tam(call), true)) {
+                        o.write(b);
+                    }
+                } else {
+                    // Video ghi lại vài byte ở đầu tệp khi kết thúc, nên phải ghi đúng vị trí
+                    try (RandomAccessFile o = new RandomAccessFile(tam(call), "rw")) {
+                        o.seek(pos);
+                        o.write(b);
+                    }
+                }
                 call.resolve();
             } catch (Exception e) {
                 call.reject("Không ghi được tệp tạm", e);
             }
+        });
+    }
+
+    /** Mã băm SHA-256 và độ dài của tệp tạm. */
+    @PluginMethod
+    public void bam(PluginCall call) {
+        io.execute(() -> {
+            try (InputStream in = new FileInputStream(tam(call))) {
+                MessageDigest m = MessageDigest.getInstance("SHA-256");
+                byte[] b = new byte[1 << 18];
+                long t = 0;
+                for (int n; (n = in.read(b)) > 0; t += n) m.update(b, 0, n);
+                JSObject j = new JSObject();
+                j.put("bam", Base64.encodeToString(m.digest(), Base64.NO_WRAP));
+                j.put("n", t);
+                call.resolve(j);
+            } catch (Exception e) {
+                call.reject("Không đọc được tệp tạm", e);
+            }
+        });
+    }
+
+    /** Giữ màn hình sáng trong lúc quay. */
+    @PluginMethod
+    public void sang(PluginCall call) {
+        boolean on = Boolean.TRUE.equals(call.getBoolean("on"));
+        getActivity().runOnUiThread(() -> {
+            if (on) getActivity().getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            else getActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            call.resolve();
         });
     }
 
@@ -210,7 +255,8 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
             String ten = sach(call.getString("name"), "GhiDau");
             String mime = call.getString("mime", "application/octet-stream");
             String muc = sach(call.getString("folder"), "GhiDau");
-            boolean anh = mime.startsWith("image/");
+            boolean anh = mime.startsWith("image/"), phim = mime.startsWith("video/");
+            String goc = anh ? Environment.DIRECTORY_PICTURES : phim ? Environment.DIRECTORY_MOVIES : Environment.DIRECTORY_DOWNLOADS;
             Uri uri = ghiDe(f, call.getString("replace", ""));
             if (uri != null) {
                 // Đã ghi đè xong
@@ -219,9 +265,9 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
                 ContentValues v = new ContentValues();
                 v.put(MediaStore.MediaColumns.DISPLAY_NAME, ten);
                 v.put(MediaStore.MediaColumns.MIME_TYPE, mime);
-                v.put(MediaStore.MediaColumns.RELATIVE_PATH, (anh ? Environment.DIRECTORY_PICTURES : Environment.DIRECTORY_DOWNLOADS) + "/" + muc);
+                v.put(MediaStore.MediaColumns.RELATIVE_PATH, goc + "/" + muc);
                 v.put(MediaStore.MediaColumns.IS_PENDING, 1);
-                uri = r.insert(anh ? MediaStore.Images.Media.EXTERNAL_CONTENT_URI : MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                uri = r.insert(anh ? MediaStore.Images.Media.EXTERNAL_CONTENT_URI : phim ? MediaStore.Video.Media.EXTERNAL_CONTENT_URI : MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
                 if (uri == null) throw new IOException("MediaStore");
                 try (InputStream in = new FileInputStream(f); OutputStream out = r.openOutputStream(uri)) {
                     if (out == null) throw new IOException("MediaStore");
@@ -234,7 +280,7 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
                 v.put(MediaStore.MediaColumns.IS_PENDING, 0);
                 r.update(uri, v, null, null);
             } else {
-                File d = new File(Environment.getExternalStoragePublicDirectory(anh ? Environment.DIRECTORY_PICTURES : Environment.DIRECTORY_DOWNLOADS), muc);
+                File d = new File(Environment.getExternalStoragePublicDirectory(goc), muc);
                 d.mkdirs();
                 File o = new File(d, ten);
                 int cham = ten.lastIndexOf('.');
@@ -493,8 +539,21 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
                 d.mkdirs();
                 ArrayList<Uri> us = new ArrayList<>();
                 ClipData k = null;
+                boolean coPhim = false, coAnh = false;
                 for (int i = 0; i < a.length(); i++) {
                     JSONObject x = a.getJSONObject(i);
+                    String co = x.optString("uri", "");
+                    if (!co.isEmpty()) {
+                        // Video đã nằm trong thư viện: gửi thẳng, không chép thêm
+                        Uri v = Uri.parse(co);
+                        if ("file".equals(v.getScheme())) v = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", new File(v.getPath()));
+                        us.add(v);
+                        coPhim = true;
+                        if (k == null) k = ClipData.newRawUri("", v);
+                        else k.addItem(new ClipData.Item(v));
+                        continue;
+                    }
+                    coAnh = true;
                     String id = x.getString("id");
                     if (!id.matches("[A-Za-z0-9_]{1,60}")) throw new IOException("id");
                     File o = new File(d, sach(x.getString("name"), "GhiDau.jpg"));
@@ -506,7 +565,7 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
                 }
                 if (us.isEmpty()) throw new IOException("rỗng");
                 Intent i = new Intent(us.size() > 1 ? Intent.ACTION_SEND_MULTIPLE : Intent.ACTION_SEND);
-                i.setType("image/jpeg");
+                i.setType(!coPhim ? "image/jpeg" : coAnh ? "*/*" : "video/mp4");
                 if (us.size() > 1) i.putParcelableArrayListExtra(Intent.EXTRA_STREAM, us);
                 else i.putExtra(Intent.EXTRA_STREAM, us.get(0));
                 i.setClipData(k);

@@ -14,7 +14,7 @@ def mo_lai(n=15):
     chet = 0
     for i in range(n):
         adb("shell", "am", "force-stop", P)
-        if i == n // 2: adb("shell", "pm", "clear", P); [adb("shell", "pm", "grant", P, "android.permission." + q) for q in ("CAMERA", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION")]
+        if i == n // 2: adb("shell", "pm", "clear", P); [adb("shell", "pm", "grant", P, "android.permission." + q) for q in ("CAMERA", "RECORD_AUDIO", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION")]
         adb("shell", "am", "start", "-W", "-n", f"{P}/.MainActivity"); a = adb("shell", "pidof", P).strip()
         time.sleep(7)
         if not a or adb("shell", "pidof", P).strip() != a: chet += 1; print("VĂNG ở lần mở", i + 1)
@@ -126,6 +126,22 @@ const u=new Uint8Array(await f.arrayBuffer());u[u.length-3000]^=1;if((await XT.k
     if b"GHIDAU1" not in pathlib.Path(d + "/a.jpg").read_bytes(): raise RuntimeError("tệp trong thư viện không có mã")
     return v
 buoc("mã xác thực ảnh", ma_xac_thuc)
+
+def quay_video():
+    """Quay thật bằng bộ nén của máy, kéo tệp từ thư viện về đọc cấu trúc MP4."""
+    import struct, tempfile
+    ma = js("""const o=[];for(const c of['avc1.640028','avc1.42e028','avc1.42001f'])o.push(c+':'+(typeof VideoEncoder!=='undefined'&&(await VideoEncoder.isConfigSupported({codec:c,width:720,height:960,bitrate:4e6}).catch(()=>({}))).supported));for(const c of['mp4a.40.2','opus'])o.push(c+':'+(typeof AudioEncoder!=='undefined'&&(await AudioEncoder.isConfigSupported({codec:c,sampleRate:48000,numberOfChannels:1,bitrate:96000}).catch(()=>({}))).supported));return o.join(' ')""")
+    print("     bộ nén:", ma)
+    r = json.loads(js("""X();const n=document.querySelectorAll('#grid button').length;E('mV').click();await D(4000);E('shot').click();await C(()=>E('app').classList.contains('quay'),'bắt đầu quay',30000);await D(8000);const t=E('vT0').textContent;E('shot').click();await C(()=>document.querySelectorAll('#grid button').length===n+1,'lưu video: '+E('toast').textContent,60000);await D(1500);E('album').click();document.querySelector('#grid button').click();await C(()=>E('vv').duration>1,'phát lại',20000);E('vv').muted=true;await E('vv').play();await D(1500);const p=E('vv').currentTime;E('vv').pause();return JSON.stringify({t,dai:E('vv').duration,rong:E('vv').videoWidth,cao:E('vv').videoHeight,p,ky:!E('vK').hidden,loi:JSON.parse(localStorage.getItem('ghidau.loi')||'[]').map(x=>x.detail.slice(0,160))})"""))
+    anh("4e-video")
+    ten = [x for x in adb("shell", "ls", "-t", "/sdcard/Movies/GhiDau").split() if x.endswith(".mp4")][0]; d = tempfile.mkdtemp(); adb("pull", f"/sdcard/Movies/GhiDau/{ten}", d + "/a.mp4"); b = pathlib.Path(d + "/a.mp4").read_bytes()
+    khung = [struct.unpack(">I", b[m.start() + 12:m.start() + 16])[0] for m in re.finditer(b"stsz", b)]
+    am = "AAC" if b"mp4a" in b else "Opus" if b"Opus" in b else "không tiếng"
+    if b"avc1" not in b or r["p"] < .3 or not r["ky"] or b"GhiDauMaXacThuc1" not in b: raise RuntimeError(f"{r} | {am} {len(b)}")
+    kq = js("""X();const f=await(await fetch(NAT.nguon(await new Promise(ok=>{const q=indexedDB.open('ghidau',1);q.onsuccess=()=>{const g=q.result.transaction('p').objectStore('p').getAll();g.onsuccess=()=>ok(g.result.sort((a,b)=>b.id-a.id)[0].uri)}})))).blob();const t=performance.now(),r=await XT.kiem(f);E('mA').click();await D(2500);return r.kq+' '+(r.w||[]).join()+' trong '+Math.round(performance.now()-t-2500)+' ms'""")
+    if not kq.startswith("vua"): raise RuntimeError(kq)
+    return f"{ten}, {r['rong']}x{r['cao']}, {r['dai']:.1f} giây, {khung} mẫu, {am}, {len(b) // 1024} KB, kiểm: {kq}, lỗi {r['loi']}"
+buoc("quay video có dấu", quay_video); js("X();return 1"); time.sleep(1)
 
 def gio_gian():
     """Chỉnh đồng hồ máy nhanh 3 ngày và đổi múi giờ. Ảnh vẫn phải ghi giờ thật, múi giờ nơi chụp."""
