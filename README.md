@@ -31,7 +31,7 @@ Android 7 trở lên · 8 ngôn ngữ: Việt, Anh, Trung, Hàn, Nhật, Thái, 
 
 **Ảnh có dấu**
 - 5 mẫu: Cơ bản, Công việc, Chấm công, Trước / Sau, Một dòng.
-- Tự điền địa chỉ theo vị trí. Thêm ghi chú, người thực hiện, logo.
+- Tự ghi giờ chuẩn, tọa độ, địa chỉ. Thêm vị trí cụ thể (ví dụ: tầng 3), ghi chú, người thực hiện, logo.
 - Đổi font, cỡ chữ, màu, vị trí dấu. Dấu tự xoay theo hướng cầm máy.
 - Chụp liên tiếp: ảnh bay về Album, máy sẵn sàng cho tấm sau.
 
@@ -59,6 +59,7 @@ Chỉ tải từ trang này. Mỗi bản phát hành có mã SHA-256 để đố
 | Sửa nội dung, font, màu, logo | Bấm **Sửa dấu**. |
 | Sửa ghi chú tấm vừa chụp | Mở **Album**, chạm vào ảnh đó. |
 | Đóng dấu ảnh có sẵn | **Album** > **Đóng dấu ảnh có sẵn**. |
+| Chia sẻ hoặc xóa nhiều ảnh | **Album** > **Chọn nhiều**. |
 | Làm báo cáo nhiều ảnh | **Album** > **Báo cáo PDF**, chọn ảnh theo thứ tự. |
 | Quét giấy tờ, xử lý PDF | Bấm **Quét & PDF**. |
 | Quét nhiều trang một lượt | **Quét & PDF** > **Quét tài liệu**, chọn **Hàng loạt**, chụp lần lượt rồi bấm **Xong**. |
@@ -68,7 +69,9 @@ Bấm dấu **?** ở góc trên để xem hướng dẫn này trong ứng dụn
 
 ## Cần biết
 
-- Giờ và vị trí lấy từ điện thoại nên có thể bị chỉnh. Dấu trên ảnh giúp ghi chép, không thay chứng cứ pháp lý.
+- **Ngày giờ, tọa độ và địa chỉ do ứng dụng tự ghi, không sửa được.** Giờ lấy từ máy chủ giờ hoặc vệ tinh, múi giờ theo nơi chụp. Chỉnh đồng hồ điện thoại không làm đổi giờ trên ảnh.
+- Chưa đối chiếu được giờ, chưa có vị trí hoặc gặp vị trí giả lập thì ảnh ghi rõ điều đó.
+- Máy đã can thiệp hệ thống vẫn có thể qua mặt ứng dụng, và ảnh có thể bị sửa bằng phần mềm khác. Dấu trên ảnh giúp ghi chép, không thay chứng cứ pháp lý.
 - Chữ ký trong ứng dụng là hình ảnh, không phải chữ ký số.
 - Ảnh chỉ giữ trong Album sẽ mất khi gỡ ứng dụng.
 - Ảnh và tài liệu được xử lý trên máy. Xem [Chính sách quyền riêng tư](CHINH-SACH-RIENG-TU.md).

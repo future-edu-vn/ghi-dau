@@ -6,15 +6,21 @@ import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.location.Address;
 import android.location.Geocoder;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
 import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.CancellationSignal;
 import android.os.Environment;
+import android.os.Looper;
 import android.os.ParcelFileDescriptor;
+import android.os.SystemClock;
 import android.print.PageRange;
 import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
@@ -24,6 +30,7 @@ import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.OrientationEventListener;
 import androidx.activity.OnBackPressedCallback;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.PermissionState;
@@ -39,17 +46,23 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /** Các việc trang web không tự làm được: lưu vào thư viện, chia sẻ, in, tra địa chỉ, hướng cầm máy, nút Quay lại. */
 @CapacitorPlugin(
     name = "GhiDau",
-    permissions = @Permission(alias = "luu", strings = { Manifest.permission.WRITE_EXTERNAL_STORAGE })
+    permissions = {
+        @Permission(alias = "luu", strings = { Manifest.permission.WRITE_EXTERNAL_STORAGE }),
+        @Permission(alias = "vitri", strings = { Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION })
+    }
 )
-public class GhiDauPlugin extends Plugin {
+public class GhiDauPlugin extends Plugin implements LocationListener {
 
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private OrientationEventListener huong;
@@ -57,6 +70,7 @@ public class GhiDauPlugin extends Plugin {
 
     @Override
     public void load() {
+        layGio();
         File[] cu = thuMuc().listFiles();
         if (cu != null) for (File f : cu) xoa(f);
 
@@ -91,15 +105,19 @@ public class GhiDauPlugin extends Plugin {
     protected void handleOnResume() {
         gocCu = -1;
         if (huong != null && huong.canDetectOrientation()) huong.enable();
+        layGio();
+        if (muonVT) theoDoi();
     }
 
     @Override
     protected void handleOnPause() {
         if (huong != null) huong.disable();
+        thoiVT();
     }
 
     @Override
     protected void handleOnDestroy() {
+        thoiVT();
         io.shutdown();
     }
 
@@ -323,6 +341,162 @@ public class GhiDauPlugin extends Plugin {
                 }
             } catch (Exception ignored) {}
             call.resolve(j);
+        });
+    }
+
+    /* ---------- Giờ chuẩn ---------- */
+
+    private void layGio() {
+        Gio.lamMoi(getContext().getApplicationContext(), () -> bridge.triggerWindowJSEvent("ghidaugio", "{}"));
+    }
+
+    /** tin: giờ đã đối chiếu, 0 nếu chưa có. he: đồng hồ của máy. */
+    @PluginMethod
+    public void gio(PluginCall call) {
+        layGio();
+        JSObject j = new JSObject();
+        j.put("tin", Gio.chuan(getContext()));
+        j.put("nguon", Gio.nguon());
+        j.put("he", System.currentTimeMillis());
+        call.resolve(j);
+    }
+
+    /* ---------- Vị trí: nhận liên tục khi app đang mở, biết vị trí có phải giả lập không ---------- */
+
+    private boolean muonVT = false, dangVT = false;
+    private Location tot;
+
+    private boolean coQuyenVT() {
+        for (String q : new String[] { Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION })
+            if (ContextCompat.checkSelfPermission(getContext(), q) == PackageManager.PERMISSION_GRANTED) return true;
+        return false;
+    }
+
+    @PluginMethod
+    public void batVT(PluginCall call) {
+        // Lúc mở app chỉ hỏi khi chưa từng từ chối; bấm nút vị trí thì luôn hỏi lại
+        if (!coQuyenVT() && (Boolean.TRUE.equals(call.getBoolean("hoi")) || getPermissionState("vitri") != PermissionState.DENIED)) {
+            requestPermissionForAlias("vitri", call, "sauVT");
+            return;
+        }
+        sauVT(call);
+    }
+
+    @PermissionCallback
+    private void sauVT(PluginCall call) {
+        if (!coQuyenVT()) {
+            call.reject("Chưa được cấp quyền vị trí");
+            return;
+        }
+        getActivity().runOnUiThread(() -> {
+            muonVT = true;
+            if (theoDoi()) call.resolve();
+            else call.reject("Định vị đang tắt. Chưa được cấp quyền dùng vị trí");
+        });
+    }
+
+    private boolean theoDoi() {
+        thoiVT();
+        LocationManager m = (LocationManager) getContext().getSystemService(Context.LOCATION_SERVICE);
+        if (m == null || !coQuyenVT()) return false;
+        boolean bat = false;
+        tot = null;
+        for (String n : m.getAllProviders()) {
+            if (LocationManager.PASSIVE_PROVIDER.equals(n)) continue;
+            try {
+                Location cu = m.getLastKnownLocation(n);
+                if (cu != null && tuoi(cu) < 60_000) onLocationChanged(cu);
+                m.requestLocationUpdates(n, 3000, 0, this, Looper.getMainLooper());
+                dangVT = true;
+                bat |= m.isProviderEnabled(n);
+            } catch (SecurityException | IllegalArgumentException ignored) {
+                // Chỉ được cấp vị trí gần đúng thì không dùng được GPS, vẫn dùng nguồn khác
+            }
+        }
+        return bat;
+    }
+
+    private void thoiVT() {
+        if (!dangVT) return;
+        dangVT = false;
+        LocationManager m = (LocationManager) getContext().getSystemService(Context.LOCATION_SERVICE);
+        if (m != null) m.removeUpdates(this);
+    }
+
+    private static long tuoi(Location l) {
+        return Math.max(0, SystemClock.elapsedRealtime() - l.getElapsedRealtimeNanos() / 1_000_000);
+    }
+
+    @SuppressWarnings("deprecation")
+    private static boolean giaLap(Location l) {
+        return Build.VERSION.SDK_INT >= 31 ? l.isMock() : l.isFromMockProvider();
+    }
+
+    @Override
+    public void onLocationChanged(Location l) {
+        boolean gia = giaLap(l);
+        // Có vị trí giả lập thì báo ngay, không để nguồn khác che đi trong 30 giây
+        if (!gia && tot != null) {
+            if (giaLap(tot) && tuoi(tot) < 30_000) return;
+            if (!giaLap(tot) && tuoi(tot) < 10_000 && l.getAccuracy() > tot.getAccuracy() * 1.3f) return;
+        }
+        tot = l;
+        if (!gia && LocationManager.GPS_PROVIDER.equals(l.getProvider())
+            && Gio.veTinh(getContext(), l.getTime(), l.getElapsedRealtimeNanos() / 1_000_000)) bridge.triggerWindowJSEvent("ghidaugio", "{}");
+        JSObject j = new JSObject();
+        j.put("lat", l.getLatitude());
+        j.put("lon", l.getLongitude());
+        j.put("acc", l.hasAccuracy() ? l.getAccuracy() : 0);
+        j.put("tuoi", tuoi(l));
+        j.put("gia", gia);
+        bridge.triggerWindowJSEvent("ghidauvitri", j.toString());
+    }
+
+    // Android 10 trở xuống gọi các hàm này; thiếu thì app văng
+    @Override
+    public void onStatusChanged(String p, int s, Bundle b) {}
+
+    @Override
+    public void onProviderEnabled(String p) {}
+
+    @Override
+    public void onProviderDisabled(String p) {}
+
+    /** Chia sẻ nhiều ảnh một lượt. */
+    @PluginMethod
+    public void shareN(PluginCall call) {
+        io.execute(() -> {
+            try {
+                JSONArray a = new JSONArray(call.getString("ds", "[]"));
+                File d = new File(thuMuc(), "gui_" + System.currentTimeMillis());
+                d.mkdirs();
+                ArrayList<Uri> us = new ArrayList<>();
+                ClipData k = null;
+                for (int i = 0; i < a.length(); i++) {
+                    JSONObject x = a.getJSONObject(i);
+                    String id = x.getString("id");
+                    if (!id.matches("[A-Za-z0-9_]{1,60}")) throw new IOException("id");
+                    File o = new File(d, sach(x.getString("name"), "GhiDau.jpg"));
+                    if (!new File(thuMuc(), id).renameTo(o)) throw new IOException("rename");
+                    Uri u = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", o);
+                    us.add(u);
+                    if (k == null) k = ClipData.newRawUri("", u);
+                    else k.addItem(new ClipData.Item(u));
+                }
+                if (us.isEmpty()) throw new IOException("rỗng");
+                Intent i = new Intent(us.size() > 1 ? Intent.ACTION_SEND_MULTIPLE : Intent.ACTION_SEND);
+                i.setType("image/jpeg");
+                if (us.size() > 1) i.putParcelableArrayListExtra(Intent.EXTRA_STREAM, us);
+                else i.putExtra(Intent.EXTRA_STREAM, us.get(0));
+                i.setClipData(k);
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                getActivity().runOnUiThread(() -> {
+                    getActivity().startActivity(Intent.createChooser(i, null));
+                    call.resolve();
+                });
+            } catch (Exception e) {
+                call.reject("Không chia sẻ được", e);
+            }
         });
     }
 }

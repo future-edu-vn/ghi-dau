@@ -8,3 +8,5 @@ Sua doi / Modified: lib/ocr/worker.min.js, ham initialize doc l.code thay cho l.
 Phong chu / Fonts: Be Vietnam Pro, Roboto Condensed, Lora, JetBrains Mono, Patrick Hand, VT323 (Fontsource) - SIL OFL 1.1
 
 Baloo 2 (chữ trong logo, đã đổi thành nét vẽ): SIL Open Font License 1.1
+
+Múi giờ theo tọa độ (vung.js): @photostructure/tz-lookup 11.8.0, CC0 1.0. Đường biên Việt - Trung: timezone-boundary-builder qua geo-tz, dữ liệu © OpenStreetMap contributors, giấy phép ODbL 1.0.

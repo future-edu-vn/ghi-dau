@@ -1,5 +1,6 @@
-- Quét tài liệu luôn mở camera sau, có viền tự nhận mép giấy khi ngắm.
-- Quét một trang rồi lưu ngay, hoặc quét hàng loạt thành một tệp PDF.
-- Xoay trang, mở và xuất PDF nhanh hơn nhiều; xoay không làm giảm chất lượng ảnh.
-- Lưu trang quét thành ảnh: mỗi trang một ảnh trong thư viện, không còn gói thành tệp zip.
-- Album nhẹ hơn khi có nhiều ảnh. Bảng xuất tệp và xem trang gọn hơn.
+- Ngày giờ, tọa độ, địa chỉ do app tự ghi, không sửa được. Chỉnh đồng hồ điện thoại không làm đổi giờ trên ảnh.
+- Múi giờ theo nơi chụp, đúng cả ở vùng biên. Ảnh ghi kèm GMT.
+- Nhận ra vị trí giả lập. Chưa có giờ chuẩn hoặc vị trí thì ảnh ghi rõ.
+- Đổi Vào ca / Ra ca, Trước / Sau ngay trên khung ngắm.
+- Chọn nhiều ảnh trong Album để chia sẻ hoặc xóa một lượt.
+- Quét tài liệu bằng camera sau, một trang hoặc hàng loạt. Xoay và xuất PDF nhanh hơn.

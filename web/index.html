@@ -45,7 +45,7 @@ video{object-fit:cover}#frz{object-fit:contain;background:#241212}#bay{position:
 .hint{position:absolute;left:10px;top:62px;max-width:72%;background:#fff;color:#241212;border-radius:10px;padding:6px 12px;font-size:14px}
 .on{color:var(--redink)}.top h1 svg:first-child{width:34px;height:34px}.top h1 svg:last-child{height:32px;width:auto}
 @media(max-width:360px){.top{gap:0;padding:6px 4px}.top button{min-width:40px;padding:0 8px}}
-.qk{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 20px)}.qk span:empty{display:none}.qk button{background:#241212b8;color:#fff;border-radius:22px;padding:0 11px;height:44px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}.qk svg.i{margin:0;flex:none}.qk svg.i{width:20px;height:20px}.qk [aria-pressed=true]{background:#fff;color:#241212}
+.qk{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 20px)}.qk span:empty{display:none}.qk button{background:#241212b8;color:#fff;border-radius:22px;padding:0 11px;height:44px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}.qk #qS{background:var(--red)}.qk [hidden]{display:none}.qk svg.i{margin:0;flex:none}.qk svg.i{width:20px;height:20px}.qk [aria-pressed=true]{background:#fff;color:#241212}
 #count{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;color:#fff;font-size:120px;font-weight:700;line-height:1;text-shadow:0 2px 24px #000a}
 </style>
 <header class="top">
@@ -57,7 +57,7 @@ video{object-fit:cover}#frz{object-fit:contain;background:#241212}#bay{position:
 </header>
 <main class="view" id="view"><div class="box" id="box"><canvas id="scene"></canvas><video id="video" playsinline muted hidden></video><canvas id="over"></canvas><img id="frz" alt="" hidden></div>
 <div class="ov" id="ov"><p class="hint" id="hint" style="margin:0"></p>
-<div class="qk"><button id="qR"></button><button id="qT"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span></span></button><button id="qG"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/></svg></button><button id="qF"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><circle cx="8.500" cy="15" r="5"/><circle cx="15.500" cy="15" r="5"/></svg><span></span></button></div><div id="count" hidden></div>
+<div class="qk"><button id="qS"></button><button id="qR"></button><button id="qT"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span></span></button><button id="qG"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/></svg></button><button id="qF"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><circle cx="8.500" cy="15" r="5"/><circle cx="15.500" cy="15" r="5"/></svg><span></span></button></div><div id="count" hidden></div>
 <div class="zoom" id="zoom" hidden><button data-z="3">3×</button><button data-z="2">2×</button><button data-z="1" aria-pressed="true">1×</button></div></div></main>
 <style>
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 4px;scrollbar-width:none}
@@ -107,6 +107,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 #styP{position:sticky;top:60px;z-index:1;background:#241212;margin:0 -18px}#styP canvas{display:block;margin:auto;max-width:100%}
 #pages{display:grid;gap:14px}#pages img{width:100%;border:1px solid var(--mute)}
 .grid button{padding:0;aspect-ratio:3/4;border-radius:6px;overflow:hidden}.grid img{width:100%;height:100%;object-fit:cover;display:block}
+#aBar{position:sticky;bottom:0;background:var(--bg);padding:10px 0 4px;display:flex;align-items:center;gap:8px}#aBar[hidden]{display:none}#aBar b{flex:1}#aBar button{padding:0 18px}
 #pv{display:block;max-width:100%;max-height:62vh;margin:auto;border-radius:6px}
 #toast{position:fixed;inset:auto 0 190px;margin:0 auto!important;width:fit-content;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;max-width:90%;border:0}
 </style>
@@ -115,10 +116,10 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <div id="stWrap" class="seg"></div>
 <label class="f"><span data-t="job"></span><input id="job" maxlength="80"></label>
 <label class="f"><span data-t="by"></span><input id="by" maxlength="60"></label>
-<label class="f"><span data-t="place"></span><input id="place" maxlength="160" list="places"><datalist id="places"></datalist></label>
+<label class="f"><span data-t="spotI"></span><input id="place" maxlength="160" list="places"><datalist id="places"></datalist></label>
 <div class="nat"><label class="sw"><span data-t="autoP"></span><input type="checkbox" id="autoP"></label><p class="note" data-t="autoPN"></p></div>
 <label class="f"><span data-t="note"></span><textarea id="note" rows="2" maxlength="240"></textarea></label>
-<label class="sw"><span data-t="showDate"></span><input type="checkbox" id="sDate"></label>
+<p class="note" data-t="khoa"></p>
 <label class="sw"><span data-t="showPlace"></span><input type="checkbox" id="sPlace"></label>
 <label class="sw"><span data-t="showGps"></span><input type="checkbox" id="sGps"></label>
 </div></dialog>
@@ -159,11 +160,11 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <p class="note nat" id="ver"></p><a class="go nat" id="upd" hidden target="_blank" rel="noopener" style="display:grid;place-items:center;min-height:44px;border-radius:12px;text-decoration:none" href="https://github.com/future-edu-vn/ghi-dau/releases/latest"></a>
 </div></dialog>
 <dialog id="dAlbum" class="full"><div class="head"><h2 data-t="album"></h2><button data-x data-a="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="body">
-<div class="row"><button class="go" id="rep" data-t="report"></button><button class="alt" id="imp" data-t="imp"></button></div><p class="note" id="empty" data-t="empty"></p><div class="grid" id="grid"></div></div></dialog>
+<div class="row"><button class="go" id="rep" data-t="report"></button><button class="alt" id="imp" data-t="imp"></button><button class="alt" id="aSel"></button></div><p class="note" id="empty" data-t="empty"></p><div class="grid" id="grid"></div><div id="aBar" hidden><b id="aN"></b><button class="alt" id="aSh" data-t="share"></button><button class="alt" id="aDel"></button></div></div></dialog>
 <dialog id="dView" class="full"><div class="head"><h2 id="vT"></h2><button data-x data-a="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="body">
 <img id="pv" alt=""><label class="f" id="vnW"><span data-t="note"></span><input id="vNote" maxlength="240"></label>
 <div class="row"><button class="go" id="vSave" data-t="save"></button><button class="alt" id="vShare" data-t="share"></button><button class="alt" id="vDel" data-t="del"></button></div>
-<p class="note" data-t="hold"></p></div></dialog>
+<p class="note" id="vH"></p></div></dialog>
 <dialog id="dRep" class="full"><div class="head"><h2 data-t="report"></h2><button data-x data-a="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="body">
 <label class="f"><span data-t="rTitle"></span><input id="rTitle" maxlength="120"></label>
 <label class="f"><span data-t="rBy"></span><input id="rBy" maxlength="120"></label>
@@ -180,6 +181,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <dialog id="dLoi"><div class="head"><h2 data-t="erT"></h2></div><div class="body"><p style="margin:0" data-t="erM"></p><p class="note" data-t="erN"></p><div class="row"><button class="alt" id="erK" data-t="erNo"></button><button class="go" id="erC" data-t="erYes"></button></div></div></dialog>
 <div id="toast" popover="manual" role="status"></div>
 
+<script src="vung.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -195,7 +197,7 @@ torch:["Đèn","Light","补光灯","조명","ライト","ไฟฉาย","Lampu
 flip:["Đổi camera","Switch camera","切换镜头","카메라 전환","カメラ切替","สลับกล้อง","Ganti kamera","Cambiar cámara"],
 gps:["Lấy vị trí","Get location","获取位置","위치 가져오기","位置を取得","รับตำแหน่ง","Ambil lokasi","Obtener ubicación"],
 gpsOk:["Đã có vị trí","Location found","已获取位置","위치 확인됨","位置を取得しました","ได้ตำแหน่งแล้ว","Lokasi didapat","Ubicación obtenida"],
-gpsNo:["Không lấy được vị trí ở đây. Có thể nhập địa điểm trong Sửa dấu.","Location is unavailable here. You can type a place in Edit stamp.","此处无法获取位置，可在“编辑水印”中填写地点。","여기서는 위치를 가져올 수 없습니다. 스탬프 편집에서 장소를 입력하세요.","ここでは位置を取得できません。スタンプ編集で場所を入力できます。","ไม่สามารถรับตำแหน่งได้ที่นี่ พิมพ์สถานที่ในแก้ตราประทับได้","Lokasi tidak tersedia di sini. Tulis tempat di Ubah cap.","Ubicación no disponible aquí. Escriba el lugar en Editar sello."],
+gpsNo:["Không lấy được vị trí. Hãy bật định vị và cho phép ứng dụng dùng vị trí.", "Location is unavailable. Turn on location and allow the app to use it.", "无法获取位置。请开启定位并允许应用使用位置。", "위치를 가져올 수 없습니다. 위치를 켜고 앱에 허용하세요.", "位置を取得できません。位置情報をオンにし、アプリに許可してください。", "รับตำแหน่งไม่ได้ เปิดตำแหน่งและอนุญาตให้แอปใช้", "Lokasi tidak tersedia. Nyalakan lokasi dan izinkan aplikasi.", "Ubicación no disponible. Actívela y permita que la app la use."],
 sample:["Cảnh mẫu. Bấm nút đỏ để chụp.","Sample scene. Tap the red button to take a photo.","示例画面。点击红色按钮拍照。","예시 화면입니다. 빨간 버튼을 눌러 촬영하세요.","サンプル画面です。赤いボタンで撮影します。","ภาพตัวอย่าง แตะปุ่มสีแดงเพื่อถ่ายภาพ","Contoh tampilan. Ketuk tombol merah untuk memotret.","Escena de ejemplo. Pulse el botón rojo para tomar una foto."],
 basic:["Cơ bản","Basic","基本","기본","基本","พื้นฐาน","Dasar","Básico"],
 work:["Công việc","Job","工作","작업","作業","งาน","Pekerjaan","Trabajo"],
@@ -213,7 +215,6 @@ place:["Địa điểm","Place","地点","장소","場所","สถานที�
 note:["Ghi chú","Note","备注","메모","メモ","หมายเหตุ","Catatan","Nota"],
 time:["Thời gian","Time","时间","시간","日時","เวลา","Waktu","Fecha y hora"],
 coord:["Tọa độ","Coordinates","坐标","좌표","座標","พิกัด","Koordinat","Coordenadas"],
-showDate:["Hiện ngày giờ","Show date and time","显示日期时间","날짜와 시간 표시","日時を表示","แสดงวันและเวลา","Tampilkan tanggal dan waktu","Mostrar fecha y hora"],
 showPlace:["Hiện địa điểm","Show place","显示地点","장소 표시","場所を表示","แสดงสถานที่","Tampilkan tempat","Mostrar lugar"],
 showGps:["Hiện tọa độ GPS","Show GPS coordinates","显示 GPS 坐标","GPS 좌표 표시","GPS座標を表示","แสดงพิกัด GPS","Tampilkan koordinat GPS","Mostrar coordenadas GPS"],
 pos:["Vị trí dấu","Stamp position","水印位置","스탬프 위치","スタンプの位置","ตำแหน่งตรา","Posisi cap","Posición del sello"],
@@ -230,7 +231,7 @@ stLang:["Ngôn ngữ trên ảnh","Language on photos","照片上的语言","사
 same:["Giống ứng dụng","Same as app","与应用相同","앱과 동일","アプリと同じ","เหมือนแอป","Sama dengan aplikasi","Igual que la app"],
 about:["Về Ghi Dấu","About Ghi Dấu","关于 Ghi Dấu","Ghi Dấu 정보","Ghi Dấuについて","เกี่ยวกับ Ghi Dấu","Tentang Ghi Dấu","Acerca de Ghi Dấu"],
 a1:["Miễn phí, không quảng cáo, không cần tài khoản. Ảnh, vị trí và nội dung nhập nằm trên máy của bạn; ứng dụng không gửi đi đâu.","Free, no ads, no account. Photos, location and text stay on your device; the app sends them nowhere.","免费、无广告、无需账号。照片、位置和输入内容只保存在您的设备上，应用不会发送。","무료이며 광고와 계정이 없습니다. 사진, 위치, 입력 내용은 기기에만 저장되고 앱은 어디에도 전송하지 않습니다.","無料、広告なし、アカウント不要。写真、位置、入力内容は端末内に保存され、アプリはどこにも送信しません。","ฟรี ไม่มีโฆษณา ไม่ต้องมีบัญชี ภาพ ตำแหน่ง และข้อความอยู่ในเครื่องของคุณ แอปไม่ส่งไปที่ใด","Gratis, tanpa iklan, tanpa akun. Foto, lokasi, dan teks tetap di perangkat Anda; aplikasi tidak mengirimnya.","Gratis, sin anuncios ni cuenta. Las fotos, la ubicación y el texto quedan en su dispositivo; la app no los envía."],
-a2:["Giờ và vị trí lấy từ điện thoại nên có thể bị chỉnh. Dấu trên ảnh giúp ghi chép, không thay thế chứng cứ pháp lý.","Time and location come from the phone and can be altered. The stamp is a record, not legal proof.","时间和位置来自手机，可能被更改。水印仅供记录，不能作为法律证据。","시간과 위치는 휴대폰에서 가져오므로 변경될 수 있습니다. 스탬프는 기록용이며 법적 증거가 아닙니다.","日時と位置は端末の情報で、変更される可能性があります。スタンプは記録用で、法的証拠ではありません。","เวลาและตำแหน่งมาจากโทรศัพท์และอาจถูกแก้ไขได้ ตราประทับใช้เพื่อบันทึก ไม่ใช่หลักฐานทางกฎหมาย","Waktu dan lokasi berasal dari ponsel dan bisa diubah. Cap ini adalah catatan, bukan bukti hukum.","La hora y la ubicación provienen del teléfono y pueden alterarse. El sello es un registro, no una prueba legal."],
+a2:["Giờ lấy từ máy chủ giờ hoặc vệ tinh, múi giờ theo nơi chụp. Chưa đối chiếu được thì ảnh ghi rõ. Dấu trên ảnh giúp ghi chép, không thay thế chứng cứ pháp lý.", "Time comes from a time server or satellites, and the time zone from where you shoot. If it can't be verified, the photo says so. The stamp is a record, not legal proof.", "时间取自时间服务器或卫星，时区按拍摄地点确定。无法核对时照片会注明。水印仅供记录，不能作为法律证据。", "시간은 시간 서버나 위성에서, 시간대는 촬영 위치에서 정합니다. 확인되지 않으면 사진에 표시됩니다. 스탬프는 기록용이며 법적 증거가 아닙니다.", "時刻は時刻サーバーか衛星、時間帯は撮影場所から決めます。照合できない場合は写真に明記します。スタンプは記録用で、法的証拠ではありません。", "เวลามาจากเซิร์ฟเวอร์เวลาหรือดาวเทียม เขตเวลาตามจุดที่ถ่าย หากตรวจสอบไม่ได้ภาพจะระบุไว้ ตราใช้เพื่อบันทึก ไม่ใช่หลักฐานทางกฎหมาย", "Waktu berasal dari server waktu atau satelit, zona waktu dari tempat memotret. Jika belum bisa dicek, foto akan menyebutkannya. Cap ini catatan, bukan bukti hukum.", "La hora viene de un servidor horario o de satélites, y la zona horaria del lugar de la foto. Si no se puede verificar, la foto lo indica. El sello es un registro, no una prueba legal."],
 imp:["Đóng dấu ảnh có sẵn","Stamp existing photos","为已有照片加水印","기존 사진에 스탬프","既存の写真にスタンプ","ประทับตราภาพที่มีอยู่","Beri cap pada foto yang ada","Sellar fotos existentes"],
 empty:["Ảnh đã đóng dấu sẽ nằm ở đây.","Your stamped photos will appear here.","加水印的照片会显示在这里。","스탬프를 찍은 사진이 여기에 표시됩니다.","スタンプ済みの写真がここに表示されます。","ภาพที่ประทับตราแล้วจะแสดงที่นี่","Foto yang sudah dicap akan muncul di sini.","Sus fotos selladas aparecerán aquí."],
 save:["Lưu về máy","Save to device","保存到设备","기기에 저장","端末に保存","บันทึกลงเครื่อง","Simpan ke perangkat","Guardar en el dispositivo"],
@@ -238,9 +239,18 @@ share:["Chia sẻ","Share","分享","공유","共有","แชร์","Bagikan","
 del:["Xóa","Delete","删除","삭제","削除","ลบ","Hapus","Eliminar"],
 del2:["Bấm lần nữa để xóa","Tap again to delete","再次点击以删除","한 번 더 누르면 삭제","もう一度押すと削除","แตะอีกครั้งเพื่อลบ","Ketuk lagi untuk menghapus","Pulse otra vez para eliminar"],
 hold:["Nếu không lưu được, nhấn giữ vào ảnh rồi chọn tải ảnh.","If saving fails, press and hold the photo and choose to download it.","如果无法保存，请长按照片并选择下载。","저장이 안 되면 사진을 길게 눌러 다운로드하세요.","保存できない場合は、写真を長押ししてダウンロードしてください。","หากบันทึกไม่ได้ ให้แตะค้างที่ภาพแล้วเลือกดาวน์โหลด","Jika gagal menyimpan, tekan lama foto lalu pilih unduh.","Si no se guarda, mantenga pulsada la foto y elija descargarla."],
+spot:["Vị trí cụ thể", "Exact spot", "具体位置", "상세 위치", "詳細な場所", "จุดที่แน่นอน", "Titik lokasi", "Punto exacto"],
+spotI:["Vị trí cụ thể (tự nhập, ví dụ: tầng 3)", "Exact spot (typed by you, e.g. floor 3)", "具体位置（自行填写，如 3 楼）", "상세 위치(직접 입력, 예: 3층)", "詳細な場所（手入力、例: 3階）", "จุดที่แน่นอน (พิมพ์เอง เช่น ชั้น 3)", "Titik lokasi (isi sendiri, mis. lantai 3)", "Punto exacto (escrito por usted, p. ej. piso 3)"],
+khoa:["Ngày giờ, tọa độ và địa chỉ do ứng dụng tự ghi, không sửa được. Có thể ẩn địa chỉ hoặc tọa độ khi cần riêng tư.", "Date, time, coordinates and address are recorded by the app and can't be edited. You can hide the address or coordinates for privacy.", "日期、时间、坐标和地址由应用自动记录，不能修改。需要保护隐私时可隐藏地址或坐标。", "날짜, 시간, 좌표, 주소는 앱이 기록하며 수정할 수 없습니다. 개인정보를 위해 주소나 좌표를 숨길 수 있습니다.", "日時、座標、住所はアプリが記録し、編集できません。必要なら住所や座標を非表示にできます。", "วันที่ เวลา พิกัด และที่อยู่แอปบันทึกเอง แก้ไขไม่ได้ ซ่อนที่อยู่หรือพิกัดได้เพื่อความเป็นส่วนตัว", "Tanggal, jam, koordinat, dan alamat dicatat aplikasi dan tidak bisa diubah. Alamat atau koordinat bisa disembunyikan demi privasi.", "La app registra fecha, hora, coordenadas y dirección, y no se pueden editar. Puede ocultar la dirección o las coordenadas por privacidad."],
+chuaDC:["Giờ máy, chưa đối chiếu", "Phone time, not verified", "手机时间，未核对", "휴대폰 시간, 미확인", "端末の時刻、未照合", "เวลาเครื่อง ยังไม่ตรวจสอบ", "Jam ponsel, belum dicek", "Hora del teléfono, sin verificar"],
+koVT:["Chưa xác định vị trí", "Location not available", "未获取位置", "위치 미확인", "位置を取得できていません", "ยังไม่ทราบตำแหน่ง", "Lokasi belum diketahui", "Ubicación no disponible"],
+viGia:["Vị trí giả lập, không ghi nhận", "Mock location, not recorded", "模拟位置，不予记录", "가상 위치, 기록 안 함", "擬似位置のため記録しません", "ตำแหน่งจำลอง ไม่บันทึก", "Lokasi palsu, tidak dicatat", "Ubicación simulada, no registrada"],
+gioSai:["Đồng hồ điện thoại đang sai. Ảnh vẫn ghi giờ chuẩn.", "The phone clock is wrong. Photos still use the correct time.", "手机时钟不准，照片仍使用标准时间。", "휴대폰 시계가 틀립니다. 사진에는 정확한 시간이 기록됩니다.", "端末の時計がずれています。写真には正しい時刻を記録します。", "นาฬิกาเครื่องไม่ตรง ภาพยังใช้เวลามาตรฐาน", "Jam ponsel salah. Foto tetap memakai waktu yang benar.", "El reloj del teléfono está mal. Las fotos usan la hora correcta."],
+chon:["Chọn nhiều", "Select", "多选", "여러 장 선택", "複数選択", "เลือกหลายภาพ", "Pilih", "Seleccionar"],
+delN:["Xóa ở đây chỉ xóa trong Album. Bản đã lưu vào thư viện vẫn còn.", "Deleting here only removes it from the Album. The copy in your gallery stays.", "在此删除仅从应用相册移除，手机相册中的副本仍保留。", "여기서 삭제하면 앱 앨범에서만 지워지고 갤러리 사본은 남습니다.", "ここで削除してもアルバムから消えるだけで、ギャラリーの写真は残ります。", "การลบที่นี่ลบเฉพาะในอัลบั้ม สำเนาในแกลเลอรียังอยู่", "Menghapus di sini hanya dari Album. Salinan di galeri tetap ada.", "Al eliminar aquí solo se quita del Álbum. La copia de la galería permanece."],
 saved:["Đã lưu","Saved","已保存","저장했습니다","保存しました","บันทึกแล้ว","Tersimpan","Guardado"],
 fail:["Không thực hiện được. Hãy thử lại.","That didn't work. Please try again.","操作失败，请重试。","실패했습니다. 다시 시도하세요.","失敗しました。もう一度お試しください。","ไม่สำเร็จ โปรดลองอีกครั้ง","Gagal. Coba lagi.","No funcionó. Inténtelo de nuevo."],
-imported:["Ảnh nhập từ máy","Imported photo","导入的照片","가져온 사진","取り込んだ写真","ภาพที่นำเข้า","Foto impor","Foto importada"],
+imported:["Ảnh nhập từ máy, giờ và vị trí chưa xác thực", "Imported photo, time and place not verified", "导入的照片，时间和位置未核实", "가져온 사진, 시간과 위치 미확인", "取り込んだ写真、日時と場所は未確認", "ภาพที่นำเข้า เวลาและสถานที่ยังไม่ยืนยัน", "Foto impor, waktu dan tempat belum terverifikasi", "Foto importada, hora y lugar sin verificar"],
 report:["Báo cáo PDF","PDF report","PDF 报告","PDF 보고서","PDFレポート","รายงาน PDF","Laporan PDF","Informe PDF"],
 rTitle:["Tên báo cáo","Report title","报告标题","보고서 제목","レポート名","ชื่อรายงาน","Judul laporan","Título del informe"],
 rBy:["Người lập, đơn vị","Prepared by","编制人、单位","작성자, 소속","作成者・所属","ผู้จัดทำ หน่วยงาน","Disusun oleh","Elaborado por"],
@@ -339,10 +349,10 @@ g5d:["Trong Album, bấm Báo cáo PDF, chọn ảnh theo thứ tự, thêm chú
 g6:["Quét giấy tờ, xử lý PDF","Scan papers and handle PDFs","扫描文件与处理 PDF","문서 스캔과 PDF 작업","書類スキャンとPDF処理","สแกนเอกสารและจัดการ PDF","Pindai dokumen dan olah PDF","Escanear papeles y trabajar con PDF"],
 g6d:["Bấm Quét & PDF: quét tài liệu, đọc chữ trong ảnh, đọc mã QR, ghép, ký, khóa, nén PDF.","Tap Scan & PDF: scan documents, read text and QR codes, merge, sign, lock or compress PDFs.","点击“扫描与PDF”：扫描文档、识别文字和二维码，合并、签名、加密、压缩 PDF。","스캔·PDF를 누르세요. 문서 스캔, 글자와 QR 읽기, PDF 병합, 서명, 잠금, 압축이 가능합니다.","「スキャン」から、書類スキャン、文字とQRの読取、PDFの結合、署名、ロック、圧縮ができます。","แตะสแกน/PDF: สแกนเอกสาร อ่านข้อความและ QR รวม ลงชื่อ ล็อก บีบอัด PDF","Ketuk Pindai PDF: pindai dokumen, baca teks dan QR, gabung, tanda tangani, kunci, kompres PDF.","Pulse Escanear: escanee documentos, lea texto y QR, una, firme, proteja o comprima PDF."],
 g7:["Cần nhớ","Good to know","注意事项","알아두기","知っておくこと","ควรรู้","Perlu diingat","Tenga en cuenta"],
-g7d:["Giờ và vị trí lấy từ điện thoại, nên hãy kiểm tra đồng hồ và bật định vị. Gỡ app sẽ mất ảnh chỉ giữ trong Album.","Time and location come from the phone, so check its clock and turn on location. Uninstalling removes photos kept only in the Album.","时间和位置来自手机，请检查时钟并开启定位。卸载应用会丢失仅保存在应用相册中的照片。","시간과 위치는 휴대폰에서 가져오므로 시계를 확인하고 위치를 켜세요. 앱을 삭제하면 앨범에만 있는 사진은 사라집니다.","時刻と位置は端末の情報です。時計を確認し、位置情報をオンにしてください。アプリを削除すると、アルバムだけの写真は失われます。","เวลาและตำแหน่งมาจากเครื่อง โปรดตรวจนาฬิกาและเปิดตำแหน่ง การถอนแอปจะลบภาพที่อยู่ในอัลบั้มเท่านั้น","Jam dan lokasi berasal dari ponsel, jadi periksa jam dan nyalakan lokasi. Menghapus aplikasi menghilangkan foto yang hanya ada di Album.","La hora y el lugar provienen del teléfono: revise el reloj y active la ubicación. Al desinstalar se pierden las fotos que solo están en el Álbum."],
+g7d:["Ngày giờ, tọa độ, địa chỉ do ứng dụng tự ghi, không sửa được. Hãy bật định vị và mạng để đối chiếu giờ chuẩn. Gỡ ứng dụng sẽ mất ảnh chỉ giữ trong Album.", "Date, time, coordinates and address are recorded by the app and can't be edited. Turn on location and data so the time can be verified. Uninstalling removes photos kept only in the Album.", "日期、时间、坐标和地址由应用自动记录，不能修改。请开启定位和网络以核对时间。卸载应用会丢失仅保存在应用相册中的照片。", "날짜, 시간, 좌표, 주소는 앱이 기록하며 수정할 수 없습니다. 시간 확인을 위해 위치와 데이터를 켜세요. 앱을 삭제하면 앨범에만 있는 사진은 사라집니다.", "日時、座標、住所はアプリが記録し、編集できません。時刻の照合のため位置情報と通信をオンにしてください。アプリを削除すると、アルバムだけの写真は失われます。", "วันที่ เวลา พิกัด ที่อยู่แอปบันทึกเอง แก้ไขไม่ได้ เปิดตำแหน่งและเน็ตเพื่อตรวจเวลา การถอนแอปจะลบภาพที่อยู่ในอัลบั้มเท่านั้น", "Tanggal, jam, koordinat, dan alamat dicatat aplikasi dan tidak bisa diubah. Nyalakan lokasi dan data agar waktu bisa dicek. Menghapus aplikasi menghilangkan foto yang hanya ada di Album.", "La app registra fecha, hora, coordenadas y dirección, y no se pueden editar. Active la ubicación y los datos para verificar la hora. Al desinstalar se pierden las fotos que solo están en el Álbum."],
 gTry:["Mở thử","Try it","打开试试","열어 보기","開いてみる","ลองเปิด","Coba buka","Probar"],
 autoP:["Tự điền địa chỉ theo vị trí","Fill in address from location","根据位置自动填写地址","위치로 주소 자동 입력","位置から住所を自動入力","กรอกที่อยู่จากตำแหน่งอัตโนมัติ","Isi alamat otomatis dari lokasi","Rellenar dirección según la ubicación"],
-autoPN:["Dùng dịch vụ địa chỉ của Android, có thể gửi tọa độ tới nhà cung cấp dịch vụ đó. Tắt đi nếu muốn tự nhập.","Uses Android's address service, which may send coordinates to its provider. Turn off to type it yourself.","使用 Android 地址服务，可能会向其提供商发送坐标。关闭后可自行填写。","Android 주소 서비스를 사용하며 제공업체로 좌표가 전송될 수 있습니다. 직접 입력하려면 끄세요.","Androidの住所サービスを使用し、座標が提供元に送信されることがあります。自分で入力する場合はオフにしてください。","ใช้บริการที่อยู่ของ Android ซึ่งอาจส่งพิกัดไปยังผู้ให้บริการ ปิดหากต้องการพิมพ์เอง","Memakai layanan alamat Android yang dapat mengirim koordinat ke penyedianya. Matikan untuk mengetik sendiri.","Usa el servicio de direcciones de Android, que puede enviar las coordenadas a su proveedor. Desactívelo para escribirla."],
+autoPN:["Dùng dịch vụ địa chỉ của Android, có thể gửi tọa độ tới nhà cung cấp dịch vụ đó. Tắt thì ảnh chỉ ghi tọa độ.", "Uses Android's address service, which may send coordinates to its provider. When off, photos show coordinates only.", "使用 Android 地址服务，可能会向其提供商发送坐标。关闭后照片只显示坐标。", "Android 주소 서비스를 사용하며 제공업체에 좌표가 전송될 수 있습니다. 끄면 좌표만 표시됩니다.", "Androidの住所サービスを使い、座標が提供元に送られることがあります。オフにすると座標だけを記録します。", "ใช้บริการที่อยู่ของ Android ซึ่งอาจส่งพิกัดไปยังผู้ให้บริการ หากปิด ภาพจะแสดงเฉพาะพิกัด", "Memakai layanan alamat Android yang mungkin mengirim koordinat ke penyedianya. Jika dimatikan, foto hanya memuat koordinat.", "Usa el servicio de direcciones de Android, que puede enviar coordenadas a su proveedor. Si lo desactiva, la foto solo muestra coordenadas."],
 oTilt:["Xoay dấu theo hướng cầm máy","Rotate stamp with the phone","水印随手机方向旋转","휴대폰 방향에 맞춰 스탬프 회전","端末の向きに合わせて回転","หมุนตราตามทิศทางเครื่อง","Putar cap sesuai arah ponsel","Girar el sello con el teléfono"],
 folder:["Thư mục lưu","Folder","保存文件夹","저장 폴더","保存先フォルダー","โฟลเดอร์ที่บันทึก","Folder penyimpanan","Carpeta"],
 print:["In","Print","打印","인쇄","印刷","พิมพ์","Cetak","Imprimir"],
@@ -353,38 +363,55 @@ noTime:["Không rõ giờ chụp","Capture time unknown","拍摄时间未知","�
 const NAT=window.NAT||null,loi=(e,w="app")=>NAT?.bao("handled",w,e);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const sys=(navigator.language||"vi").slice(0,2);
-const st=Object.assign({lang:LK.includes(sys)?sys:"en",slang:"",tpl:"basic",pos:"bl",sDate:true,sPlace:true,sGps:true,job:"",by:"",place:"",note:"",check:"in",stage:"before",logo:"",places:[],rTitle:"",rBy:"",rSum:"",rPer:2,font:0,scale:100,ink:"#ffffff",acc:"#d4291c",shade:true,ls:100,lo:100,ratio:"3:4",ql:3,timer:0,filt:0,oGrid:false,oMir:true,oSnd:false,oOrig:false,fnP:"GhiDau",fnJ:false,fnL:false,autoP:true,oTilt:true,after:NAT?"gal":"app",folder:"GhiDau"},store.get("ghidau.v1",{}));
+const st=Object.assign({lang:LK.includes(sys)?sys:"en",slang:"",tpl:"basic",pos:"bl",sPlace:true,sGps:true,job:"",by:"",place:"",note:"",check:"in",stage:"before",logo:"",places:[],rTitle:"",rBy:"",rSum:"",rPer:2,font:0,scale:100,ink:"#ffffff",acc:"#d4291c",shade:true,ls:100,lo:100,ratio:"3:4",ql:3,timer:0,filt:0,oGrid:false,oMir:true,oSnd:false,oOrig:false,fnP:"GhiDau",fnJ:false,fnL:false,autoP:true,oTilt:true,after:NAT?"gal":"app",folder:"GhiDau"},store.get("ghidau.v1",{}));
 if("autoS"in st){if(!store.get("ghidau.v1",{}).after)st.after=st.autoS?"gal":"ask";delete st.autoS}
 if("size"in st){if(store.get("ghidau.v1",{}).scale==null)st.scale=[80,100,130][st.size]??100;delete st.size}
+delete st.sDate;if(!st.v2){if(st.autoP&&NAT){st.place="";st.places=[]}st.v2=1}
 const keep=()=>store.set("ghidau.v1",st);
 const tr=(k,l=st.lang)=>S[k][LK.indexOf(l)];
-const sl=()=>st.slang||st.lang;
+/* Dấu của ảnh đã chụp dùng thiết lập lúc chụp, nên sửa ghi chú về sau không kéo theo mẫu, tên hay vị trí mới */
+let sx=st;const sl=()=>sx.slang||sx.lang;
 const toast=m=>{const e=$("toast");e.textContent=m;try{e.hidePopover()}catch{}try{e.showPopover()}catch{}clearTimeout(toast.t);toast.t=setTimeout(()=>{try{e.hidePopover()}catch{}},3200)};
 
 /* ---------- Dấu trên ảnh ---------- */
 const FF='"Be Vietnam Pro",system-ui,"Noto Sans","Noto Sans CJK SC",sans-serif',RED="#d4291c";
 const FONTS=[["Be Vietnam Pro",1],["Roboto Condensed",1.1],["Lora",1],["JetBrains Mono",.9],["Patrick Hand",1.14],["VT323",1.3]];
-const fam=()=>`"${FONTS[st.font][0]}",${FF}`,fontReady=()=>Promise.all([400,700].map(w=>document.fonts.load(`${w} 20px "${FONTS[st.font][0]}"`,"Aaă Ấ"))).catch(()=>{});
+const fam=()=>`"${FONTS[sx.font][0]}",${FF}`,fontReady=()=>Promise.all([400,700].map(w=>document.fonts.load(`${w} 20px "${FONTS[st.font][0]}"`,"Aaă Ấ"))).catch(()=>{});
 /* Chữ trên nền màu nhấn: tự chọn trắng hoặc đen cho dễ đọc */
-const onAcc=()=>{const n=parseInt(st.acc.slice(1),16),l=[n>>16,n>>8&255,n&255].map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*l[0]+.7152*l[1]+.0722*l[2]>.36?"#241212":"#fff"};
-let gps=null,logo=null;
+const onAcc=()=>{const n=parseInt(sx.acc.slice(1),16),l=[n>>16,n>>8&255,n&255].map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*l[0]+.7152*l[1]+.0722*l[2]>.36?"#241212":"#fff"};
+let gps=null,logo=null,gia=false,dc=null;
+const xa=(a,b)=>Math.hypot((a.lat-b.lat)*111320,(a.lon-b.lon)*111320*Math.cos(a.lat*Math.PI/180));
+/* Mọi thứ app tự ghi tại thời điểm này. Vị trí cũ hơn 2 phút coi như không có; địa chỉ phải đúng nơi đang đứng */
+const viTri=()=>gps&&performance.now()-gps.luc<12e4?gps:null,luc=()=>{const g=viTri();return{t:now(),z:mui(),xt:!!gm,gps:g,gia,dc:g&&dc&&dc.l===sl()&&xa(dc,g)<Math.max(60,Math.min(200,g.acc||0))?dc.text:"",note:st.note}};
 const dms=(v,p,n)=>{let s=Math.round(Math.abs(v)*36000)/10,d=Math.floor(s/3600);s-=d*3600;const m=Math.floor(s/60);s=(s-m*60).toFixed(1);return `${d}°${m}'${s}"${v<0?n:p}`};
 const coordText=g=>g?`${dms(g.lat,"N","S")} ${dms(g.lon,"E","W")}${g.acc?` ±${Math.round(g.acc)} m`:""}`:"";
-const fmC={},fmt=(t,o)=>(fmC[sl()+JSON.stringify(o)]||=new Intl.DateTimeFormat(LANG[sl()][1],o)).format(t);
-const clock=t=>fmt(t,{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
-const day=t=>fmt(t,{day:"2-digit",month:"2-digit",year:"numeric"});
+/* ---------- Giờ chuẩn ----------
+   Bản Android: giờ từ máy chủ giờ hoặc vệ tinh, đếm tiếp bằng đồng hồ chạy từ lúc bật máy nên đổi giờ hệ thống không ảnh hưởng.
+   Múi giờ lấy theo tọa độ nơi chụp, không theo cài đặt của máy. */
+let gm=null,lech0=false;const now=()=>new Date(gm?gm.utc+performance.now()-gm.p:Date.now());
+async function dongGio(){if(!NAT?.gio)return;const a=performance.now(),x=await NAT.gio().catch(()=>null),b=performance.now();if(!x)return;gm=x.tin>0?{utc:x.tin,p:(a+b)/2}:null;if(gm&&Math.abs(x.he-x.tin)>12e4){if(!lech0){lech0=true;toast(tr("gioSai"))}}else lech0=false}
+const muiMay=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch{return""}};
+let vg=store.get("ghidau.vung",null);const mui=()=>gps?.z||(vg&&Math.abs(now()-vg.t)<432e5?vg.z:muiMay());
+const gmt=(t,z)=>{const m=z?VUNG.lech(z,+t):-t.getTimezoneOffset();if(m==null)return"";const a=Math.abs(m);return `GMT${m<0?"-":"+"}${Math.floor(a/60)}${a%60?":"+String(a%60).padStart(2,"0"):""}`};
+const fmC={},fmt=(t,o,z)=>{const k=sl()+(z||"")+JSON.stringify(o);if(!fmC[k])try{fmC[k]=new Intl.DateTimeFormat(LANG[sl()][1],z?{...o,timeZone:z}:o)}catch{fmC[k]=new Intl.DateTimeFormat(LANG[sl()][1],o)}return fmC[k].format(t)};
+const clock=(t,z)=>fmt(t,{hour:"2-digit",minute:"2-digit",hourCycle:"h23"},z);
+const day=(t,z)=>fmt(t,{day:"2-digit",month:"2-digit",year:"numeric"},z);
+/* [năm, tháng, ngày, giờ, phút, giây] tại múi giờ z */
+const tach=(t,z)=>{const m=z?VUNG.lech(z,+t):null,d=new Date(+t+(m==null?-t.getTimezoneOffset():m)*6e4);return[d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),d.getUTCHours(),d.getUTCMinutes(),d.getUTCSeconds()]};
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const week=t=>cap(fmt(t,{weekday:"long"}));
+const week=(t,z)=>cap(fmt(t,{weekday:"long"},z));
 function wrap(c,text,max){const out=[];for(const para of String(text).split("\n")){let line="";const w=para.match(/[\u0e00-\u0e7f]|[\u3000-\u9fff\uff00-\uffef]|[^\s\u0e00-\u0e7f\u3000-\u9fff\uff00-\uffef]+|\s+/g)||[];
   // Ngắt chữ Thái theo từ khi trình duyệt hỗ trợ
   const parts=/[\u0e00-\u0e7f]/.test(para)&&Intl.Segmenter?[...new Intl.Segmenter("th",{granularity:"word"}).segment(para)].map(x=>x.segment):w;
   for(let p of parts){while(c.measureText(p).width>max&&p.length>1){let n=p.length;while(n>1&&c.measureText(p.slice(0,n)).width>max)n--;if(line.trim())out.push(line.trim());out.push(p.slice(0,n));p=p.slice(n);line=""}
     if(line&&c.measureText(line+p).width>max){out.push(line.trim());line=p.trimStart()}else line+=p}
   if(line.trim())out.push(line.trim())}return out}
-/* d: {t:Date|null, gps, imported, note} */
-function stamp(c,W,H,d,fit=1){
-  const L=sl(),A=st.acc,I=st.ink,OA=onAcc(),u=Math.min(W,H)/100*st.scale/100*FONTS[st.font][1]*fit,again=h=>h>H-pad*2&&fit>.35&&(c.restore(),stamp(c,W,H,d,fit*Math.max(.7,Math.min(.95,(H-pad*2)/h))),true),pad=Math.min(W,H)*.04,T=k=>tr(k,L);
-  const t=st.sDate?d.t:null,co=st.sGps?coordText(d.gps):"",pl=st.sPlace?st.place:"",note=d.note,noT=st.sDate&&!d.t;
+/* d: {t:Date|null, z: múi giờ, xt: giờ đã đối chiếu, gps, dc: địa chỉ, gia: vị trí giả lập, imported, note, st: thiết lập lúc chụp, logo} */
+function stamp(c,W,H,d){const giu=sx,lg=logo;sx=d.st||st;if("logo"in d)logo=d.logo;try{ve(c,W,H,d)}finally{sx=giu;logo=lg}}
+function ve(c,W,H,d,fit=1){const st=sx;
+  const L=sl(),A=st.acc,I=st.ink,OA=onAcc(),u=Math.min(W,H)/100*st.scale/100*FONTS[st.font][1]*fit,again=h=>h>H-pad*2&&fit>.35&&(c.restore(),ve(c,W,H,d,fit*Math.max(.7,Math.min(.95,(H-pad*2)/h))),true),pad=Math.min(W,H)*.04,T=k=>tr(k,L);
+  const t=d.t,z=d.z,co=st.sGps?coordText(d.gps):"",note=d.note,noT=!t,mg=t&&!d.imported?gmt(t,z):"",cx=t&&!d.imported&&!d.xt?T("chuaDC"):"";
+  const vt=!d.imported&&!d.gps&&(st.sGps||st.sPlace)?T(d.gia?"viGia":"koVT"):"",pl=vt||(st.sPlace&&d.gps?d.dc||"":""),cu=st.place?`${T("spot")}: ${st.place}`:"";
   const items=[],font=(s,w)=>`${w} ${s*u}px ${fam()}`;
   const add=(text,s,w,col,gap=1)=>{if(!text)return;c.font=font(s,w);for(const x of wrap(c,text,maxW))items.push({x,s,w,col,gap}),gap=.4};
   const right=st.pos[1]==="r",top=st.pos[0]==="t";
@@ -392,11 +419,11 @@ function stamp(c,W,H,d,fit=1){
   c.save();c.textBaseline="alphabetic";c.lineJoin="round";
   const badge=d.imported?T("imported"):"";
   if(st.tpl==="mini"){
-    maxW=W-pad*2;const s=3.7,line=[t?`${clock(t)} ${day(t)}`:noT?T("noTime"):"",pl,co,note,badge].filter(Boolean).join("  |  ");
+    maxW=W-pad*2;const s=3.7,line=[t?`${clock(t,z)} ${day(t,z)} ${mg}`.trim():T("noTime"),cx,cu,pl,co,note,badge].filter(Boolean).join("  |  ");
     c.font=font(s,600);const ls=wrap(c,line,maxW),h=ls.length*s*1.4*u+3*u,y=top?0:H-h;
     if(again(h))return;if(ls.length){c.fillStyle=A;c.fillRect(0,y,W,h);c.fillStyle=OA;ls.forEach((x,i)=>c.fillText(x,pad,y+1.5*u+(i*1.4+1.05)*s*u))}
   }else if(st.tpl==="work"){
-    const rows=[[T("time"),t?`${clock(t)}, ${week(t)}, ${day(t)}`:noT?T("noTime"):""],[T("place"),pl],[T("coord"),co],[T("by"),st.by],[T("note"),note],["",badge]].filter(r=>r[1]);
+    const rows=[[T("time"),t?`${clock(t,z)}, ${week(t,z)}, ${day(t,z)}${mg?` (${mg})`:""}${cx?". "+cx:""}`:T("noTime")],[T("spot"),st.place],[T("place"),pl],[T("coord"),co],[T("by"),st.by],[T("note"),note],["",badge]].filter(r=>r[1]);
     const w=Math.min(W-pad*2,80*u),s=3.4,ip=2.6*u;c.font=font(s,500);
     const lw=Math.min(w*.36,Math.max(0,...rows.map(r=>c.measureText(r[0]).width)))+2.5*u;
     const R=rows.map(r=>({k:(c.font=font(s,500),wrap(c,r[0],lw-2*u)),v:(c.font=font(s,600),wrap(c,r[1],w-lw-ip*2))}));
@@ -411,9 +438,9 @@ function stamp(c,W,H,d,fit=1){
     const st2=st.tpl==="check"?st.check:st.tpl==="stage"?st.stage:"";
     if(st2)items.push({x:T(st2),s:4.4,w:700,col:OA,gap:0,pill:1});
     if(st.tpl!=="basic")add(st.tpl==="check"?st.by:st.job,5,700,I,1.6);
-    if(t){add(clock(t),st.tpl==="stage"?7:13,700,I,.6);add(`${week(t)}, ${day(t)}`,4.3,600,I,1.2)}else if(noT)add(T("noTime"),4.3,600,I,1.2);
+    if(t){add(clock(t,z),st.tpl==="stage"?7:13,700,I,.6);add(`${week(t,z)}, ${day(t,z)}${mg?` (${mg})`:""}`,4.3,600,I,1.2);add(cx,3.4,500,I,.8)}else if(noT)add(T("noTime"),4.3,600,I,1.2);
     if(st.tpl==="basic")add(st.job,4.3,600,I,1);
-    add(pl,3.8,500,I,1.2);add(co,3.4,500,I,1);add(note,3.8,500,I,1.2);add(badge,3.2,500,I,1.2);
+    add(cu,3.8,600,I,1.2);add(pl,3.8,500,I,1.2);add(co,3.4,500,I,1);add(note,3.8,500,I,1.2);add(badge,3.8,700,I,1.2);
     let h=0,w=0;for(const i of items){c.font=font(i.s,i.w);i.wd=c.measureText(i.x).width+(i.pill?4*u:0);w=Math.max(w,i.wd);i.h=(i.pill?i.s*1.75:i.s*1.22)*u;h+=i.h+i.gap*u}
     if(again(h))return;
     const x=(right?W-pad-w:pad+3*u),y=top?pad:H-pad-h;
@@ -449,10 +476,10 @@ const V=$("video");
 const ro=new ResizeObserver(layout);
 function layout(){const a=$("view"),ap=$("app"),cs=getComputedStyle(ap),aw=a.clientWidth,ah=ap.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-document.querySelector(".top").offsetHeight-$("tabs").offsetHeight-108;if(!aw||ah<60)return;const land=innerWidth>innerHeight&&innerHeight<560,q0=st.ratio.split(":"),r0=q0[0]/q0[1],R=land?1/r0:r0;let w=aw,h=w/R;if(h>ah){h=ah;w=h*R}
   const b=$("box");b.style.width=w+"px";b.style.height=h+"px";$("ov").style.width=w+"px";$("ov").style.height=h+"px";a.style.height=h+"px";$("ov").classList.toggle("thap",h<212);const p=Math.min(devicePixelRatio||1,2.5);for(const i of["scene","over"]){$(i).width=w*p;$(i).height=h*p}scene();draw()}
-function draw(){const o=$("over"),c=o.getContext("2d");c.clearRect(0,0,o.width,o.height);const g=stream?tiltNow():0,sw=g%180,OW=sw?o.height:o.width,OH=sw?o.width:o.height;c.save();c.translate(o.width/2,o.height/2);c.rotate(-g*Math.PI/180);c.translate(-OW/2,-OH/2);stamp(c,OW,OH,{t:new Date,gps,note:st.note});c.restore();if(st.oGrid){const W=o.width,H=o.height;c.strokeStyle="#ffffffa0";c.lineWidth=devicePixelRatio||1;c.beginPath();for(const f of[1/3,2/3]){c.moveTo(W*f,0);c.lineTo(W*f,H);c.moveTo(0,H*f);c.lineTo(W,H*f)}c.stroke()}if($("dSty").open)styDraw()}
+function draw(){const o=$("over"),c=o.getContext("2d");c.clearRect(0,0,o.width,o.height);const g=stream?tiltNow():0,sw=g%180,OW=sw?o.height:o.width,OH=sw?o.width:o.height;c.save();c.translate(o.width/2,o.height/2);c.rotate(-g*Math.PI/180);c.translate(-OW/2,-OH/2);stamp(c,OW,OH,luc());c.restore();if(st.oGrid){const W=o.width,H=o.height;c.strokeStyle="#ffffffa0";c.lineWidth=devicePixelRatio||1;c.beginPath();for(const f of[1/3,2/3]){c.moveTo(W*f,0);c.lineTo(W*f,H);c.moveTo(0,H*f);c.lineTo(W,H*f)}c.stroke()}if($("dSty").open)styDraw()}
 const FLT=["none","brightness(1.15) contrast(1.03)","contrast(1.25)","saturate(1.45) contrast(1.05)","grayscale(1) contrast(1.05)"],QL=[[640,.8],[1600,.82],[1920,.88],[2560,.9],[4160,.9],[4160,.96]];
 /* Xem trước trong bảng kiểu chữ */
-function styDraw(){const e=$("styC"),b=$("box"),R=b.clientWidth/b.clientHeight,r=Math.min(2.5,devicePixelRatio||1),mw=$("styP").clientWidth||360,mh=innerHeight*.36;let w=mw,h=w/R;if(h>mh){h=mh;w=h*R}if(e.width!==Math.round(w*r)||e.height!==Math.round(h*r)){e.width=Math.round(w*r);e.height=Math.round(h*r);e.style.width=w+"px"}const c=e.getContext("2d"),W=e.width,H=e.height;c.filter=FLT[st.filt];if(stream&&V.videoWidth){const vw=V.videoWidth,vh=V.videoHeight,k=Math.max(W/vw,H/vh);c.drawImage(V,(W-vw*k)/2,(H-vh*k)/2,vw*k,vh*k)}else c.drawImage($("scene"),0,0,W,H);c.filter="none";stamp(c,W,H,{t:new Date,gps,note:st.note})}
+function styDraw(){const e=$("styC"),b=$("box"),R=b.clientWidth/b.clientHeight,r=Math.min(2.5,devicePixelRatio||1),mw=$("styP").clientWidth||360,mh=innerHeight*.36;let w=mw,h=w/R;if(h>mh){h=mh;w=h*R}if(e.width!==Math.round(w*r)||e.height!==Math.round(h*r)){e.width=Math.round(w*r);e.height=Math.round(h*r);e.style.width=w+"px"}const c=e.getContext("2d"),W=e.width,H=e.height;c.filter=FLT[st.filt];if(stream&&V.videoWidth){const vw=V.videoWidth,vh=V.videoHeight,k=Math.max(W/vw,H/vh);c.drawImage(V,(W-vw*k)/2,(H-vh*k)/2,vw*k,vh*k)}else c.drawImage($("scene"),0,0,W,H);c.filter="none";stamp(c,W,H,luc())}
 async function live(){
   if(!navigator.mediaDevices?.getUserMedia)throw 0;
   stop();const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:3840},height:{ideal:2160}}});
@@ -465,7 +492,7 @@ function stop(){stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});stream
 function off(){stop();V.hidden=true;$("scene").hidden=false;$("hint").hidden=false;for(const i of["zoom","flip","torch"])$(i).hidden=true}
 function setZoom(z){zoom=z;V.style.transform=`scale(${facing==="user"?-z:z},${z})`;document.querySelectorAll("[data-z]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.z===z))}
 let resume=false;
-document.addEventListener("visibilitychange",()=>{if(document.hidden){if(stream){resume=true;off()}}else if(resume){resume=false;live().catch(off)}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(NAT){gps=null;gia=false}if(stream){resume=true;off()}}else{dongGio().then(draw);if(resume){resume=false;live().catch(off)}}});
 
 /* ---------- EXIF: giờ chụp và tọa độ gốc của ảnh ---------- */
 async function exif(f){const r={};try{const v=new DataView(await f.slice(0,262144).arrayBuffer());if(v.getUint16(0)!==0xffd8)return r;let p=2;
@@ -477,8 +504,19 @@ async function exif(f){const r={};try{const v=new DataView(await f.slice(0,26214
     const g=a[0x8825]&&ifd(W(a[0x8825].at));if(g?.[2]&&g[4]){const la=deg(g[2])*(str(g[1])[0]==="S"?-1:1),lo=deg(g[4])*(str(g[3])[0]==="W"?-1:1);if(la||lo)r.gps={lat:la,lon:lo}}
     break}if((m&0xff00)!==0xff00)break;p+=2+n}}catch{}return r}
 
+/* Ghi giờ chụp, múi giờ và tọa độ vào tệp ảnh, để thư viện và phần mềm khác đọc đúng */
+async function ganExif(blob,d){try{if(!d.t||d.imported)return blob;const h=new Uint8Array(await blob.slice(0,2).arrayBuffer());if(h[0]!==255||h[1]!==216)return blob;
+  const v=tach(d.t,d.z).map(p2),lc=`${v[0]}:${v[1]}:${v[2]} ${v[3]}:${v[4]}:${v[5]}`,m=d.z?VUNG.lech(d.z,+d.t)??0:-d.t.getTimezoneOffset(),of=(m<0?"-":"+")+p2(Math.floor(Math.abs(m)/60))+":"+p2(Math.abs(m)%60),enc=new TextEncoder;
+  const A=x=>[2,enc.encode(x+"\0")],L=x=>[4,x],Q=xs=>[5,xs],U=x=>[7,enc.encode(x)],dg=x=>{x=Math.abs(x);const a=Math.floor(x),b=Math.floor((x-a)*60),c=Math.round(((x-a)*60-b)*6e5);return[[a,1],[b,1],[c,1e4]]};
+  const ex=[[0x9000,U("0232")],[0x9003,A(lc)],[0x9004,A(lc)],[0x9010,A(of)],[0x9011,A(of)],[0x9012,A(of)]],g=d.gps&&d.st?.sGps!==false?d.gps:null,u=d.t.toISOString();
+  const gp=g&&[[0,[1,new Uint8Array([2,3,0,0])]],[1,A(g.lat<0?"S":"N")],[2,Q(dg(g.lat))],[3,A(g.lon<0?"W":"E")],[4,Q(dg(g.lon))],[7,Q([[+u.slice(11,13),1],[+u.slice(14,16),1],[+u.slice(17,19),1]])],[0x1d,A(u.slice(0,10).replaceAll("-",":"))],...(g.acc?[[0x1f,Q([[Math.round(g.acc*100),100]])]]:[])];
+  const b=new Uint8Array(1200),w=new DataView(b.buffer);let end=8;w.setUint32(0,0x4d4d002a);w.setUint32(4,8);
+  const ifd=es=>{const o=end;end+=6+es.length*12;w.setUint16(o,es.length);const cho={};es.forEach(([t,[k,x]],i)=>{const e=o+2+i*12;w.setUint16(e,t);w.setUint16(e+2,k);if(k===4){w.setUint32(e+4,1);w.setUint32(e+8,x);cho[t]=e+8}else if(k===5){w.setUint32(e+4,x.length);w.setUint32(e+8,end);for(const[p,q]of x){w.setUint32(end,p);w.setUint32(end+4,q);end+=8}}else{w.setUint32(e+4,x.length);if(x.length<=4)b.set(x,e+8);else{w.setUint32(e+8,end);b.set(x,end);end+=x.length+x.length%2}}});return cho};
+  const c=ifd([[0x0131,A("Ghi Dau")],[0x0132,A(lc)],[0x8769,L(0)],...(gp?[[0x8825,L(0)]]:[])]);w.setUint32(c[0x8769],end);ifd(ex);if(gp){w.setUint32(c[0x8825],end);ifd(gp)}
+  const n=end+8;return new Blob([new Uint8Array([255,216,255,225,n>>8,n&255,69,120,105,102,0,0]),b.slice(0,end),blob.slice(2)],{type:"image/jpeg"})}catch(e){loi(e);return blob}}
+
 /* ---------- Kho ảnh trên máy ---------- */
-let mem=[];const rec=p=>({id:p.id,name:p.name,blob:p.blob,nt:p.nt,note:p.note,ts:p.ts,uri:p.uri,th:p.th});
+let mem=[];const rec=p=>({id:p.id,name:p.name,blob:p.blob,nt:p.nt,note:p.note,ts:p.ts,uri:p.uri,th:p.th,z:p.z,nk:p.nk,cho:p.cho});
 const DB=new Promise(ok=>{try{const q=indexedDB.open("ghidau",1);q.onupgradeneeded=()=>q.result.createObjectStore("p",{keyPath:"id"});q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch{ok(null)}});
 const tx=async(m,f)=>{const d=await DB;if(!d)throw 0;return new Promise((ok,no)=>{const t=d.transaction("p",m),q=f(t.objectStore("p"));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
 async function put(p){const i=mem.findIndex(x=>x.id===p.id);i<0?mem.unshift(p):mem[i]=p;grid();try{await tx("readwrite",s=>s.put(rec(p)))}catch{toast(tr("full"))}}
@@ -489,20 +527,24 @@ let thQ=Promise.resolve();const cu=new Set,mat=new IntersectionObserver(es=>{for
 const urlT=p=>p.th?p.urlT||=URL.createObjectURL(p.th):url(p),anhN=p=>{const i=new Image;i.pid=p.id;i.alt=p.name;i.decoding="async";if(p.th)i.src=urlT(p);else mat.observe(i);return i};
 const nut=new Map;
 function grid(){$("empty").hidden=mem.length>0;const con=new Set(mem.map(p=>p.id));for(const k of nut.keys())if(!con.has(k))nut.delete(k);
-  const ds=mem.map(p=>{let n=nut.get(p.id);if(!n||n.p.blob!==p.blob||n.p.th!==p.th&&n.p!==p){const b=document.createElement("button");b.append(anhN(p));n={b};nut.set(p.id,n)}n.p=p;n.b.onclick=()=>show(p,last1?.id===p.id?last1.b:null);return n.b}),g=$("grid");ds.forEach((b,i)=>{if(g.children[i]!==b)g.insertBefore(b,g.children[i]||null)});while(g.children.length>ds.length)g.lastChild.remove();
+  const ds=mem.map(p=>{let n=nut.get(p.id);if(!n||n.p.blob!==p.blob||n.p.th!==p.th&&n.p!==p){const b=document.createElement("button");b.append(anhN(p));n={b};nut.set(p.id,n)}n.p=p;n.b.onclick=()=>aS?chonA(p.id):show(p,last1?.id===p.id?last1.b:null);return n.b}),g=$("grid");ds.forEach((b,i)=>{if(g.children[i]!==b)g.insertBefore(b,g.children[i]||null)});while(g.children.length>ds.length)g.lastChild.remove();
   const h=$("thumb"),o=h.querySelector("img"),k=mem[0]?mem[0].id+"|"+mem[0].blob.size:"";if(h.dataset.k!==k){h.dataset.k=k;o?.remove();h.firstElementChild.style.display=mem[0]?"none":"";if(mem[0]){const i=anhN(mem[0]);i.alt="";h.append(i)}}}
+/* Chọn nhiều ảnh trong Album để chia sẻ hoặc xóa một lượt */
+let aS=null,aX=false;function aUI(){for(const[id,n]of nut){const k=aS?aS.indexOf(id):-1;k>=0?n.b.dataset.n=k+1:delete n.b.dataset.n}$("aSel").textContent=tr(aS?"close":"chon");$("aSel").hidden=!mem.length;$("aBar").hidden=!aS?.length;$("aN").textContent=`${tr("rN")}: ${aS?.length||0}`;$("aDel").textContent=tr(aX?"del2":"del");$("aSh").hidden=!canShare}
+function chonA(id){const k=aS.indexOf(id);k<0?aS.push(id):aS.splice(k,1);aX=false;aUI()}
 const p2=n=>String(n).padStart(2,"0"),clean=x=>x.normalize("NFC").replace(/[^\p{L}\p{M}\p{N}]+/gu,"_").replace(/^_+|_+$/g,"").slice(0,40);
-const nameOf=t=>[clean(st.fnP)||"GhiDau",`${t.getFullYear()}${p2(t.getMonth()+1)}${p2(t.getDate())}_${p2(t.getHours())}${p2(t.getMinutes())}${p2(t.getSeconds())}`,st.fnJ&&clean(st.job),st.fnL&&clean(st.place)].filter(Boolean).join("_");
+const dau=(t,z)=>{const[a,b,c,d,e,f]=tach(t,z).map(p2);return `${a}${b}${c}_${d}${e}${f}`};
+const nameOf=(t,z,dc)=>[clean(st.fnP)||"GhiDau",dau(t,z),st.fnJ&&clean(st.job),st.fnL&&clean([st.place,dc].filter(Boolean).join("_"))].filter(Boolean).join("_");
 
 /* ---------- Chụp, đóng dấu ---------- */
 let cur=null,base=null;
 async function render(src,sx,sy,sw,sh,mir,d,first=true,rot=0){await fontReady();const[mx,jq]=QL[st.ql],k=Math.min(1,(first?mx:1e5)/Math.max(sw,sh)),W=Math.round(sw*k),H=Math.round(sh*k),e=document.createElement("canvas");const o9=rot%180,FW=o9?H:W,FH=o9?W:H;e.width=FW;e.height=FH;const c=e.getContext("2d");
   c.save();if(rot){c.translate(FW/2,FH/2);c.rotate(rot*Math.PI/180);c.translate(-W/2,-H/2)}if(mir){c.translate(W,0);c.scale(-1,1)}if(first)c.filter=FLT[st.filt];c.imageSmoothingQuality="high";c.drawImage(src,sx,sy,sw,sh,0,0,W,H);c.restore();const raw=document.createElement("canvas");raw.width=FW;raw.height=FH;raw.getContext("2d").drawImage(e,0,0);stamp(c,FW,FH,d);
-  const blob=await new Promise(r=>e.toBlob(r,"image/jpeg",jq));if(!blob)throw 0;return{raw,blob,th:await nho(e)}}
+  let blob=await new Promise(r=>e.toBlob(r,"image/jpeg",jq));if(!blob)throw 0;blob=await ganExif(blob,d);return{raw,blob,th:await nho(e)}}
 let seq=0;
-async function commit(res,d,open=true){const now=Date.now()*100+(seq++%100),p={id:now,name:nameOf(d.t||new Date)+(d.t&&!d.imported?"":"_"+String(now).slice(-5))+".jpg",blob:res.blob,th:res.th,nt:!d.t,note:d.note,ts:d.t?+d.t:0};
+async function commit(res,d,open=true){const id=Math.max(+now()*100+(seq++%100),(mem[0]?.id||0)+2),p={id,z:d.z,nk:!!d.imported,cho:NAT&&st.after==="gal"?1:0,name:nameOf(d.t||now(),d.z||(d.t?"":mui()),d.dc)+(d.t&&!d.imported?"":"_"+String(id).slice(-5))+".jpg",blob:res.blob,th:res.th,nt:!d.t,note:d.note,ts:d.t?+d.t:0};
   if(st.place&&!st.places.includes(st.place)){st.places=[st.place,...st.places].slice(0,20);keep();places()}
-  if(st.oOrig){const b=await new Promise(r=>res.raw.toBlob(r,"image/jpeg",QL[st.ql][1]));if(b)await put({id:now-1,name:p.name.replace(/\.jpg$/,"_goc.jpg"),blob:b,nt:p.nt,note:p.note,ts:p.ts})}
+  if(st.oOrig){const b=await new Promise(r=>res.raw.toBlob(r,"image/jpeg",QL[st.ql][1])).then(b=>b&&ganExif(b,d));if(b)await put({id:id-1,z:p.z,nk:p.nk,cho:p.cho,name:p.name.replace(/\.jpg$/,"_goc.jpg"),blob:b,nt:p.nt,note:p.note,ts:p.ts})}
   await put(p);last1={id:p.id,b:{raw:res.raw,d}};const both=()=>{autoSave(p);const g=mem.find(x=>x.id===p.id-1);g&&autoSave(g)};
   if(open!=="shot"){if(open)show(p,last1.b);if(st.after==="gal")both();return}
   const c=st.after==="ask"?await askSave(p):st.after;if(c==="bo"){for(const id of[p.id,p.id-1])await drop(id);last1=null;return}if(c==="gal")both();fly(p)}
@@ -515,23 +557,23 @@ function askSave(p){return new Promise(ok=>{const f=$("frz"),d=$("dAsk");f.src=u
 function fly(p){const h=$("thumb"),a=$("box").getBoundingClientRect(),b=h.getBoundingClientRect();if(!h.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;$("bay")?.remove();const i=new Image;i.id="bay";i.alt="";i.src=url(p);Object.assign(i.style,{left:a.left+"px",top:a.top+"px",width:a.width+"px",height:a.height+"px",transformOrigin:"0 0"});document.body.append(i);
   const go=()=>{const m=i.animate([{transform:"none",opacity:1},{transform:"scale(.92)",opacity:1,offset:.2},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width},${b.height/a.height})`,opacity:.85}],{duration:480,easing:"cubic-bezier(.5,0,.2,1)"});m.onfinish=m.oncancel=()=>{i.remove();h.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:220})}};i.decode().then(go,()=>i.remove())}
 /* Lưu thẳng vào thư viện; khi sửa ghi chú thì thay bản vừa lưu */
-let asQ=Promise.resolve();const autoSave=p=>{if(!NAT)return;asQ=asQ.then(async()=>{const o=mem.find(x=>x.id===p.id);if(!o)return;const u=await NAT.save(p.blob,p.name,st.folder,o.uri);const q=mem.find(x=>x.id===p.id);if(q){q.uri=u;if(cur?.id===p.id)cur.uri=u;tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}}).catch(e=>{loi(e);toast(tr("fail"))})};
+let asQ=Promise.resolve();const autoSave=p=>{if(!NAT)return;asQ=asQ.then(async()=>{const o=mem.find(x=>x.id===p.id);if(!o)return;const u=await NAT.save(p.blob,p.name,st.folder,o.uri);const q=mem.find(x=>x.id===p.id);if(q){q.uri=u;q.cho=0;if(cur?.id===p.id)cur.uri=u;tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}}).catch(e=>{const q=mem.find(x=>x.id===p.id);if(q){q.cho=1;tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}loi(e);toast(tr("fail"))})};
 /* Tiếng chụp tạo bằng âm thanh ngắn, không cần tệp */
 let ac=null;function click(){if(!st.oSnd)return;try{ac||=new AudioContext;ac.resume();for(const t of[0,.07]){const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.03,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3*.5;n.buffer=b;n.connect(ac.destination);n.start(ac.currentTime+t)}}catch{}}
 let cd=0;function countdown(n){return new Promise(ok=>{const e=$("count");e.hidden=false;const end=v=>{clearInterval(cd);cd=0;e.hidden=true;countdown.stop=null;ok(v)};countdown.stop=()=>end(false);e.textContent=n;cd=setInterval(()=>{--n?e.textContent=n:end(true)},1000)})}
 async function shoot(){
   if(!stream){if(!noLive){try{await live();return}catch(e){off();noLive=true}}$("cam").click();return}
   if(st.timer&&!(await countdown(st.timer)))return;if(!stream)return;click();
-  const d={t:new Date,gps,note:st.note},b=$("box"),R=b.clientWidth/b.clientHeight,vw=V.videoWidth,vh=V.videoHeight;let w=vw,h=w/R;if(h>vh){h=vh;w=h*R}w/=zoom;h/=zoom;
+  await Promise.race([dongGio(),new Promise(r=>setTimeout(r,400))]);const d={...luc(),st:{...st,logo:""},logo},b=$("box"),R=b.clientWidth/b.clientHeight,vw=V.videoWidth,vh=V.videoHeight;let w=vw,h=w/R;if(h>vh){h=vh;w=h*R}w/=zoom;h/=zoom;
   await commit(await render(V,(vw-w)/2,(vh-h)/2,w,h,facing==="user"&&st.oMir,d,true,tiltNow()),d,"shot")}
-async function files(list,shot){const fs=[...list];for(const f of fs){let im;try{im=await createImageBitmap(f);const x=await exif(f),old=x.t&&Date.now()-x.t>6e5,imported=!shot||!!old;
-    const d={t:x.t||(shot?new Date:null),gps:x.gps||(imported?null:gps),imported,note:st.note};let w=im.width,h=im.height;if(!imported){const[a,b]=st.ratio.split(":").map(Number),q=w>h?Math.max(a,b)/Math.min(a,b):Math.min(a,b)/Math.max(a,b);if(w/h>q*1.01)w=h*q;else if(w/h<q/1.01)h=w/q}
+async function files(list,shot){const fs=[...list];for(const f of fs){let im;try{im=await createImageBitmap(f);const x=await exif(f),old=x.t&&Date.now()-x.t>6e5,imported=!shot||!!old,l=luc();
+    const d={...(imported?{t:x.t||null,gps:x.gps||null,note:st.note}:l),imported,st:{...st,logo:""},logo};let w=im.width,h=im.height;if(!imported){const[a,b]=st.ratio.split(":").map(Number),q=w>h?Math.max(a,b)/Math.min(a,b):Math.min(a,b)/Math.max(a,b);if(w/h>q*1.01)w=h*q;else if(w/h<q/1.01)h=w/q}
     await commit(await render(im,(im.width-w)/2,(im.height-h)/2,w,h,false,d),d,imported?fs.length===1:"shot")}catch(e){loi(e);toast(tr("fail"))}finally{im?.close()}}}
 
 /* ---------- Xem ảnh ---------- */
 /* Hiện ảnh nhỏ ngay, giải mã xong ảnh gốc thì thay vào đúng kích thước đó */
 function pvSet(p){const e=$("pv"),fit=()=>{const w=e.naturalWidth,h=e.naturalHeight;if(w){const k=Math.min((e.parentNode.clientWidth-36||innerWidth-36)/w,innerHeight*.62/h);e.style.width=w*k+"px"}};e.style.width="";e.onload=fit;if(!p.th){e.src=url(p);return}e.src=urlT(p);const i=new Image;i.src=url(p);i.decode().catch(()=>{}).then(()=>{if(cur===p&&$("dView").open)e.src=url(p)})}
-function show(p,b=null){cur=p;base=b;pvSet(p);$("vT").textContent=p.nt?tr("noTime"):p.ts?`${day(new Date(p.ts))} ${clock(new Date(p.ts))}`:p.name.slice(7,22).replace(/(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d).*/,"$3/$2/$1 $4:$5");$("vnW").hidden=!b;$("vNote").value=b?b.d.note:"";arm(false);if(!$("dView").open)$("dView").showModal()}
+function show(p,b=null){cur=p;base=b;pvSet(p);$("vT").textContent=p.nt?tr("noTime"):p.ts?`${day(new Date(p.ts),p.z)} ${clock(new Date(p.ts),p.z)}`:p.name.slice(7,22).replace(/(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d).*/,"$3/$2/$1 $4:$5");$("vH").textContent=NAT?tr("delN"):tr("hold");$("vnW").hidden=!b;$("vNote").value=b?b.d.note:"";arm(false);if(!$("dView").open)$("dView").showModal()}
 let armed=false;function arm(v){armed=v;$("vDel").textContent=tr(v?"del2":"del")}
 $("vNote").onchange=async()=>{if(!base)return;const b=base,p=cur;b.d.note=$("vNote").value.trim();const r=await render(b.raw,0,0,b.raw.width,b.raw.height,false,b.d,false);const n={...p,blob:r.blob,th:r.th,url:null,urlT:null,note:b.d.note};if(cur===p){cur=n;$("pv").src=url(n)}await put(n);if(n.uri||st.after==="gal")autoSave(n)};
 $("vDel").onclick=async()=>{if(!armed)return arm(true);const p=cur;mem=mem.filter(x=>x.id!==p.id);grid();$("dView").close();try{await tx("readwrite",s=>s.delete(p.id))}catch{}};
@@ -551,7 +593,7 @@ function repUI(){sel=sel.filter(i=>mem.some(p=>p.id===i));const by=new Map(mem.m
   btns($("rPer"),[1,2,4,6].map(n=>[n,n]),()=>st.rPer,v=>st.rPer=v,n=>n)}
 /* Mỗi trang là một ảnh JPEG khổ A4 200 dpi, nên hiển thị đúng mọi ngôn ngữ trên mọi máy */
 async function pdfPages(ps,step){const W=1654,H=2339,M=110,per=st.rPer,cols=per>2?2:1,rows=per/cols,L=sl(),T=k=>tr(k,L),out=[],f=(z,w)=>`${w} ${z}px ${FF}`;
-  const title=st.rTitle||T("rDef"),now=new Date;let c,e,y;const start=()=>{e=document.createElement("canvas");e.width=W;e.height=H;c=e.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,W,H);c.textBaseline="alphabetic";y=M};
+  const title=st.rTitle||T("rDef"),bg=now(),bz=mui();let c,e,y;const start=()=>{e=document.createElement("canvas");e.width=W;e.height=H;c=e.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,W,H);c.textBaseline="alphabetic";y=M};
   const text=(t,z,w,col,max,x=M)=>{c.font=f(z,w);c.fillStyle=col;for(const l of wrap(c,t,max)){c.fillText(l,x,y+z);y+=z*1.4}};
   let total=Math.ceil(ps.length/per);
   const end=async()=>{c.font=f(24,500);c.fillStyle="#7a5a56";const s=`${T("rPage")} ${out.length+1}/${total}`;c.fillText(s,W-M-c.measureText(s).width,H-70);let t=title;while(c.measureText(t).width>W*.62)t=t.slice(0,-2)+"…";c.fillText(t,M,H-70);
@@ -559,7 +601,7 @@ async function pdfPages(ps,step){const W=1654,H=2339,M=110,per=st.rPer,cols=per>
   start();
   let lw=0;if(logo){const k=Math.min(300/logo.width,150/logo.height);lw=logo.width*k+40;c.drawImage(logo,W-M-logo.width*k,M,logo.width*k,logo.height*k)}
   text(title,54,700,"#241212",W-M*2-lw);y+=14;
-  for(const[k,v]of[["rBy",st.rBy],["rDate",`${clock(now)}, ${day(now)}`],["rTotal",String(ps.length)]])if(v)text(`${T(k)}: ${v}`,28,500,"#5b3a36",W-M*2-lw);
+  for(const[k,v]of[["rBy",st.rBy],["rDate",`${clock(bg,bz)}, ${day(bg,bz)} (${gmt(bg,bz)})`],["rTotal",String(ps.length)]])if(v)text(`${T(k)}: ${v}`,28,500,"#5b3a36",W-M*2-lw);
   if(logo)y=Math.max(y,M+150);
   if(st.rSum){y+=16;text(st.rSum,30,400,"#241212",W-M*2)}
   y+=22;c.fillStyle=RED;c.fillRect(M,y,W-M*2,6);y+=36;
@@ -567,7 +609,7 @@ async function pdfPages(ps,step){const W=1654,H=2339,M=110,per=st.rPer,cols=per>
   for(let i=0;i<ps.length;i+=per){if(i){await end();start()}
     const cw=(W-M*2-gap*(cols-1))/cols,rh=(H-M-foot-y-gap*(rows-1))/rows,z=per>2?25:29,top=y;
     for(let j=0;j<per&&i+j<ps.length;j++){const p=ps[i+j],x=M+(j%cols)*(cw+gap),yy=top+Math.floor(j/cols)*(rh+gap);step(i+j+1);
-      c.font=f(z,500);const cl=wrap(c,`${T("rPhoto")} ${i+j+1}${p.note?". "+p.note:""}`,cw),ch=cl.length*z*1.38+16,im=await createImageBitmap(p.blob),k=Math.min(cw/im.width,(rh-ch)/im.height),w=im.width*k,h=im.height*k;
+      c.font=f(z,500);const cl=wrap(c,`${T("rPhoto")} ${i+j+1}${p.note?". "+p.note:""}${p.nk?` (${T("imported")})`:""}`,cw),ch=cl.length*z*1.38+16,im=await createImageBitmap(p.blob),k=Math.min(cw/im.width,(rh-ch)/im.height),w=im.width*k,h=im.height*k;
       c.imageSmoothingQuality="high";c.drawImage(im,x+(cw-w)/2,yy,w,h);im.close();c.fillStyle="#241212";cl.forEach((l,n)=>{const tw=c.measureText(l).width;c.fillText(l,x+(cw-tw)/2,yy+h+12+z+n*z*1.38)})}
     y=H}
   await end();
@@ -581,19 +623,26 @@ async function pdfFile({W,H,jpgs}){const parts=[],off=[];let n=0;const enc=new T
     obj(a+2,`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`)}
   const x=n,k=3+N*3;w(`xref\n0 ${k}\n0000000000 65535 f \n`);for(let i=1;i<k;i++)w(String(off[i]).padStart(10,"0")+" 00000 n \n");w(`trailer\n<</Size ${k}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
   return new Blob(parts,{type:"application/pdf"})}
+$("aSel").onclick=()=>{aS=aS?null:[];aX=false;aUI()};$("dAlbum").addEventListener("close",()=>{aS=null;aX=false;aUI()});
+$("aSh").onclick=async()=>{const ps=aS.map(i=>mem.find(p=>p.id===i)).filter(Boolean);try{if(NAT)await NAT.shareN(ps);else await navigator.share({files:ps.map(p=>new File([p.blob],p.name,{type:p.blob.type}))})}catch(e){if(e?.name!=="AbortError")loi(e),toast(tr("fail"))}};
+$("aDel").onclick=async()=>{if(!aX){aX=true;return aUI()}const x=new Set(aS);aS=null;aX=false;mem=mem.filter(p=>!x.has(p.id));grid();aUI();for(const id of x)try{await tx("readwrite",s=>s.delete(id))}catch{}};
 $("rep").onclick=()=>{if(!mem.length)return toast(tr("empty"));repUI();$("dRep").showModal()};
 $("rAll").onclick=()=>{sel=sel.length?[]:[...mem].reverse().map(p=>p.id);repUI()};
 $("rGo").onclick=async()=>{if(making||!sel.length)return;making=true;const g=$("rGo");try{const by=new Map(mem.map(p=>[p.id,p])),r=await pdfPages(sel.map(i=>by.get(i)),i=>g.textContent=`${tr("rBusy")} ${i}/${sel.length}`);
-    const n=new Date,z=v=>String(v).padStart(2,"0");pdf={blob:await pdfFile(r),name:`GhiDau_BaoCao_${n.getFullYear()}${z(n.getMonth()+1)}${z(n.getDate())}_${z(n.getHours())}${z(n.getMinutes())}.pdf`};
+    pdf={blob:await pdfFile(r),name:`GhiDau_BaoCao_${dau(now(),mui()).slice(0,13)}.pdf`};
     document.querySelectorAll("#pages img").forEach(i=>URL.revokeObjectURL(i.src));$("pages").replaceChildren(...r.jpgs.map((b,i)=>{const m=new Image;m.src=URL.createObjectURL(b);m.alt=`${tr("rPage")} ${i+1}`;return m}));
     $("pdfT").textContent=`${tr("rPage")}: ${r.jpgs.length}, ${(pdf.blob.size/1048576).toFixed(1)} MB`;$("dPdf").showModal()}catch(e){loi(e);toast(tr("fail"))}making=false;g.textContent=tr("rGo")};
 $("pSave").onclick=()=>saveFile(pdf.blob,pdf.name);$("pShare").onclick=()=>shareFile(pdf.blob,pdf.name);$("pPrint").onclick=()=>NAT.print(pdf.blob,pdf.name).catch(e=>{loi(e);toast(tr("fail"))});
 
 /* ---------- Vị trí ---------- */
-function locate(quiet){if(!navigator.geolocation)return quiet||toast(tr("gpsNo"));navigator.geolocation.getCurrentPosition(p=>{gps={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};$("gps").classList.add("on");draw();addr();quiet||toast(tr("gpsOk"));store.set("ghidau.gps",1)},()=>{gps=null;$("gps").classList.remove("on");draw();quiet||toast(tr("gpsNo"))},{enableHighAccuracy:true,timeout:12000,maximumAge:15000})}
+function nhanVT(la,lo,acc,tuoi,mock){gia=!!mock;if(mock){gps=null}else{const may=muiMay(),z=VUNG.tim(la,lo,acc,gps?.z||vg?.z,may);gps={lat:la,lon:lo,acc,luc:performance.now()-(tuoi||0),z};vg={z,t:+now()};store.set("ghidau.vung",vg);addr()}$("gps").classList.toggle("on",!!viTri());draw()}
+/* Bản Android nhận vị trí liên tục khi app đang mở và biết vị trí có phải giả lập không. Bản web hỏi trình duyệt */
+addEventListener("ghidauvitri",e=>nhanVT(+e.lat,+e.lon,+e.acc,+e.tuoi,e.gia===true||e.gia==="true"));addEventListener("ghidaugio",()=>dongGio().then(draw));
+async function locate(quiet){if(NAT?.batVT){try{await NAT.batVT(!quiet);if(!quiet){for(let i=0;i<24&&!viTri()&&!gia;i++)await new Promise(r=>setTimeout(r,500));toast(tr(gia?"viGia":viTri()?"gpsOk":"gpsNo"))}}catch{quiet||toast(tr("gpsNo"))}return}
+  if(!navigator.geolocation)return quiet||toast(tr("gpsNo"));navigator.geolocation.getCurrentPosition(p=>{nhanVT(p.coords.latitude,p.coords.longitude,p.coords.accuracy,0,false);quiet||toast(tr("gpsOk"));store.set("ghidau.gps",1)},()=>{draw();quiet||toast(tr("gpsNo"))},{enableHighAccuracy:true,timeout:12000,maximumAge:15000})}
 
-/* Chỉ tra lại khi đã đi hơn 25 m hoặc đổi ngôn ngữ trên ảnh */
-let last=null;async function addr(){if(!NAT||!st.autoP||!gps)return;const l=sl(),k=Math.PI/180,m=last?Math.hypot((gps.lat-last.lat)*111320,(gps.lon-last.lon)*111320*Math.cos(gps.lat*k)):1e9;if(m<25&&last.l===l)return;const me=last={lat:gps.lat,lon:gps.lon,l};try{const t0=await NAT.geocode(gps.lat,gps.lon,LANG[l][1]),t=t0.split(/,\s*/).filter(x=>!/^(unnamed (road|street)|đường (chưa đặt tên|không tên))$/i.test(x)).join(", ")||t0;if(last!==me)return;if(!t){last=null;return}if(st.autoP){st.place=t;$("place").value=t;keep();draw()}}catch{last=null}}
+/* Chỉ tra lại khi đã đi hơn 25 m hoặc đổi ngôn ngữ trên ảnh; tra hỏng thì đợi 20 giây */
+let hoi0=null,hen=0;async function addr(){if(!NAT||!st.autoP||!gps){if(!st.autoP)dc=null;return}const l=sl(),g=gps;if(hoi0||dc&&dc.l===l&&xa(dc,g)<25||performance.now()<hen)return;hoi0=g;try{const t0=await NAT.geocode(g.lat,g.lon,LANG[l][1]),t=t0.split(/,\s*/).filter(x=>!/^(unnamed (road|street)|đường (chưa đặt tên|không tên))$/i.test(x)).join(", ")||t0;if(t&&st.autoP){dc={text:t,lat:g.lat,lon:g.lon,l};draw()}else hen=performance.now()+2e4}catch{hen=performance.now()+2e4}hoi0=null}
 /* ---------- Giao diện ---------- */
 const btns=(host,opts,get,set,lab=tr)=>{host.replaceChildren(...opts.map(([v,k])=>{const b=document.createElement("button");b.textContent=lab(k);b.setAttribute("aria-pressed",get()===v);b.onclick=()=>{set(v);keep();ui();draw();if($("dRep").open)repUI()};return b}))};
 const INKS=["#ffffff","#ffd23f","#6fe3ff","#7dff8a","#ff8a7c","#111111"],ACCS=["#d4291c","#ffc02e","#1f9d55","#1565d8","#ef7d22","#ffffff","#241212"],RT=["3:4","9:16","1:1","4:3","16:9"];
@@ -604,9 +653,10 @@ function setUI(){
   for(const[i,k]of[["scl","scale"],["ls","ls"],["lo","lo"]]){$(i).value=st[k];$({scl:"scV",ls:"lsV",lo:"loV"}[i]).textContent=st[k]+"%"}
   $("logoW").hidden=!st.logo;
   btns($("ratio"),RT.map(k=>[k,k]),()=>st.ratio,v=>{st.ratio=v;layout()},k=>k);btns($("timer"),[0,3,5,10].map(k=>[k,k]),()=>st.timer,v=>st.timer=v,k=>k?k+" s":tr("toff"));btns($("after"),["gal","ask","app"].map(k=>[k,"af_"+k]),()=>st.after,v=>st.after=v);btns($("filt"),FLT.map((_,i)=>[i,"fl"+i]),()=>st.filt,v=>st.filt=v);
+  {const l=st.tpl==="check"?["in","out"]:st.tpl==="stage"?["before","during","after"]:null,k=st.tpl==="check"?"check":"stage",b=$("qS");b.hidden=!l;if(l){b.textContent=tr(st[k]);b.ariaLabel=tr(st.tpl)+": "+tr(st[k]);b.onclick=()=>{st[k]=l[(l.indexOf(st[k])+1)%l.length];keep();ui();draw()}}}
   $("ql").replaceChildren(...QL.map(([m],i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${tr("ql"+i)}, ${m} × ${m*3/4}`;return o}));$("ql").value=st.ql;
   $("qR").textContent=st.ratio;$("qR").ariaLabel=tr("ratio");$("qT").lastChild.textContent=st.timer?st.timer+" s":"";$("qT").ariaLabel=tr("timer");$("qT").setAttribute("aria-pressed",!!st.timer);$("qG").ariaLabel=tr("grid");$("qG").setAttribute("aria-pressed",st.oGrid);$("qF").lastChild.textContent=st.filt?tr("fl"+st.filt):"";$("qF").ariaLabel=tr("filt");$("qF").setAttribute("aria-pressed",!!st.filt);
-  for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt"])$(i).checked=st[i];V.style.filter=$("scene").style.filter=FLT[st.filt];$("fnX").textContent=nameOf(new Date)+".jpg"}
+  for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt"])$(i).checked=st[i];V.style.filter=$("scene").style.filter=FLT[st.filt];$("fnX").textContent=nameOf(now(),mui(),luc().dc)+".jpg"}
 const cyc=(k,l)=>{st[k]=l[(l.indexOf(st[k])+1)%l.length];keep();setUI();layout()};
 function places(){$("places").replaceChildren(...st.places.map(v=>{const o=document.createElement("option");o.value=v;return o}))}
 function ui(){document.documentElement.lang=st.lang;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));document.querySelectorAll("[data-a]").forEach(e=>e.ariaLabel=tr(e.dataset.a));
@@ -615,19 +665,19 @@ function ui(){document.documentElement.lang=st.lang;document.querySelectorAll("[
   $("stWrap").hidden=!["check","stage"].includes(st.tpl);if(st.tpl==="check")btns($("stWrap"),[["in","in"],["out","out"]],()=>st.check,v=>st.check=v);if(st.tpl==="stage")btns($("stWrap"),["before","during","after"].map(k=>[k,k]),()=>st.stage,v=>st.stage=v);
   btns($("pos"),["tl","tr","bl","br"].map(k=>[k,k]),()=>st.pos,v=>st.pos=v);setUI();
   const opt=(v,t)=>{const o=document.createElement("option");o.value=v;o.textContent=t;return o};$("lang").replaceChildren(...LK.map(k=>opt(k,LANG[k][0])));$("lang").value=st.lang;$("slang").replaceChildren(opt("",tr("same")),...LK.map(k=>opt(k,LANG[k][0])));$("slang").value=st.slang;$("logoX").hidden=!st.logo}
-for(const i of["job","by","place","note","rTitle","rBy","rSum"]){$(i).value=st[i];$(i).oninput=()=>{st[i]=$(i).value.trim();if(NAT&&i==="place"){st.autoP=false;$("autoP").checked=false}keep();draw()}}
-for(const i of["sDate","sPlace","sGps"]){$(i).checked=st[i];$(i).onchange=()=>{st[i]=$(i).checked;keep();draw()}}
+for(const i of["job","by","place","note","rTitle","rBy","rSum"]){$(i).value=st[i];$(i).oninput=()=>{st[i]=$(i).value.trim();keep();draw()}}
+for(const i of["sPlace","sGps"]){$(i).checked=st[i];$(i).onchange=()=>{st[i]=$(i).checked;keep();draw()}}
 $("lang").onchange=()=>{st.lang=$("lang").value;keep();ui();draw()};$("slang").onchange=()=>{st.slang=$("slang").value;keep();draw();addr()};
 $("qR").onclick=()=>cyc("ratio",RT);$("qT").onclick=()=>cyc("timer",[0,3,5,10]);$("qG").onclick=()=>cyc("oGrid",[false,true]);$("qF").onclick=()=>cyc("filt",[0,1,2,3,4]);
 for(const[i,k]of[["scl","scale"],["ls","ls"],["lo","lo"]])$(i).oninput=()=>{st[k]=+$(i).value;keep();$({scl:"scV",ls:"lsV",lo:"loV"}[i]).textContent=st[k]+"%";draw()};
-for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt"])$(i).onchange=()=>{st[i]=$(i).checked;keep();setUI();draw();if(i==="autoP"){last=null;addr()}};
-$("folder").value=st.folder;$("folder").oninput=()=>{st.folder=$("folder").value.trim()||"GhiDau";keep()};$("fnP").value=st.fnP;$("fnP").oninput=()=>{st.fnP=$("fnP").value;keep();$("fnX").textContent=nameOf(new Date)+".jpg"};$("ql").onchange=()=>{st.ql=+$("ql").value;keep()};
+for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt"])$(i).onchange=()=>{st[i]=$(i).checked;keep();setUI();draw();if(i==="autoP"){hen=0;addr();draw()}};
+$("folder").value=st.folder;$("folder").oninput=()=>{st.folder=$("folder").value.trim()||"GhiDau";keep()};$("fnP").value=st.fnP;$("fnP").oninput=()=>{st.fnP=$("fnP").value;keep();$("fnX").textContent=nameOf(now(),mui(),luc().dc)+".jpg"};$("ql").onchange=()=>{st.ql=+$("ql").value;keep()};
 $("styB").onclick=()=>{$("dEdit").close();$("dSty").showModal();setUI();styDraw()};$("styR").onclick=()=>{Object.assign(st,{font:0,scale:100,ink:"#ffffff",acc:RED,shade:true,ls:100,lo:100,pos:"bl"});keep();ui();draw()};
 const GI=[["g1","M4 8h3l2-3h6l2 3h3v11H4zM8.500 13a3.500 3.500 0 1 0 7 0 3.500 3.500 0 0 0-7 0"],["g2","M4 6h16v5H4zM4 15h7v3H4zM15 15h5v3h-5z"],["g3","M4 20h4L19 9l-4-4L4 16zM13 7l4 4","edit"],["g4","M3 4h18v16H3zM4 17l5-5 4 4 3-3 4 4","album"],["g5","M6 3h8l5 5v13H6zM9 12h7M9 16h5","rep"],["g6","M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9h8M8 12h8M8 15h5","toolsB"],["g7","M12 8v5M12 16.500v.1M12 3l9.500 17h-19z"]];
 function guide(){$("gl").replaceChildren(...GI.map(([k,d,to])=>{const li=document.createElement("li"),b=document.createElement("b"),p=document.createElement("p");li.innerHTML=`<span class="ph"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg></span>`;b.textContent=tr(k);p.textContent=tr(k+"d");li.append(b,p);if(to){const t=document.createElement("button");t.textContent=tr("gTry");t.onclick=()=>{$("dGuide").close();if(to==="rep")$("album").click();$(to).click()};li.append(t)}return li}));store.set("ghidau.huongdan",1);$("dGuide").showModal()}
 $("help").onclick=guide;$("gOk").onclick=()=>$("dGuide").close();$("moi").hidden=!!store.get("ghidau.dathu",0);
 $("toolsB").addEventListener("click",()=>{store.set("ghidau.dathu",1);$("moi").hidden=true});
-$("edit").onclick=()=>$("dEdit").showModal();$("set").onclick=()=>{setUI();$("dSet").showModal()};$("album").onclick=()=>$("dAlbum").showModal();
+$("edit").onclick=()=>$("dEdit").showModal();$("set").onclick=()=>{setUI();$("dSet").showModal()};$("album").onclick=()=>{aUI();$("dAlbum").showModal()};
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-x]"))d.close()}));
 $("dView").addEventListener("close",()=>{base=null});
 let busy=false;$("shot").onclick=async()=>{if(countdown.stop)return countdown.stop();if(busy)return;busy=true;try{await shoot()}catch(e){loi(e);toast(tr("fail"))}busy=false};
@@ -638,7 +688,7 @@ $("cam").onchange=async e=>{await files(e.target.files,true);e.target.value=""};
 const loadLogo=()=>{if(!st.logo){logo=null;return draw()}const i=new Image;i.onload=()=>{logo=i;draw()};i.src=st.logo};
 $("logoB").onclick=()=>$("logoIn").click();$("logoX").onclick=()=>{st.logo="";keep();ui();loadLogo()};
 $("logoIn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const u=URL.createObjectURL(f),i=new Image;i.src=u;await i.decode();const k=Math.min(1,500/Math.max(i.width||500,i.height||500)),c=document.createElement("canvas");c.width=(i.width||500)*k;c.height=(i.height||500)*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);st.logo=c.toDataURL("image/png");keep();ui();loadLogo()}catch(e){loi(e);toast(tr("fail"))}};
-ui();places();loadLogo();ro.observe($("app"));let phut=0;setInterval(()=>{const m=Math.floor(Date.now()/6e4);if(m!==phut&&!document.hidden){phut=m;draw()}},1000);fontReady().then(draw);
+ui();places();loadLogo();ro.observe($("app"));let phut="";setInterval(()=>{const m=Math.floor(now()/6e4)+"|"+!!viTri();if(m!==phut&&!document.hidden){phut=m;$("gps").classList.toggle("on",!!viTri());draw()}},1000);fontReady().then(draw);
 document.querySelectorAll(".nat").forEach(e=>{if(!NAT)e.hidden=true});
 /* Nút Quay lại của Android: đóng bảng đang mở trên cùng, hết bảng thì ra màn hình chính */
 if(NAT){$("erS").checked=NAT.dongY()==="co";$("erS").onchange=()=>NAT.dongY($("erS").checked);
@@ -648,11 +698,11 @@ if(NAT){$("erS").checked=NAT.dongY()==="co";$("erS").onchange=()=>NAT.dongY($("e
   NAT.khoiDong().catch(()=>{}).finally(()=>{setTimeout(hoi,4000);setInterval(()=>{hoi();NAT.gui()},60000)})}
 window.gdBack=()=>{if(countdown.stop){countdown.stop();return true}const d=[...document.querySelectorAll("dialog[open]")];if(!d.length)return false;(gdTop.filter(x=>x.open).at(-1)||d.at(-1)).close();return true};
 const gdTop=[],sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){const i=gdTop.indexOf(this);if(i>=0)gdTop.splice(i,1);gdTop.push(this);return sm.call(this)};
-if(NAT){$("ver").textContent=`${tr("ver")} 1.0.${NAT.info.build}`;live().catch(off).finally(()=>{locate(true);if(!store.get("ghidau.huongdan",0))setTimeout(()=>{if(!document.querySelector("dialog[open]"))guide()},1500)});
+if(NAT){$("ver").textContent=`${tr("ver")} 1.0.${NAT.info.build}`;dongGio().then(draw);live().catch(off).finally(()=>{locate(true);if(!store.get("ghidau.huongdan",0))setTimeout(()=>{if(!document.querySelector("dialog[open]"))guide()},1500)});
   if(NAT.info.channel==="apk"&&NAT.info.build&&Date.now()-store.get("ghidau.upd",0)>72e6)fetch("https://api.github.com/repos/future-edu-vn/ghi-dau/releases/latest",{referrerPolicy:"no-referrer",credentials:"omit"}).then(r=>r.ok?r.json():null).then(j=>{store.set("ghidau.upd",Date.now());const n=+(/^v1\.0\.(\d+)$/.exec(j?.tag_name||"")||[])[1];if(n>NAT.info.build){const a=$("upd");a.hidden=false;a.textContent=`${tr("upd")} 1.0.${n}`;toast(a.textContent)}}).catch(()=>{})}
-else if(store.get("ghidau.gps",0)){locate(true)}setInterval(()=>{if(gps&&!document.hidden)locate(true)},30000);
-tx("readonly",s=>s.getAll()).then(a=>{mem=[...mem,...a.sort((x,y)=>y.id-x.id)];grid()}).catch(()=>{});
-window.GD={camSau,$,S,LK,LANG,st,store,keep,tr,sl,toast,saveFile,shareFile,btns,wrap,FF,RED,put,ui,commit,clock,day,seqId:()=>Date.now()*100+(seq++%100),get canShare(){return canShare}};
+else if(store.get("ghidau.gps",0)){locate(true)}setInterval(()=>{if(document.hidden)return;if(NAT)dongGio().then(draw);else if(gps)locate(true)},30000);
+tx("readonly",s=>s.getAll()).then(a=>{mem=[...mem,...a.sort((x,y)=>y.id-x.id)];grid();/* Ảnh chưa kịp vào thư viện lần trước thì lưu lại */setTimeout(()=>mem.filter(p=>p.cho&&!p.uri).forEach(autoSave),4000)}).catch(()=>{});
+window.GD={now,luc,ganExif,exif,camSau,$,S,LK,LANG,st,store,keep,tr,sl,toast,saveFile,shareFile,btns,wrap,FF,RED,put,ui,commit,clock,day,seqId:()=>Date.now()*100+(seq++%100),get canShare(){return canShare}};
 }
 </script>
 <script src="xuly.js"></script>

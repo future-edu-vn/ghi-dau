@@ -96,7 +96,7 @@ def co(mau, n=1):
 buoc("cầu nối Android", lambda: js("if(!window.NAT)throw new Error('Không có NAT');return NAT.info.build"))
 buoc("camera tự mở", lambda: js("await C(()=>E('video').videoWidth>0&&!E('video').hidden,'camera');return E('video').videoWidth+'x'+E('video').videoHeight"))
 buoc("màu nền, chữ đọc được", lambda: js("""const bad=[];for(const d of document.querySelectorAll('dialog')){d.showModal();const c=getComputedStyle(d),m=c.backgroundColor.match(/[\\d.]+/g).map(Number),t=c.color.match(/[\\d.]+/g).map(Number),l=x=>.3*x[0]+.59*x[1]+.11*x[2];if(m[3]===0||Math.abs(l(m)-l(t))<120)bad.push(d.id+' '+c.backgroundColor+' '+c.color);d.close()}if(bad.length)throw new Error(bad.join('; '));for(const i of ['toast','cover'])if(E(i).offsetHeight)throw new Error(i+' hiện sẵn');return navigator.userAgent.match(/Chrome\\/\\d+/)[0]"""))
-buoc("vị trí", lambda: js("await C(()=>E('gps').classList.contains('on'),'gps',40000);return GD.st.place||'(máy ảo không trả địa chỉ)'"))
+buoc("vị trí", lambda: js("await C(()=>E('gps').classList.contains('on'),'gps',40000);await D(4000);const l=GD.luc();if(l.z!=='Asia/Ho_Chi_Minh')throw new Error('múi giờ '+l.z);return (l.dc||'(máy ảo không trả địa chỉ)')+' | '+l.z"))
 buoc("chụp và tự lưu", lambda: js("const n=document.querySelectorAll('#grid button').length;E('shot').click();await C(()=>document.querySelectorAll('#grid button').length===n+1,'vào album');await D(2500);if(document.querySelector('dialog[open]')||E('video').hidden)throw new Error('Không quay lại chụp');E('album').click();document.querySelector('#grid button').click();await C(()=>E('pv').naturalWidth>500&&E('pv').getBoundingClientRect().height>100,'ảnh trong màn hình xem');await D(500);return E('vT').textContent") + " " + str(co(r"GhiDau_\d{8}_\d{6}[^\s]*\.jpg"))); anh("2-chup")
 def mot_anh():
     co_cu = adb("shell", "stat", "-c", "%s", "/sdcard/Pictures/GhiDau/*.jpg").split()
@@ -118,6 +118,33 @@ buoc("hỏi lưu, bỏ ảnh, nhớ lựa chọn", lambda: js("""X();const N=()=
 E('shot').click();await C(()=>E('dAsk').open,'hỏi');if(E('frz').hidden)throw new Error('Ảnh không đứng yên');E('askN').click();await C(()=>N()===n&&!E('dAsk').open,'bỏ ảnh');await D(500);
 E('shot').click();await C(()=>E('dAsk').open,'hỏi 2');E('askR').checked=true;E('askA').click();await D(900);if(N()!==n+1||GD.st.after!=='app')throw new Error('Không nhớ');
 E('set').click();document.querySelectorAll('#after button')[0].click();E('dSet').close();return 'đạt'"""))
+def gio_gian():
+    """Chỉnh đồng hồ máy nhanh 3 ngày và đổi múi giờ. Ảnh vẫn phải ghi giờ thật, múi giờ nơi chụp."""
+    n = js("await C(async()=>(await NAT.gio()).tin>0,'giờ chuẩn',90000);return (await NAT.gio()).nguon")
+    adb("shell", "settings", "put", "global", "auto_time", "0"); adb("shell", "settings", "put", "global", "auto_time_zone", "0")
+    adb("shell", "cmd", "alarm", "set-timezone", "Asia/Tokyo"); r = adb("shell", "cmd", "alarm", "set-time", str(int((time.time() + 3 * 86400) * 1000)))
+    time.sleep(3)
+    try:
+        v = json.loads(js("""X();const g=await NAT.gio();const n=document.querySelectorAll('#grid button').length;E('shot').click();await C(()=>document.querySelectorAll('#grid button').length===n+1,'chụp');await D(2500);const l=GD.luc();E('album').click();document.querySelector('#grid button').click();return JSON.stringify({he:g.he,tin:g.tin,t:+l.t,z:l.z,xt:l.xt,ten:E('vT').textContent})"""))
+        anh("4b-giogian"); that = time.time() * 1000
+        if v["he"] - that < 2 * 86400e3: return f"máy ảo không cho chỉnh giờ ({r.strip()[:60]}), nguồn {n}"
+        if abs(v["tin"] - that) > 60000 or abs(v["t"] - that) > 60000 or v["z"] != "Asia/Ho_Chi_Minh" or not v["xt"]: raise RuntimeError(json.dumps(v))
+        dung = time.strftime("%d/%m/%Y", time.gmtime(that / 1000 + 7 * 3600))
+        if dung not in v["ten"]: raise RuntimeError(f"ảnh ghi {v['ten']}, ngày thật {dung}")
+        return f"đồng hồ máy nhanh {(v['he'] - that) / 86400e3:.1f} ngày, ảnh ghi {v['ten']}, nguồn {n}"
+    finally:
+        adb("shell", "cmd", "alarm", "set-time", str(int(time.time() * 1000))); adb("shell", "cmd", "alarm", "set-timezone", "Asia/Ho_Chi_Minh"); time.sleep(2)
+
+def vi_tri_gia():
+    adb("shell", "appops", "set", "com.android.shell", "android:mock_location", "allow")
+    o = adb("shell", "cmd", "location", "providers", "add-test-provider", "gps"); adb("shell", "cmd", "location", "providers", "set-test-provider-enabled", "gps", "true")
+    try:
+        for _ in range(4): o += adb("shell", "cmd", "location", "providers", "set-test-provider-location", "gps", "--location", "10.77,106.70"); time.sleep(2)
+        return js("X();await C(()=>GD.luc().gia,'nhận ra vị trí giả',15000);const l=GD.luc();if(l.gps||l.dc)throw new Error('vẫn ghi vị trí');return 'không ghi vị trí giả'")
+    except Exception as e: raise RuntimeError(f"{e} | {o[:200]}")
+    finally: anh("4c-vitrigia"); adb("shell", "cmd", "location", "providers", "remove-test-provider", "gps"); time.sleep(3)
+buoc("chỉnh giờ máy, đổi múi giờ", gio_gian); buoc("vị trí giả lập", vi_tri_gia)
+buoc("chia sẻ nhiều ảnh", lambda: js("X();E('album').click();E('aSel').click();const b=document.querySelectorAll('#grid button');b[0].click();b[1].click();E('aSh').click();await D(3000);if(E('toast').textContent===GD.tr('fail'))throw new Error('hỏng');X();return 'đã mở bảng chia sẻ'")); time.sleep(1); anh("4d-chiase"); adb("shell", "input", "keyevent", "4"); time.sleep(2)
 buoc("nút Quay lại đóng bảng", lambda: (js("E('set').click();return 1"), adb("shell", "input", "keyevent", "4"), time.sleep(1.5), js("if(E('dSet').open)throw new Error('còn mở');return 'đã đóng'"))[-1])
 buoc("báo cáo PDF", lambda: (js("E('album').click();E('rep').click();E('rAll').click();E('rGo').click();await C(()=>E('dPdf').open,'pdf');E('pSave').click();await D(2500);return 1"), co(r"GhiDau_BaoCao[^\s]*\.pdf"))[1]); anh("3-baocao")
 buoc("chia sẻ", lambda: (js("E('pShare').click();await D(3000);return 1"), "Chooser" in adb("shell", "dumpsys", "activity", "activities") or (_ for _ in ()).throw(RuntimeError("Không mở bảng chia sẻ")))[1]); anh("4-chiase")

@@ -6,7 +6,8 @@ Cập nhật: 23/12/2026
 - **Báo lỗi, chỉ khi bạn đồng ý:** gồm nội dung lỗi, vị trí lỗi trong mã, đời máy, phiên bản Android, WebView và ứng dụng. Báo lỗi gửi tới một Google Sheet của nhà phát triển và chỉ dùng để sửa lỗi. Đổi lại được trong Cài đặt.
 - **Lưu trên máy:** ảnh, tài liệu, chữ ký, cài đặt nằm trong điện thoại của bạn. Gỡ ứng dụng sẽ xóa phần lưu bên trong ứng dụng; ảnh đã lưu vào thư viện vẫn còn.
 - **Camera:** dùng để chụp ảnh, quét tài liệu và mã QR.
-- **Vị trí:** dùng để in tọa độ và địa chỉ lên ảnh.
+- **Vị trí:** dùng để in tọa độ, địa chỉ lên ảnh và xác định múi giờ nơi chụp. Chỉ dùng khi ứng dụng đang mở. Tọa độ cũng được ghi vào thông tin (EXIF) của tệp ảnh, trừ khi bạn tắt "Hiện tọa độ GPS".
+- **Giờ chuẩn:** ứng dụng hỏi giờ từ máy chủ giờ công cộng (time.android.com của Google, time.cloudflare.com; mạng chặn thì hỏi GitHub), không kèm dữ liệu của bạn. Như mọi kết nối mạng, máy chủ thấy địa chỉ IP.
 - **Tự điền địa chỉ:** dùng dịch vụ địa chỉ có sẵn của Android. Dịch vụ này có thể gửi tọa độ tới nhà cung cấp (thường là Google). Tắt được trong Sửa dấu.
 - **Kiểm tra bản mới:** bản tải từ GitHub hỏi GitHub về phiên bản mới, tối đa khoảng một lần mỗi ngày, không kèm dữ liệu của bạn. Như mọi kết nối mạng, GitHub thấy địa chỉ IP.
 - **Chia sẻ, in:** chỉ gửi tệp khi bạn tự bấm và tự chọn nơi nhận.

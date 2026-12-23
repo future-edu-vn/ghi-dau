@@ -11,7 +11,9 @@ window.NAT=on?{
   share:async(b,name)=>call("share",{id:await send(b),name,mime:b.type||"application/octet-stream"}),
   print:async(b,name)=>call("print",{id:await send(b),name}),
   geocode:async(lat,lon,lang)=>(await call("geocode",{lat,lon,lang})).text||""
-  ,loi:()=>call("loi")
+  ,shareN:async ps=>{const ds=[];for(const p of ps)ds.push({id:await send(p.blob),name:p.name});return call("shareN",{ds:JSON.stringify(ds)})},
+  gio:()=>call("gio"),batVT:hoi=>call("batVT",{hoi:!!hoi}),
+  loi:()=>call("loi")
 }:null;
 
 /* Báo lỗi: ghi trong máy, chỉ gửi khi người dùng đồng ý. Không kèm ảnh, vị trí, địa chỉ, tên, ghi chú hay tên tệp. */
