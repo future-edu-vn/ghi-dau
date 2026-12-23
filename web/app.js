@@ -2,8 +2,9 @@
 {
 const C=window.Capacitor,on=!!C?.isNativePlatform?.(),call=(m,a={})=>C.nativePromise("GhiDau",m,a);
 let n=0;
-/* Gửi tệp sang Android từng phần 768 KB để không tràn bộ nhớ */
-async function send(blob){const id=`f${Date.now()}_${n++}`,S=786432;for(let o=0;o<blob.size||!o;o+=S){const u=await new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(blob.slice(o,o+S))});await call("write",{id,data:u.slice(u.indexOf(",")+1)})}return id}
+/* Gửi tệp sang Android từng phần, gối đầu 3 phần để không chờ từng lượt mà vẫn không tràn bộ nhớ.
+   Mỗi phần chia hết cho 3 byte để ghép đúng. Phần Android ghi lần lượt theo thứ tự nhận */
+async function send(blob){const id=`f${Date.now()}_${n++}`,S=786432,ds=[];let loi=null;for(let o=0;o<blob.size||!o;o+=S){const u=await new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(blob.slice(o,o+S))});if(loi)break;ds.push(call("write",{id,data:u.slice(u.indexOf(",")+1)}).catch(e=>{loi=e}));if(ds.length>2)await ds.shift()}await Promise.all(ds);if(loi)throw loi;return id}
 window.NAT=on?{
   info:window.APK_INFO||{build:0,channel:"apk"},
   save:async(b,name,folder,replace)=>(await call("save",{id:await send(b),name,mime:b.type||"application/octet-stream",folder,replace:replace||""})).uri,

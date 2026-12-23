@@ -39,7 +39,7 @@ Android 7 trở lên · 8 ngôn ngữ: Việt, Anh, Trung, Hàn, Nhật, Thái, 
 - Chọn nhiều ảnh, thêm chú thích, xuất một tệp PDF khổ A4.
 
 **Quét và PDF**
-- Quét tài liệu, ghép thẻ hai mặt, lấy chữ trong ảnh, đọc mã QR.
+- Quét một trang hoặc hàng loạt, tự nhận mép giấy. Ghép thẻ hai mặt, lấy chữ trong ảnh, đọc mã QR.
 - Ghép, sắp trang, ký tên, đóng chữ mờ, đặt mật khẩu, giảm dung lượng, đổi PDF thành ảnh.
 
 ## Cài đặt
@@ -61,6 +61,7 @@ Chỉ tải từ trang này. Mỗi bản phát hành có mã SHA-256 để đố
 | Đóng dấu ảnh có sẵn | **Album** > **Đóng dấu ảnh có sẵn**. |
 | Làm báo cáo nhiều ảnh | **Album** > **Báo cáo PDF**, chọn ảnh theo thứ tự. |
 | Quét giấy tờ, xử lý PDF | Bấm **Quét & PDF**. |
+| Quét nhiều trang một lượt | **Quét & PDF** > **Quét tài liệu**, chọn **Hàng loạt**, chụp lần lượt rồi bấm **Xong**. |
 | Chọn nơi lưu ảnh | **Cài đặt** > **Sau khi chụp**: tự lưu, hỏi mỗi lần, hoặc chỉ giữ trong Album. |
 
 Bấm dấu **?** ở góc trên để xem hướng dẫn này trong ứng dụng.
