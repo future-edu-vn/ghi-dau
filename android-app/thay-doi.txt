@@ -1,1 +1,3 @@
-- Bản đầu tiên: camera đóng dấu thời gian, vị trí; báo cáo PDF; bộ công cụ quét và xử lý PDF; 8 ngôn ngữ.
+- Khung ngắm tràn hết chiều ngang màn hình, không còn dải đen trên dưới.
+- Các nút trên khung ngắm được căn lại cho thẳng hàng.
+- Bỏ cụm "Đường chưa đặt tên" khỏi địa chỉ tự điền.

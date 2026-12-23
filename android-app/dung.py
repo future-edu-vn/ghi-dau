@@ -38,6 +38,8 @@ thay(man, "</manifest>", """    <uses-permission android:name="android.permissio
     </queries>
 </manifest>""")
 thay(man, 'android:allowBackup="true"', 'android:allowBackup="false"')
+# Giao diện giữ chiều dọc; ảnh và dấu tự xoay theo cảm biến hướng cầm máy
+thay(man, 'android:launchMode="singleTask"', 'android:launchMode="singleTask"\n            android:screenOrientation="portrait"')
 # Android 9 trở xuống cần chế độ này để ghi vào thư mục Pictures; bản mới bỏ qua
 thay(man, "<application", '<application\n        android:requestLegacyExternalStorage="true"')
 
