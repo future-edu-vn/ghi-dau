@@ -59,7 +59,7 @@ final class BaoLoi {
                 for (ApplicationExitInfo x : ((ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE)).getHistoricalProcessExitReasons(null, 0, 8)) {
                     if (x.getTimestamp() <= truoc) continue;
                     moi = Math.max(moi, x.getTimestamp());
-                    if (x.getReason() == ApplicationExitInfo.REASON_CRASH_NATIVE) them(a, "webview-native", "Văng trong mã máy, tín hiệu " + x.getStatus());
+                    if (x.getReason() == ApplicationExitInfo.REASON_CRASH_NATIVE && a.length() == 0) them(a, "webview-native", "Văng trong mã máy, tín hiệu " + x.getStatus());
                     else if (x.getReason() == ApplicationExitInfo.REASON_ANR) them(a, "treo", "Ứng dụng không phản hồi (ANR)");
                 }
                 p.edit().putLong("moc", moi).apply();

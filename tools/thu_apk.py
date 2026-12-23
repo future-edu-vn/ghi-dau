@@ -136,8 +136,8 @@ def bao_loi():
     # Văng thật ở phần Android rồi mở lại
     adb("shell", "am", "crash", P); time.sleep(4); adb("shell", "input", "keyevent", "4")
     adb("shell", "am", "force-stop", P); adb("shell", "am", "start", "-W", "-n", f"{P}/.MainActivity"); time.sleep(9)
-    ws = noi(); r = js("const D=t=>new Promise(r=>setTimeout(r,t));for(let i=0;i<20&&!document.getElementById('dLoi').open;i++)await D(500);return JSON.stringify([document.getElementById('dLoi').open,JSON.parse(localStorage.getItem('ghidau.loi')||'[]').map(x=>[x.type,x.where,x.detail.slice(0,70)])])")
-    if not r.startswith("[true") or "android" not in r: raise RuntimeError(r)
+    ws = noi(); r = js("const D=t=>new Promise(r=>setTimeout(r,t));for(let i=0;i<20&&!document.getElementById('dLoi').open;i++)await D(500);return JSON.stringify([document.getElementById('dLoi').open,JSON.parse(localStorage.getItem('ghidau.loi')||'[]').map(x=>[x.type,x.where,x.detail.slice(0,160)])])")
+    if not r.startswith("[true") or '"android"' not in r or "at " not in r: raise RuntimeError(r)
     return r
 buoc("báo lỗi: hỏi đồng ý, che dữ liệu, nhớ lỗi văng", bao_loi); anh("9-baoloi")
 ket_thuc(0)
