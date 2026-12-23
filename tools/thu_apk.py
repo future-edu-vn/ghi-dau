@@ -84,7 +84,7 @@ def buoc(ten, f):
 
 js("""window.E=i=>document.getElementById(i);window.D=t=>new Promise(r=>setTimeout(r,t));
 window.C=async(f,n,t=60000)=>{const e=Date.now()+t;while(Date.now()<e){if(await f())return true;await D(250)}throw new Error('Hết giờ: '+n)};
-E("lang").value="vi";E("lang").dispatchEvent(new Event("change"));window.X=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close());return 1""")
+localStorage.setItem("ghidau.huongdan","1");E("lang").value="vi";E("lang").dispatchEvent(new Event("change"));window.X=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close());return 1""")
 
 def tep(): return adb("shell", "ls", "-R", "/sdcard/Pictures/GhiDau", "/sdcard/Download/GhiDau")
 def co(mau, n=1):
@@ -97,7 +97,7 @@ buoc("cầu nối Android", lambda: js("if(!window.NAT)throw new Error('Không c
 buoc("camera tự mở", lambda: js("await C(()=>E('video').videoWidth>0&&!E('video').hidden,'camera');return E('video').videoWidth+'x'+E('video').videoHeight"))
 buoc("màu nền, chữ đọc được", lambda: js("""const bad=[];for(const d of document.querySelectorAll('dialog')){d.showModal();const c=getComputedStyle(d),m=c.backgroundColor.match(/[\\d.]+/g).map(Number),t=c.color.match(/[\\d.]+/g).map(Number),l=x=>.3*x[0]+.59*x[1]+.11*x[2];if(m[3]===0||Math.abs(l(m)-l(t))<120)bad.push(d.id+' '+c.backgroundColor+' '+c.color);d.close()}if(bad.length)throw new Error(bad.join('; '));for(const i of ['toast','cover'])if(E(i).offsetHeight)throw new Error(i+' hiện sẵn');return navigator.userAgent.match(/Chrome\\/\\d+/)[0]"""))
 buoc("vị trí", lambda: js("await C(()=>E('gps').classList.contains('on'),'gps',40000);return GD.st.place||'(máy ảo không trả địa chỉ)'"))
-buoc("chụp và tự lưu", lambda: js("E('shot').click();await C(()=>E('dView').open,'xem ảnh');await D(2500);return E('vT').textContent") + " " + str(co(r"GhiDau_\d{8}_\d{6}[^\s]*\.jpg"))); anh("2-chup")
+buoc("chụp và tự lưu", lambda: js("const n=document.querySelectorAll('#grid button').length;E('shot').click();await C(()=>document.querySelectorAll('#grid button').length===n+1,'vào album');await D(2500);if(document.querySelector('dialog[open]')||E('video').hidden)throw new Error('Không quay lại chụp');E('album').click();document.querySelector('#grid button').click();return E('vT').textContent") + " " + str(co(r"GhiDau_\d{8}_\d{6}[^\s]*\.jpg"))); anh("2-chup")
 def mot_anh():
     co_cu = adb("shell", "stat", "-c", "%s", "/sdcard/Pictures/GhiDau/*.jpg").split()
     js("E('vNote').value='Thử ghi chú';E('vNote').dispatchEvent(new Event('change'));await D(5000);X();return 1")
@@ -109,11 +109,15 @@ def don_tai():
     pid = lambda: adb("shell", "pidof", P).strip()
     a = pid(); n = 8
     for i in range(n):
-        js(f"E('shot').click();await C(()=>E('dView').open,'xem ảnh {i}');E('vNote').value='Ghi chú {i}';E('vNote').dispatchEvent(new Event('change'));await D(1200);X();await D(300);return 1")
+        js(f"const n=document.querySelectorAll('#grid button').length;E('shot').click();await C(()=>document.querySelectorAll('#grid button').length===n+1,'chụp {i}');await D(300);E('album').click();document.querySelector('#grid button').click();E('vNote').value='Ghi chú {i}';E('vNote').dispatchEvent(new Event('change'));await D(1200);X();await D(300);return 1")
     time.sleep(4); t = [x for x in tep().splitlines() if x.endswith(".jpg")]; ram = re.search(r"TOTAL PSS:\s+(\d+)", adb("shell", "dumpsys", "meminfo", P))
     if pid() != a or len(t) != n + 1: raise RuntimeError(f"pid {a} -> {pid()}, {len(t)} ảnh")
     return f"{n} lần chụp và sửa, {len(t)} ảnh, bộ nhớ {int(ram[1]) // 1024 if ram else '?'} MB"
 buoc("chụp và sửa liên tục", don_tai)
+buoc("hỏi lưu, bỏ ảnh, nhớ lựa chọn", lambda: js("""X();const N=()=>document.querySelectorAll('#grid button').length,n=N();E('set').click();document.querySelectorAll('#after button')[1].click();E('dSet').close();
+E('shot').click();await C(()=>E('dAsk').open,'hỏi');if(E('frz').hidden)throw new Error('Ảnh không đứng yên');E('askN').click();await C(()=>N()===n&&!E('dAsk').open,'bỏ ảnh');await D(500);
+E('shot').click();await C(()=>E('dAsk').open,'hỏi 2');E('askR').checked=true;E('askA').click();await D(900);if(N()!==n+1||GD.st.after!=='app')throw new Error('Không nhớ');
+E('set').click();document.querySelectorAll('#after button')[0].click();E('dSet').close();return 'đạt'"""))
 buoc("nút Quay lại đóng bảng", lambda: (js("E('set').click();return 1"), adb("shell", "input", "keyevent", "4"), time.sleep(1.5), js("if(E('dSet').open)throw new Error('còn mở');return 'đã đóng'"))[-1])
 buoc("báo cáo PDF", lambda: (js("E('album').click();E('rep').click();E('rAll').click();E('rGo').click();await C(()=>E('dPdf').open,'pdf');E('pSave').click();await D(2500);return 1"), co(r"GhiDau_BaoCao[^\s]*\.pdf"))[1]); anh("3-baocao")
 buoc("chia sẻ", lambda: (js("E('pShare').click();await D(3000);return 1"), "Chooser" in adb("shell", "dumpsys", "activity", "activities") or (_ for _ in ()).throw(RuntimeError("Không mở bảng chia sẻ")))[1]); anh("4-chiase")

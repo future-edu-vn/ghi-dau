@@ -3,7 +3,21 @@
 const {$,S,st,keep,tr,toast,saveFile,shareFile,btns,wrap,FF,LANG,LK,ui}=window.GD;
 /* vi, en, zh, ko, ja, th, id, es */
 Object.assign(S,{
-tools:["Công cụ","Tools","工具","도구","ツール","เครื่องมือ","Alat","Herramientas"],
+doc_:["Chụp giấy tờ, tự cắt mép và làm rõ chữ", "Photograph paper, crop edges and sharpen text", "拍摄纸张，自动裁边并增强文字", "종이를 찍어 가장자리를 자르고 선명하게", "紙を撮り、縁を切り抜いて文字をくっきり", "ถ่ายเอกสาร ตัดขอบ และทำให้ชัด", "Foto kertas, potong tepi, perjelas teks", "Fotografíe papel, recorte bordes y aclare el texto"],
+idc_:["Đặt mặt trước và mặt sau lên một trang A4", "Put front and back on one A4 page", "正反面排在一张 A4 上", "앞뒷면을 A4 한 장에", "表と裏をA4一枚に", "วางหน้าและหลังในหน้า A4 เดียว", "Depan dan belakang di satu halaman A4", "Anverso y reverso en una página A4"],
+ocr_:["Lấy chữ trong ảnh để sao chép hoặc lưu Word", "Get text from a photo to copy or save as Word", "提取照片文字，可复制或存为 Word", "사진 속 글자를 복사하거나 Word로 저장", "写真の文字をコピー、Wordに保存", "ดึงข้อความจากภาพเพื่อคัดลอกหรือบันทึก Word", "Ambil teks dari foto untuk disalin atau Word", "Extraiga texto para copiar o guardar en Word"],
+qr_:["Đọc nội dung mã, kiểm tra trước khi mở", "Read a code and check it before opening", "读取内容，打开前先查看", "내용을 읽고 열기 전에 확인", "内容を読み、開く前に確認", "อ่านรหัสและตรวจก่อนเปิด", "Baca isi kode, periksa sebelum dibuka", "Lea el código y revíselo antes de abrir"],
+i2p_:["Gộp nhiều ảnh thành một tệp PDF", "Combine photos into one PDF", "将多张图片合成一个 PDF", "여러 사진을 PDF 하나로", "複数の写真を一つのPDFに", "รวมหลายภาพเป็น PDF เดียว", "Gabung banyak foto jadi satu PDF", "Reúna varias fotos en un PDF"],
+merge_:["Nối nhiều PDF và ảnh thành một tệp", "Join PDFs and photos into one file", "将多个 PDF 和图片合并", "여러 PDF와 사진을 하나로", "複数のPDFと写真を一つに", "ต่อ PDF และภาพหลายไฟล์เป็นไฟล์เดียว", "Satukan PDF dan foto jadi satu file", "Una varios PDF y fotos en un archivo"],
+order_:["Đổi thứ tự, xoay, xóa hoặc lấy riêng vài trang", "Move, rotate, delete or pick out pages", "调整顺序、旋转、删除或提取页面", "순서 변경, 회전, 삭제, 일부 추출", "順番変更、回転、削除、一部を抽出", "สลับ หมุน ลบ หรือเลือกบางหน้า", "Ubah urutan, putar, hapus, atau ambil halaman", "Mueva, gire, elimine o extraiga páginas"],
+sign_:["Ký bằng tay và đặt vào đúng chỗ", "Sign by hand and place it where needed", "手写签名并放到指定位置", "손으로 서명해 원하는 곳에 배치", "手書き署名を好きな位置に", "ลงชื่อด้วยมือและวางในตำแหน่งที่ต้องการ", "Tanda tangan tangan, taruh di tempatnya", "Firme a mano y colóquela en su sitio"],
+mark_:["In chữ mờ lên mọi trang, ví dụ mục đích sử dụng", "Faint text on every page, such as its purpose", "在每页加上浅色文字，如用途说明", "모든 페이지에 용도 등 흐린 글자 표시", "用途などの薄い文字を全ページに", "ใส่ข้อความจางทุกหน้า เช่น วัตถุประสงค์", "Teks samar di tiap halaman, misalnya tujuan", "Texto tenue en cada página, como su finalidad"],
+lock_:["Đặt mật khẩu để người khác không mở được", "Set a password so others can't open it", "设置密码，防止他人打开", "암호를 걸어 다른 사람이 열지 못하게", "パスワードで他の人が開けないように", "ตั้งรหัสเพื่อไม่ให้ผู้อื่นเปิด", "Beri kata sandi agar tidak dibuka orang lain", "Ponga contraseña para que otros no lo abran"],
+comp_:["Giảm dung lượng để gửi email, Zalo", "Make the file smaller to send", "缩小文件，方便发送", "보내기 쉽게 용량 줄이기", "送りやすいように容量を小さく", "ลดขนาดไฟล์เพื่อส่งต่อ", "Perkecil ukuran agar mudah dikirim", "Reduzca el tamaño para enviarlo"],
+p2i_:["Lưu từng trang PDF thành ảnh", "Save each PDF page as an image", "将每页 PDF 存为图片", "PDF 각 페이지를 이미지로", "PDFの各ページを画像に", "บันทึกแต่ละหน้าเป็นภาพ", "Simpan tiap halaman sebagai gambar", "Guarde cada página como imagen"],
+long_:["Nối các trang thành một ảnh dài để xem nhanh", "Stack pages into one tall image", "将各页拼成一张长图", "페이지를 이어 긴 이미지 하나로", "ページをつないで一枚の縦長画像に", "ต่อทุกหน้าเป็นภาพยาวภาพเดียว", "Sambung halaman jadi satu gambar panjang", "Una las páginas en una imagen larga"],
+toolsI:["Ngoài chụp ảnh, Ghi Dấu còn giúp bạn xử lý giấy tờ. Mọi việc làm ngay trên máy, không tải tệp lên mạng.", "Beyond photos, Ghi Dấu also handles your paperwork. Everything runs on your phone and nothing is uploaded.", "除了拍照，Ghi Dấu 还能处理文件。全部在手机上完成，不会上传。", "사진 외에도 서류를 처리할 수 있습니다. 모두 휴대폰에서 처리되며 업로드하지 않습니다.", "写真のほかに書類も扱えます。すべて端末内で処理し、アップロードしません。", "นอกจากถ่ายภาพ ยังช่วยจัดการเอกสาร ทำงานในเครื่องทั้งหมด ไม่อัปโหลดไฟล์", "Selain foto, Ghi Dấu juga mengurus dokumen. Semua diproses di ponsel, tanpa unggah.", "Además de fotos, Ghi Dấu trabaja con sus papeles. Todo se hace en el teléfono, sin subir nada."],
+tools:["Quét & PDF","Scan & PDF","扫描与PDF","스캔·PDF","スキャンとPDF","สแกนและ PDF","Pindai & PDF","Escanear y PDF"],
 gScan:["Quét","Scan","扫描","스캔","スキャン","สแกน","Pindai","Escanear"],
 gPdf:["Xử lý PDF","PDF tools","PDF 处理","PDF 작업","PDF処理","จัดการ PDF","Alat PDF","Herramientas PDF"],
 recent:["Tài liệu gần đây","Recent documents","最近文档","최근 문서","最近の文書","เอกสารล่าสุด","Dokumen terbaru","Documentos recientes"],
@@ -76,8 +90,8 @@ const svg=k=>`<svg class="i" viewBox="0 0 24 24">${ic[k]}</svg>`,X='<button data
 const dlg=(id,title,body,cls="full")=>`<dialog id="${id}" class="${cls}"><div class="head"><h2 ${title}></h2>${X}</div><div class="body">${body}</div></dialog>`;
 const B=(id,t,c="alt")=>`<button class="${c}" id="${id}" data-t="${t}"></button>`;
 const host=document.createElement("div");host.innerHTML=`<style>
-.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px}.tl button{display:grid;justify-items:center;align-content:start;gap:6px;padding:0;font-size:13.500px;line-height:1.25;overflow-wrap:anywhere}
-.tl span:first-child{width:56px;height:56px;border-radius:18px;background:var(--soft);color:var(--redink);display:grid}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:4px 16px}.tl button{display:grid;grid-template-columns:48px minmax(0,1fr) 20px;gap:0 14px;align-items:center;text-align:start;padding:8px 6px;font-size:16px;line-height:1.3}.tl button:active{background:var(--soft)}
+.tl .ph{grid-row:span 2;width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--redink);display:grid}.tl b{font-weight:600;align-self:end}.tl small{font-size:14px;color:var(--mute);grid-column:2;align-self:start}.tl button>svg{grid-row:1/3;grid-column:3;width:18px;height:18px;color:var(--mute)}
 .sec{font-size:17px;margin:8px 0 0}.rc{display:grid;grid-template-columns:48px minmax(0,1fr) 44px;gap:12px;align-items:center}.rc>button:first-child{display:contents;text-align:left}.rc img{width:48px;height:62px;object-fit:cover;border:1px solid var(--mute);border-radius:4px}.rc b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 #pgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}#pgs button{padding:0;display:grid;gap:4px;font-size:14px}#pgs img,#pgs i{width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--soft);border-radius:6px;display:block}
 #cv{display:block;margin:auto;touch-action:none;border-radius:4px}#pp{display:block;margin:auto;max-width:100%;max-height:56vh;box-shadow:0 0 0 1px var(--mute)}
@@ -87,7 +101,7 @@ const host=document.createElement("div");host.innerHTML=`<style>
 input[type=range]{width:100%;accent-color:var(--red);min-height:44px}a.go{border-radius:12px;min-height:44px;display:grid;place-items:center;text-decoration:none;flex:1 1 130px}
 #cover{position:fixed;inset:0;margin:auto;width:fit-content;height:fit-content;border:0;border-radius:14px;background:var(--ink);color:var(--bg);padding:18px 26px;font-weight:600}#cover::backdrop{background:#24121266}
 </style>`+
-dlg("dTools",'data-t="tools"','<h3 class="sec" data-t="gScan"></h3><div class="tl" id="tl0"></div><h3 class="sec" data-t="gPdf"></h3><div class="tl" id="tl1"></div><h3 class="sec" id="rcH" data-t="recent"></h3><div id="rcs" style="display:grid;gap:12px"></div>')+
+dlg("dTools",'data-t="tools"','<p style="margin:0" data-t="toolsI"></p><h3 class="sec" data-t="gScan"></h3><div class="tl" id="tl0"></div><h3 class="sec" data-t="gPdf"></h3><div class="tl" id="tl1"></div><h3 class="sec" id="rcH" data-t="recent"></h3><div id="rcs" style="display:grid;gap:12px"></div>')+
 dlg("dDoc",'id="docT"',`<div class="row">${B("dShot","shotP")}${B("dImg","addI")}${B("dFile","addF")}</div><p class="note" id="dHint"></p><div id="pgs"></div>${B("dExp","exp","go")}`)+
 dlg("dCrop",'data-t="crop"',`<canvas id="cv"></canvas><div class="row">${B("cAuto","auto")}${B("cAll","whole")}</div><div class="seg" id="cF"></div>${B("cOk","done","go")}`)+
 dlg("dPage",'id="ppT"',`<img id="pp" alt=""><div class="row">${B("pCrop","crop")}${B("pRot","rot")}${B("pSign","sign")}${B("pUnsign","signX")}${B("pUp","up")}${B("pDown","down")}${B("pDel","del")}</div>`)+
@@ -98,7 +112,7 @@ dlg("dOcr",'data-t="ocr"',`<label class="f"><span data-t="tLang"></span><select 
 dlg("dQr",'data-t="qr"',`<video id="qv" playsinline muted hidden></video><p class="note" id="qH" data-t="qrH" hidden></p>${B("qI","qrI")}<textarea id="qt" readonly hidden></textarea><div class="row" id="qB" hidden>${B("qCopy","copy")}<a class="go" id="qA" target="_blank" rel="noopener noreferrer" data-t="open" hidden></a></div>`)+
 '<div id="cover" popover="manual" role="status"></div><input type="file" id="fShot" accept="image/*" capture="environment" hidden><input type="file" id="fImg" accept="image/*" multiple hidden><input type="file" id="fPdf" accept="application/pdf,image/*" multiple hidden><input type="file" id="fQr" accept="image/*" hidden>';
 document.body.append(host);
-const tb=document.createElement("button");tb.id="toolsB";tb.dataset.t="tools";tb.className="alt";tb.style.cssText="font-size:15px;color:var(--redink);font-weight:600";document.querySelector(".top h1").after(tb);
+const tb=$("toolsB");
 host.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-x]"))d.close()}));
 
 /* ---------- Tiện ích ---------- */
@@ -267,10 +281,10 @@ $("fQr").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)work(asyn
 /* ---------- Danh mục công cụ ---------- */
 const G0=["doc","idc","ocr","qr"],G1=["i2p","merge","order","sign","mark","lock","comp","p2i","long"];
 function start(k){if(k==="qr")return openQr();mode=k;doc=fresh();pj.clear();docUI();$("dDoc").showModal();(["doc","idc","ocr"].includes(k)?$("fShot"):k==="i2p"?$("fImg"):$("fPdf")).click()}
-for(const[h,g]of[["tl0",G0],["tl1",G1]])$(h).replaceChildren(...g.map(k=>{const b=document.createElement("button");b.innerHTML=`<span>${svg(k)}</span><span data-t="${k}"></span>`;b.onclick=()=>start(k);return b}));
+for(const[h,g]of[["tl0",G0],["tl1",G1]])$(h).replaceChildren(...g.map(k=>{const b=document.createElement("button");b.innerHTML=`<span class="ph">${svg(k)}</span><b data-t="${k}"></b><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg><small data-t="${k}_"></small>`;b.onclick=()=>start(k);return b}));
 async function recents(){let a=[];try{a=(await tx("readonly",s=>s.getAll())).sort((x,y)=>y.t-x.t)}catch{}$("rcH").hidden=!a.length;$("rcs").replaceChildren(...a.map(d=>{const r=document.createElement("div"),b=document.createElement("button"),m=new Image,t=document.createElement("span"),n=document.createElement("b"),i=document.createElement("span"),x=document.createElement("button");r.className="rc";m.alt="";const u=URL.createObjectURL(d.pages[0].th);m.onload=()=>URL.revokeObjectURL(u);m.src=u;n.textContent=d.name;i.className="note";i.textContent=`${window.GD.day(new Date(d.t))}, ${tr("page")}: ${d.pages.length}`;t.append(n,i);b.append(m,t);b.onclick=()=>{doc=d;mode="doc";pj.clear();docUI();$("dDoc").showModal()};
   x.innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>';x.ariaLabel=tr("del");let arm=false;x.onclick=async()=>{if(!arm){arm=true;x.style.color="var(--redink)";return toast(tr("del2"))}await tx("readwrite",s=>s.delete(d.id)).catch(()=>{});recents()};r.append(b,x);return r}))}
-tb.onclick=()=>{$("dTools").showModal();recents()};
+tb.addEventListener("click",()=>{$("dTools").showModal();recents()});
 $("dDoc").addEventListener("close",()=>saveQ.then(recents));
 function openExp(){if(!$("eName").value||$("eName").dataset.d!=doc.id){$("eName").value=doc.name;$("eName").dataset.d=doc.id;$("eRange").value=$("ePass").value=$("eMark").value="";eq=mode==="comp"?1:0}eqUI();$("eShare").hidden=!window.GD.canShare;$("dExpt").showModal();const f={order:"eRange",mark:"eMark",lock:"ePass"}[mode];if(f)$(f).focus()}
 $("dExp").onclick=openExp;$("eName").onchange=()=>{doc.name=fname();save()};$("eOcr").onclick=()=>{try{openOcr(picked())}catch(e){toast(tr(e))}};

@@ -33,29 +33,29 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <div id="app">
 <style>
 .top{display:flex;align-items:center;gap:4px;padding:6px 10px}
-.top h1{white-space:nowrap;font-size:20px;margin:0 auto 0 6px;font-weight:700}
+.top h1{display:flex;align-items:center;gap:8px;height:44px;margin:0 auto 0 6px;font-weight:700}
 .view{position:relative;overflow:hidden;background:var(--bg)}
 .ov{position:absolute;inset:0;margin:auto;pointer-events:none}.ov>*{pointer-events:auto}.thap .zoom{top:58px;gap:3px}.thap .zoom button{width:36px;height:36px;min-width:36px;min-height:36px}
 .box{position:absolute;overflow:hidden;inset:0;margin:auto}
 .box>*{position:absolute;inset:0;width:100%;height:100%}
-video{object-fit:cover}
+video{object-fit:cover}#frz{object-fit:contain;background:#241212}#bay{position:fixed;z-index:8;object-fit:cover;pointer-events:none;border-radius:6px;box-shadow:0 6px 24px #0006}
 .zoom{position:absolute;right:10px;top:max(64px,calc(50% - 72px));display:flex;flex-direction:column;gap:6px}
 .zoom button{width:44px;height:44px;background:#241212b8;color:#fff;border-radius:50%;padding:0;font-size:14px;font-weight:600}
 .zoom [aria-pressed=true]{background:#fff;color:#241212}
 .hint{position:absolute;left:10px;top:62px;max-width:72%;background:#fff;color:#241212;border-radius:10px;padding:6px 12px;font-size:14px}
-.on{color:var(--redink)}
-@media(max-width:360px){.top{gap:0;padding:6px 4px}.top h1{font-size:18px}.top button{min-width:40px;padding:0 8px}}
+.on{color:var(--redink)}.top h1 svg:first-child{width:34px;height:34px}.top h1 svg:last-child{height:32px;width:auto}
+@media(max-width:360px){.top{gap:0;padding:6px 4px}.top button{min-width:40px;padding:0 8px}}
 .qk{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 20px)}.qk span:empty{display:none}.qk button{background:#241212b8;color:#fff;border-radius:22px;padding:0 11px;height:44px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}.qk svg.i{margin:0;flex:none}.qk svg.i{width:20px;height:20px}.qk [aria-pressed=true]{background:#fff;color:#241212}
 #count{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;color:#fff;font-size:120px;font-weight:700;line-height:1;text-shadow:0 2px 24px #000a}
 </style>
 <header class="top">
-<h1>Ghi Dấu</h1>
+<h1 aria-label="Ghi Dấu"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#d4291c"/><path d="M96 176a32 32 0 0 1 32-32h52l26-40h100l26 40h52a32 32 0 0 1 32 32v176a32 32 0 0 1-32 32H128a32 32 0 0 1-32-32z" fill="#fff"/><circle cx="256" cy="256" r="84" fill="#d4291c"/><path d="M256 204v56l38 24" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="412" width="320" height="22" rx="11" fill="#fff"/></svg><svg viewBox="0 -800 3477 1010" aria-hidden="true"><path d="M603 -299V-91Q603 -63 592 -48Q582 -34 558 -21Q531 -6 480 6Q429 17 378 17Q282 17 206 -16Q129 -50 84 -120Q40 -191 40 -302Q40 -408 85 -480Q130 -551 206 -588Q283 -624 376 -624Q438 -624 484 -611Q529 -598 554 -575Q578 -552 578 -522Q578 -500 566 -482Q555 -465 539 -456Q514 -472 476 -486Q438 -500 387 -500Q332 -500 288 -476Q245 -453 221 -408Q197 -364 197 -303Q197 -237 220 -193Q244 -149 286 -128Q327 -106 380 -106Q405 -106 426 -111Q446 -116 457 -121V-238H340Q334 -248 329 -264Q324 -279 324 -297Q324 -328 338 -342Q353 -357 377 -357H545Q572 -357 588 -342Q603 -327 603 -299ZM1177 -204H1028V-293Q1028 -339 1004 -358Q981 -378 945 -378Q913 -378 888 -366Q862 -354 844 -339L840 -459Q863 -472 897 -484Q931 -495 972 -495Q1067 -495 1122 -446Q1177 -398 1177 -301ZM718 -264H866V-1Q856 2 838 4Q820 7 799 7Q757 7 738 -8Q718 -23 718 -62ZM1028 -264H1177V-1Q1167 2 1149 4Q1131 7 1110 7Q1067 7 1048 -8Q1028 -23 1028 -62ZM866 -187H718V-651Q727 -654 745 -657Q763 -660 784 -660Q827 -660 846 -645Q866 -630 866 -590ZM1288 -618Q1288 -652 1312 -675Q1335 -698 1371 -698Q1408 -698 1431 -675Q1454 -652 1454 -618Q1454 -585 1431 -561Q1408 -537 1371 -537Q1335 -537 1312 -561Q1288 -585 1288 -618ZM1297 -264H1445V-1Q1436 2 1418 4Q1400 7 1379 7Q1336 7 1316 -8Q1297 -23 1297 -62ZM1445 -187H1297V-474Q1306 -477 1324 -480Q1343 -483 1364 -483Q1407 -483 1426 -468Q1445 -454 1445 -413Z" fill="currentColor"/><path d="M2173 -303Q2173 -207 2126 -158Q2078 -109 1999 -109Q1982 -109 1963 -110Q1944 -112 1929 -115V-494Q1946 -496 1962 -498Q1979 -499 1997 -499Q2049 -499 2088 -478Q2128 -456 2150 -413Q2173 -370 2173 -303ZM2330 -306Q2330 -413 2287 -483Q2244 -553 2168 -588Q2091 -622 1988 -622Q1950 -622 1904 -618Q1858 -614 1818 -601Q1800 -594 1789 -584Q1778 -573 1778 -553V-75Q1778 -27 1830 -8Q1869 6 1917 10Q1965 15 1998 15Q2098 15 2172 -20Q2247 -56 2288 -127Q2330 -198 2330 -306ZM2773 -754 2843 -843Q2880 -843 2898 -827Q2916 -811 2916 -791Q2916 -775 2908 -762Q2900 -750 2884 -734L2821 -669Q2792 -669 2774 -683Q2756 -697 2756 -715Q2756 -725 2760 -734Q2764 -743 2773 -754ZM2682 -568 2636 -624Q2611 -595 2593 -576Q2575 -556 2554 -531Q2520 -531 2500 -547Q2479 -563 2479 -587Q2479 -605 2489 -618Q2499 -631 2518 -650L2558 -692Q2576 -709 2595 -719Q2614 -729 2639 -729Q2662 -729 2682 -720Q2702 -711 2725 -682L2799 -592Q2799 -567 2785 -550Q2771 -533 2741 -533Q2724 -533 2710 -542Q2696 -552 2682 -568ZM2625 -95Q2648 -95 2670 -100Q2693 -104 2703 -110V-206L2619 -198Q2585 -196 2565 -184Q2545 -172 2545 -148Q2545 -124 2564 -110Q2583 -95 2625 -95ZM2619 -495Q2723 -495 2785 -452Q2847 -408 2847 -317V-90Q2847 -65 2834 -50Q2821 -34 2801 -23Q2771 -5 2726 6Q2682 16 2625 16Q2523 16 2462 -24Q2402 -64 2402 -143Q2402 -211 2444 -248Q2486 -284 2569 -292L2702 -306V-318Q2702 -352 2676 -367Q2649 -382 2600 -382Q2562 -382 2526 -373Q2489 -364 2460 -352Q2448 -360 2440 -376Q2431 -393 2431 -411Q2431 -453 2477 -472Q2506 -484 2544 -490Q2583 -495 2619 -495ZM2961 -187V-259H3109V-188Q3109 -142 3132 -122Q3156 -102 3199 -102Q3226 -102 3244 -107Q3262 -112 3271 -117V-259H3420V-99Q3420 -75 3410 -58Q3401 -41 3380 -28Q3348 -8 3302 4Q3255 15 3198 15Q3127 15 3074 -6Q3020 -27 2990 -72Q2961 -116 2961 -187ZM3420 -214H3271V-478Q3281 -481 3299 -484Q3317 -487 3338 -487Q3381 -487 3400 -472Q3420 -458 3420 -417ZM3109 -214H2961V-478Q2970 -481 2988 -484Q3006 -487 3027 -487Q3070 -487 3090 -472Q3109 -458 3109 -417Z" fill="var(--redink)"/></svg></h1>
 <button id="torch" hidden><svg class="i" viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 8-12h-6z"/></svg></button>
 <button id="flip" hidden><svg class="i" viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 3v5h-5M20 15a8 8 0 0 1-14 3l-2-2M4 21v-5h5"/></svg></button>
 <button id="gps"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg></button>
-<button id="set"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.200"/><circle cx="8" cy="17" r="2.200"/></svg></button>
+<button id="help"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.200 9.300a2.900 2.900 0 1 1 4 2.700c-.8.400-1.200 1-1.200 1.900M12 17.200v.1"/></svg></button>
 </header>
-<main class="view" id="view"><div class="box" id="box"><canvas id="scene"></canvas><video id="video" playsinline muted hidden></video><canvas id="over"></canvas></div>
+<main class="view" id="view"><div class="box" id="box"><canvas id="scene"></canvas><video id="video" playsinline muted hidden></video><canvas id="over"></canvas><img id="frz" alt="" hidden></div>
 <div class="ov" id="ov"><p class="hint" id="hint" style="margin:0"></p>
 <div class="qk"><button id="qR"></button><button id="qT"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span></span></button><button id="qG"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/></svg></button><button id="qF"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><circle cx="8.500" cy="15" r="5"/><circle cx="15.500" cy="15" r="5"/></svg><span></span></button></div><div id="count" hidden></div>
 <div class="zoom" id="zoom" hidden><button data-z="3">3×</button><button data-z="2">2×</button><button data-z="1" aria-pressed="true">1×</button></div></div></main>
@@ -63,8 +63,8 @@ video{object-fit:cover}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 4px;scrollbar-width:none}
 .tabs button{flex:none;background:var(--soft);padding:0 16px;font-weight:500;font-size:15px}
 .tabs [aria-pressed=true],.seg [aria-pressed=true]{background:var(--red);color:#fff}
-.bar{align-content:center;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:8px 14px 16px}
-.side{display:grid;justify-items:center;gap:3px;font-size:13px;justify-self:center;padding:4px 10px}
+.bar{align-content:center;display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto repeat(2,minmax(0,1fr));align-items:center;padding:8px 8px 16px}
+.side{display:grid;justify-items:center;gap:3px;font-size:12.500px;justify-self:center;padding:4px 0;position:relative;white-space:nowrap}.bar .adv .ph{background:var(--red);color:#fff}#moi{position:absolute;top:-6px;right:0;background:var(--ink);color:var(--bg);font-style:normal;font-size:11px;font-weight:600;line-height:18px;padding:0 6px;border-radius:9px}@media(max-width:350px){.bar{padding-left:2px;padding-right:2px}.side{font-size:10.500px}#shot{width:66px!important;height:66px!important}}
 .side img,.side .ph{width:46px;height:46px;border-radius:12px;object-fit:cover;background:var(--soft);display:grid}
 #shot{width:84px;height:84px;border-radius:50%;background:var(--red);color:#fff;box-shadow:inset 0 0 0 5px var(--red),inset 0 0 0 8px #fff;transition:transform .1s;padding:0}
 #shot:active{transform:scale(.93)}#shot svg{width:32px;height:32px}
@@ -72,8 +72,10 @@ video{object-fit:cover}
 <nav class="tabs" id="tabs"></nav>
 <footer class="bar">
 <button class="side" id="album"><span class="ph" id="thumb"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg></span><span data-t="album"></span></button>
+<button class="side" id="edit"><span class="ph"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></span><span data-t="editS"></span></button>
 <button id="shot"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></button>
-<button class="side" id="edit"><span class="ph"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></span><span data-t="edit"></span></button>
+<button class="side adv" id="toolsB"><span class="ph"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9h8M8 12h8M8 15h5"/></svg></span><span data-t="toolsN"></span><i id="moi" data-t="moi" hidden></i></button>
+<button class="side" id="set"><span class="ph"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.200"/><circle cx="8" cy="17" r="2.200"/></svg></span><span data-t="setS"></span></button>
 </footer>
 </div>
 <input type="file" id="cam" accept="image/*" capture="environment" hidden>
@@ -97,6 +99,7 @@ label.f{display:grid;gap:4px;font-size:14px;font-weight:500}
 .h3{font-size:18px;margin:10px 0 0}.note{margin:0;font-size:14px;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:4px}
 .grid button[data-n]{outline:4px solid var(--red);outline-offset:-4px;position:relative}.grid button[data-n]::after{content:attr(data-n);position:absolute;right:6px;top:6px;background:var(--red);color:#fff;border-radius:14px;min-width:28px;line-height:28px;font-weight:600;font-size:14px}
+#gl{list-style:none;margin:0;padding:0;display:grid;gap:18px}#gl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px}#gl .ph{grid-row:span 3;width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--redink);display:grid}#gl b{font-size:17px}#gl p{margin:0;color:var(--mute);font-size:15px}#gl button{justify-self:start;padding:0;color:var(--redink);font-weight:600;font-size:15px}
 .cap{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:end}.cap img{width:56px;height:74px;object-fit:cover;border-radius:6px}
 .fonts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fonts button{background:var(--soft);padding:6px;display:grid;gap:0;font-size:13px;line-height:1.3}.fonts b{font-size:20px;white-space:nowrap}.fonts [aria-pressed=true]{background:var(--red);color:#fff}
 .sws{display:flex;flex-wrap:wrap;gap:8px}.sws button,.sws label{width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;border:1.500px solid var(--mute);position:relative;overflow:hidden}.sws [aria-pressed=true]{outline:3px solid var(--redink);outline-offset:2px;overflow:visible}.sws label{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}.sws input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
@@ -142,7 +145,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <label class="sw"><span data-t="sound"></span><input type="checkbox" id="oSnd"></label>
 <label class="sw nat"><span data-t="oTilt"></span><input type="checkbox" id="oTilt"></label>
 <h3 class="h3" data-t="hSave"></h3>
-<label class="sw nat"><span data-t="autoS"></span><input type="checkbox" id="autoS"></label>
+<div class="f nat"><b class="note" data-t="afterT"></b><div class="seg" id="after"></div></div>
 <label class="f nat"><span data-t="folder"></span><input id="folder" maxlength="40"></label>
 <label class="sw"><span data-t="orig"></span><input type="checkbox" id="oOrig"></label><p class="note" data-t="origN"></p>
 <label class="f"><span data-t="fnP"></span><input id="fnP" maxlength="30"></label>
@@ -172,6 +175,8 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <button class="go" id="rGo" data-t="rGo"></button></div></dialog>
 <dialog id="dPdf" class="full"><div class="head"><h2 id="pdfT"></h2><button data-x data-a="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="body">
 <div class="row"><button class="go" id="pSave" data-t="pSave"></button><button class="alt" id="pShare" data-t="share"></button><button class="alt nat" id="pPrint" data-t="print"></button></div><div id="pages"></div></div></dialog>
+<dialog id="dAsk"><div class="head"><h2 data-t="askT"></h2></div><div class="body"><div class="row"><button class="go" id="askY" data-t="askY"></button><button class="alt" id="askA" data-t="askA"></button></div><button class="alt" id="askN" data-t="askN"></button><label class="sw" style="justify-content:flex-start;gap:12px"><input type="checkbox" id="askR"><span data-t="askR"></span></label><p class="note" data-t="askH"></p></div></dialog>
+<dialog id="dGuide" class="full"><div class="head"><h2 data-t="guide"></h2><button data-x data-a="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="body"><p style="margin:0" data-t="gd0"></p><ol id="gl"></ol><button class="go" id="gOk" data-t="gOk"></button></div></dialog>
 <dialog id="dLoi"><div class="head"><h2 data-t="erT"></h2></div><div class="body"><p style="margin:0" data-t="erM"></p><p class="note" data-t="erN"></p><div class="row"><button class="alt" id="erK" data-t="erNo"></button><button class="go" id="erC" data-t="erYes"></button></div></div></dialog>
 <div id="toast" popover="manual" role="status"></div>
 
@@ -304,10 +309,41 @@ erN:["Chỉ gồm nội dung lỗi, đời máy, phiên bản Android và ứng 
 erYes:["Đồng ý gửi","Send reports","同意发送","보내기","送信する","ตกลงส่ง","Kirim","Enviar"],
 erNo:["Không gửi","Don't send","不发送","보내지 않기","送信しない","ไม่ส่ง","Jangan kirim","No enviar"],
 erS:["Tự gửi báo lỗi","Send error reports","自动发送错误报告","오류 보고 자동 전송","エラー報告を自動送信","ส่งรายงานข้อผิดพลาดอัตโนมัติ","Kirim laporan kesalahan","Enviar informes de error"],
+toolsN:["Quét & PDF","Scan & PDF","扫描与PDF","스캔·PDF","スキャン","สแกน/PDF","Pindai PDF","Escanear"],
+editS:["Sửa dấu","Stamp","水印","스탬프","スタンプ","ตรา","Cap","Sello"],
+setS:["Cài đặt","Settings","设置","설정","設定","ตั้งค่า","Setelan","Ajustes"],
+moi:["Mới","New","新","신규","新","ใหม่","Baru","Nuevo"],
+afterT:["Sau khi chụp","After taking a photo","拍照后","촬영 후","撮影後","หลังถ่ายภาพ","Setelah memotret","Después de tomar la foto"],
+af_gal:["Tự lưu vào thư viện","Save to gallery","自动存入相册","갤러리에 저장","ギャラリーに保存","บันทึกลงแกลเลอรี","Simpan ke galeri","Guardar en la galería"],
+af_ask:["Hỏi mỗi lần","Ask every time","每次询问","매번 묻기","毎回確認","ถามทุกครั้ง","Tanya setiap kali","Preguntar siempre"],
+af_app:["Chỉ giữ trong Album","Keep in Album only","仅保留在应用相册","앨범에만 보관","アルバムのみに保管","เก็บในอัลบั้มเท่านั้น","Hanya di Album","Solo en el Álbum"],
+askT:["Lưu ảnh này?","Save this photo?","保存这张照片？","이 사진을 저장할까요?","この写真を保存しますか？","บันทึกภาพนี้หรือไม่","Simpan foto ini?","¿Guardar esta foto?"],
+askY:["Lưu vào thư viện","Save to gallery","存入相册","갤러리에 저장","ギャラリーに保存","บันทึกลงแกลเลอรี","Simpan ke galeri","Guardar en la galería"],
+askA:["Chỉ giữ trong Album","Keep in Album only","仅保留在应用相册","앨범에만 보관","アルバムのみに保管","เก็บในอัลบั้มเท่านั้น","Hanya di Album","Solo en el Álbum"],
+askN:["Bỏ ảnh, chụp lại","Discard and retake","放弃并重拍","버리고 다시 촬영","破棄して撮り直す","ทิ้งและถ่ายใหม่","Buang dan ulangi","Descartar y repetir"],
+askR:["Nhớ lựa chọn, không hỏi lại","Remember and don't ask again","记住选择，不再询问","선택을 기억하고 다시 묻지 않기","選択を記憶し、次回から確認しない","จำตัวเลือกและไม่ถามอีก","Ingat pilihan, jangan tanya lagi","Recordar y no volver a preguntar"],
+askH:["Đổi lại được trong Cài đặt, mục Sau khi chụp.","You can change this in Settings, After taking a photo.","可在“设置”的“拍照后”中更改。","설정의 '촬영 후'에서 바꿀 수 있습니다.","設定の「撮影後」で変更できます。","เปลี่ยนได้ในการตั้งค่า หัวข้อหลังถ่ายภาพ","Bisa diubah di Setelan, Setelah memotret.","Puede cambiarlo en Ajustes, Después de tomar la foto."],
+guide:["Hướng dẫn","Guide","使用指南","사용 안내","使い方","คู่มือ","Panduan","Guía"],
+gd0:["Ghi Dấu in giờ, ngày và địa điểm lên ảnh, để ai xem cũng biết ảnh chụp khi nào, ở đâu.","Ghi Dấu prints the time, date and place on your photos, so anyone can see when and where they were taken.","Ghi Dấu 将时间、日期和地点印在照片上，让人一看就知道何时何地拍摄。","Ghi Dấu는 사진에 시간, 날짜, 장소를 표시해 언제 어디서 찍었는지 바로 알 수 있게 합니다.","Ghi Dấuは写真に時刻、日付、場所を入れ、いつどこで撮ったかがすぐ分かるようにします。","Ghi Dấu ใส่เวลา วันที่ และสถานที่ลงบนภาพ ให้รู้ทันทีว่าถ่ายเมื่อไรและที่ไหน","Ghi Dấu mencantumkan jam, tanggal, dan tempat pada foto, sehingga jelas kapan dan di mana diambil.","Ghi Dấu imprime la hora, la fecha y el lugar en sus fotos, para que se sepa cuándo y dónde se tomaron."],
+gOk:["Bắt đầu chụp","Start taking photos","开始拍照","촬영 시작","撮影をはじめる","เริ่มถ่ายภาพ","Mulai memotret","Empezar a tomar fotos"],
+g1:["Chụp ảnh có dấu","Take a stamped photo","拍摄带水印的照片","스탬프 사진 찍기","スタンプ付きで撮る","ถ่ายภาพพร้อมตรา","Ambil foto bercap","Tomar una foto con sello"],
+g1d:["Bấm nút đỏ. Ảnh tự bay về Album và bạn chụp tiếp được ngay. Cầm ngang máy thì dấu tự xoay theo.","Tap the red button. The photo flies to the Album and you can keep shooting. Turn the phone sideways and the stamp follows.","点击红色按钮，照片自动进入相册，可继续拍摄。横持手机时水印会随之旋转。","빨간 버튼을 누르면 사진이 앨범으로 이동하고 바로 이어서 찍을 수 있습니다. 가로로 들면 스탬프도 회전합니다.","赤いボタンを押すと写真はアルバムへ入り、続けて撮影できます。横向きに持つとスタンプも回転します。","แตะปุ่มสีแดง ภาพจะเข้าอัลบั้มและถ่ายต่อได้ทันที ถือเครื่องแนวนอนตราจะหมุนตาม","Ketuk tombol merah. Foto masuk ke Album dan Anda bisa lanjut memotret. Miringkan ponsel, cap ikut berputar.","Pulse el botón rojo. La foto va al Álbum y puede seguir disparando. Si gira el teléfono, el sello también gira."],
+g2:["Chọn mẫu dấu","Choose a stamp style","选择水印样式","스탬프 양식 선택","スタンプの種類を選ぶ","เลือกรูปแบบตรา","Pilih gaya cap","Elegir el tipo de sello"],
+g2d:["Vuốt hàng nút dưới khung ngắm: Cơ bản, Công việc, Chấm công, Trước / Sau, Một dòng.","Swipe the row under the viewfinder: Basic, Job, Attendance, Before / After, One line.","滑动取景框下方的按钮：基本、工作、考勤、前后对比、单行。","화면 아래 버튼을 밀어 기본, 작업, 출퇴근, 전 / 후, 한 줄 중에서 고르세요.","画面下のボタンから、基本、作業、勤怠、前 / 後、一行を選びます。","ปัดแถวปุ่มใต้ช่องมองภาพ: พื้นฐาน งาน ลงเวลา ก่อน / หลัง บรรทัดเดียว","Geser deretan tombol di bawah bidikan: Dasar, Pekerjaan, Absensi, Sebelum / Sesudah, Satu baris.","Deslice la fila bajo el visor: Básico, Trabajo, Asistencia, Antes / Después, Una línea."],
+g3:["Sửa nội dung và kiểu dấu","Edit the stamp","编辑水印内容和样式","스탬프 내용과 모양 편집","スタンプの内容と見た目を編集","แก้ข้อความและรูปแบบตรา","Ubah isi dan gaya cap","Editar el sello"],
+g3d:["Nhập tên công việc, người thực hiện, ghi chú. Đổi font, cỡ chữ, màu, vị trí và thêm logo.","Enter a job name, person and note. Change font, size, colour and position, or add a logo.","填写工作名称、人员和备注，更改字体、字号、颜色、位置，并可添加标志。","작업명, 담당자, 메모를 입력하고 글꼴, 크기, 색상, 위치, 로고를 바꿉니다.","作業名、担当者、メモを入力し、フォント、大きさ、色、位置、ロゴを変更できます。","ใส่ชื่องาน ผู้ปฏิบัติงาน หมายเหตุ เปลี่ยนแบบอักษร ขนาด สี ตำแหน่ง และเพิ่มโลโก้","Isi nama pekerjaan, petugas, catatan. Ubah font, ukuran, warna, posisi, dan tambah logo.","Escriba trabajo, responsable y nota. Cambie fuente, tamaño, color y posición, o añada un logo."],
+g4:["Xem lại, chia sẻ","Review and share","查看与分享","보기와 공유","確認と共有","ดูและแชร์","Lihat dan bagikan","Revisar y compartir"],
+g4d:["Mở Album, chạm vào ảnh để lưu, chia sẻ hoặc xóa. Ảnh vừa chụp còn sửa được ghi chú.","Open the Album and tap a photo to save, share or delete it. The latest photo's note can still be edited.","打开相册，点击照片即可保存、分享或删除。刚拍的照片仍可修改备注。","앨범에서 사진을 눌러 저장, 공유, 삭제하세요. 방금 찍은 사진은 메모를 고칠 수 있습니다.","アルバムで写真を押すと、保存、共有、削除ができます。直前の写真はメモを編集できます。","เปิดอัลบั้มแล้วแตะภาพเพื่อบันทึก แชร์ หรือลบ ภาพล่าสุดยังแก้หมายเหตุได้","Buka Album, ketuk foto untuk menyimpan, berbagi, atau menghapus. Catatan foto terakhir masih bisa diubah.","Abra el Álbum y toque una foto para guardarla, compartirla o eliminarla. La nota de la última foto aún se puede editar."],
+g5:["Làm báo cáo PDF từ nhiều ảnh","Build a PDF report","用多张照片生成 PDF 报告","여러 사진으로 PDF 보고서 만들기","複数の写真からPDFレポート","สร้างรายงาน PDF จากหลายภาพ","Buat laporan PDF dari banyak foto","Crear un informe PDF"],
+g5d:["Trong Album, bấm Báo cáo PDF, chọn ảnh theo thứ tự, thêm chú thích rồi tạo tệp.","In the Album, tap PDF report, pick photos in order, add captions and create the file.","在相册中点击“PDF 报告”，按顺序选择照片，添加说明后生成文件。","앨범에서 PDF 보고서를 누르고 순서대로 사진을 고른 뒤 설명을 넣어 만드세요.","アルバムでPDFレポートを押し、順に写真を選び、説明を付けて作成します。","ในอัลบั้ม แตะรายงาน PDF เลือกภาพตามลำดับ ใส่คำบรรยาย แล้วสร้างไฟล์","Di Album, ketuk Laporan PDF, pilih foto berurutan, beri keterangan, lalu buat file.","En el Álbum, pulse Informe PDF, elija fotos en orden, añada pies de foto y cree el archivo."],
+g6:["Quét giấy tờ, xử lý PDF","Scan papers and handle PDFs","扫描文件与处理 PDF","문서 스캔과 PDF 작업","書類スキャンとPDF処理","สแกนเอกสารและจัดการ PDF","Pindai dokumen dan olah PDF","Escanear papeles y trabajar con PDF"],
+g6d:["Bấm Quét & PDF: quét tài liệu, đọc chữ trong ảnh, đọc mã QR, ghép, ký, khóa, nén PDF.","Tap Scan & PDF: scan documents, read text and QR codes, merge, sign, lock or compress PDFs.","点击“扫描与PDF”：扫描文档、识别文字和二维码，合并、签名、加密、压缩 PDF。","스캔·PDF를 누르세요. 문서 스캔, 글자와 QR 읽기, PDF 병합, 서명, 잠금, 압축이 가능합니다.","「スキャン」から、書類スキャン、文字とQRの読取、PDFの結合、署名、ロック、圧縮ができます。","แตะสแกน/PDF: สแกนเอกสาร อ่านข้อความและ QR รวม ลงชื่อ ล็อก บีบอัด PDF","Ketuk Pindai PDF: pindai dokumen, baca teks dan QR, gabung, tanda tangani, kunci, kompres PDF.","Pulse Escanear: escanee documentos, lea texto y QR, una, firme, proteja o comprima PDF."],
+g7:["Cần nhớ","Good to know","注意事项","알아두기","知っておくこと","ควรรู้","Perlu diingat","Tenga en cuenta"],
+g7d:["Giờ và vị trí lấy từ điện thoại, nên hãy kiểm tra đồng hồ và bật định vị. Gỡ app sẽ mất ảnh chỉ giữ trong Album.","Time and location come from the phone, so check its clock and turn on location. Uninstalling removes photos kept only in the Album.","时间和位置来自手机，请检查时钟并开启定位。卸载应用会丢失仅保存在应用相册中的照片。","시간과 위치는 휴대폰에서 가져오므로 시계를 확인하고 위치를 켜세요. 앱을 삭제하면 앨범에만 있는 사진은 사라집니다.","時刻と位置は端末の情報です。時計を確認し、位置情報をオンにしてください。アプリを削除すると、アルバムだけの写真は失われます。","เวลาและตำแหน่งมาจากเครื่อง โปรดตรวจนาฬิกาและเปิดตำแหน่ง การถอนแอปจะลบภาพที่อยู่ในอัลบั้มเท่านั้น","Jam dan lokasi berasal dari ponsel, jadi periksa jam dan nyalakan lokasi. Menghapus aplikasi menghilangkan foto yang hanya ada di Album.","La hora y el lugar provienen del teléfono: revise el reloj y active la ubicación. Al desinstalar se pierden las fotos que solo están en el Álbum."],
+gTry:["Mở thử","Try it","打开试试","열어 보기","開いてみる","ลองเปิด","Coba buka","Probar"],
 autoP:["Tự điền địa chỉ theo vị trí","Fill in address from location","根据位置自动填写地址","위치로 주소 자동 입력","位置から住所を自動入力","กรอกที่อยู่จากตำแหน่งอัตโนมัติ","Isi alamat otomatis dari lokasi","Rellenar dirección según la ubicación"],
 autoPN:["Dùng dịch vụ địa chỉ của Android, có thể gửi tọa độ tới nhà cung cấp dịch vụ đó. Tắt đi nếu muốn tự nhập.","Uses Android's address service, which may send coordinates to its provider. Turn off to type it yourself.","使用 Android 地址服务，可能会向其提供商发送坐标。关闭后可自行填写。","Android 주소 서비스를 사용하며 제공업체로 좌표가 전송될 수 있습니다. 직접 입력하려면 끄세요.","Androidの住所サービスを使用し、座標が提供元に送信されることがあります。自分で入力する場合はオフにしてください。","ใช้บริการที่อยู่ของ Android ซึ่งอาจส่งพิกัดไปยังผู้ให้บริการ ปิดหากต้องการพิมพ์เอง","Memakai layanan alamat Android yang dapat mengirim koordinat ke penyedianya. Matikan untuk mengetik sendiri.","Usa el servicio de direcciones de Android, que puede enviar las coordenadas a su proveedor. Desactívelo para escribirla."],
 oTilt:["Xoay dấu theo hướng cầm máy","Rotate stamp with the phone","水印随手机方向旋转","휴대폰 방향에 맞춰 스탬프 회전","端末の向きに合わせて回転","หมุนตราตามทิศทางเครื่อง","Putar cap sesuai arah ponsel","Girar el sello con el teléfono"],
-autoS:["Tự lưu vào thư viện ảnh","Save to gallery automatically","自动保存到相册","갤러리에 자동 저장","ギャラリーに自動保存","บันทึกลงแกลเลอรีอัตโนมัติ","Simpan otomatis ke galeri","Guardar en la galería automáticamente"],
 folder:["Thư mục lưu","Folder","保存文件夹","저장 폴더","保存先フォルダー","โฟลเดอร์ที่บันทึก","Folder penyimpanan","Carpeta"],
 print:["In","Print","打印","인쇄","印刷","พิมพ์","Cetak","Imprimir"],
 ver:["Phiên bản","Version","版本","버전","バージョン","เวอร์ชัน","Versi","Versión"],
@@ -317,7 +353,8 @@ noTime:["Không rõ giờ chụp","Capture time unknown","拍摄时间未知","�
 const NAT=window.NAT||null,loi=(e,w="app")=>NAT?.bao("handled",w,e);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const sys=(navigator.language||"vi").slice(0,2);
-const st=Object.assign({lang:LK.includes(sys)?sys:"en",slang:"",tpl:"basic",pos:"bl",sDate:true,sPlace:true,sGps:true,job:"",by:"",place:"",note:"",check:"in",stage:"before",logo:"",places:[],rTitle:"",rBy:"",rSum:"",rPer:2,font:0,scale:100,ink:"#ffffff",acc:"#d4291c",shade:true,ls:100,lo:100,ratio:"3:4",ql:3,timer:0,filt:0,oGrid:false,oMir:true,oSnd:false,oOrig:false,fnP:"GhiDau",fnJ:false,fnL:false,autoP:true,oTilt:true,autoS:true,folder:"GhiDau"},store.get("ghidau.v1",{}));
+const st=Object.assign({lang:LK.includes(sys)?sys:"en",slang:"",tpl:"basic",pos:"bl",sDate:true,sPlace:true,sGps:true,job:"",by:"",place:"",note:"",check:"in",stage:"before",logo:"",places:[],rTitle:"",rBy:"",rSum:"",rPer:2,font:0,scale:100,ink:"#ffffff",acc:"#d4291c",shade:true,ls:100,lo:100,ratio:"3:4",ql:3,timer:0,filt:0,oGrid:false,oMir:true,oSnd:false,oOrig:false,fnP:"GhiDau",fnJ:false,fnL:false,autoP:true,oTilt:true,after:NAT?"gal":"app",folder:"GhiDau"},store.get("ghidau.v1",{}));
+if("autoS"in st){if(!store.get("ghidau.v1",{}).after)st.after=st.autoS?"gal":"ask";delete st.autoS}
 if("size"in st){if(store.get("ghidau.v1",{}).scale==null)st.scale=[80,100,130][st.size]??100;delete st.size}
 const keep=()=>store.set("ghidau.v1",st);
 const tr=(k,l=st.lang)=>S[k][LK.indexOf(l)];
@@ -444,7 +481,7 @@ const DB=new Promise(ok=>{try{const q=indexedDB.open("ghidau",1);q.onupgradeneed
 const tx=async(m,f)=>{const d=await DB;if(!d)throw 0;return new Promise((ok,no)=>{const t=d.transaction("p",m),q=f(t.objectStore("p"));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
 async function put(p){const i=mem.findIndex(x=>x.id===p.id);i<0?mem.unshift(p):mem[i]=p;grid();try{await tx("readwrite",s=>s.put(rec(p)))}catch{toast(tr("full"))}}
 const url=p=>p.url||=URL.createObjectURL(p.blob);
-function grid(){$("empty").hidden=mem.length>0;$("grid").replaceChildren(...mem.map(p=>{const b=document.createElement("button"),i=new Image;i.src=url(p);i.alt=p.name;i.loading="lazy";b.append(i);b.onclick=()=>show(p);return b}));
+function grid(){$("empty").hidden=mem.length>0;$("grid").replaceChildren(...mem.map(p=>{const b=document.createElement("button"),i=new Image;i.src=url(p);i.alt=p.name;i.loading="lazy";b.append(i);b.onclick=()=>show(p,last1?.id===p.id?last1.b:null);return b}));
   const h=$("thumb");h.querySelector("img")?.remove();h.firstElementChild.style.display=mem[0]?"none":"";if(mem[0]){const i=new Image;i.src=url(mem[0]);i.alt="";h.append(i)}}
 const p2=n=>String(n).padStart(2,"0"),clean=x=>x.normalize("NFC").replace(/[^\p{L}\p{M}\p{N}]+/gu,"_").replace(/^_+|_+$/g,"").slice(0,40);
 const nameOf=t=>[clean(st.fnP)||"GhiDau",`${t.getFullYear()}${p2(t.getMonth()+1)}${p2(t.getDate())}_${p2(t.getHours())}${p2(t.getMinutes())}${p2(t.getSeconds())}`,st.fnJ&&clean(st.job),st.fnL&&clean(st.place)].filter(Boolean).join("_");
@@ -458,9 +495,19 @@ let seq=0;
 async function commit(res,d,open=true){const now=Date.now()*100+(seq++%100),p={id:now,name:nameOf(d.t||new Date)+(d.t&&!d.imported?"":"_"+String(now).slice(-5))+".jpg",blob:res.blob,nt:!d.t,note:d.note,ts:d.t?+d.t:0};
   if(st.place&&!st.places.includes(st.place)){st.places=[st.place,...st.places].slice(0,20);keep();places()}
   if(st.oOrig){const b=await new Promise(r=>res.raw.toBlob(r,"image/jpeg",QL[st.ql][1]));if(b)await put({id:now-1,name:p.name.replace(/\.jpg$/,"_goc.jpg"),blob:b,nt:p.nt,note:p.note,ts:p.ts})}
-  await put(p);if(open)show(p,{raw:res.raw,d});autoSave(p);if(st.oOrig){const g=mem.find(x=>x.id===p.id-1);g&&autoSave(g)}}
+  await put(p);last1={id:p.id,b:{raw:res.raw,d}};const both=()=>{autoSave(p);const g=mem.find(x=>x.id===p.id-1);g&&autoSave(g)};
+  if(open!=="shot"){if(open)show(p,last1.b);if(st.after==="gal")both();return}
+  const c=st.after==="ask"?await askSave(p):st.after;if(c==="bo"){for(const id of[p.id,p.id-1])await drop(id);last1=null;return}if(c==="gal")both();fly(p)}
+/* Ảnh vừa chụp còn giữ bản chưa đóng dấu trong bộ nhớ, nên mở lại từ Album vẫn sửa được ghi chú */
+let last1=null;
+async function drop(id){if(!mem.some(x=>x.id===id))return;mem=mem.filter(x=>x.id!==id);grid();try{await tx("readwrite",s=>s.delete(id))}catch{}}
+/* Ảnh đứng yên trên khung ngắm trong lúc hỏi. Đóng bảng mà không chọn thì giữ trong Album, không mất ảnh */
+function askSave(p){return new Promise(ok=>{const f=$("frz"),d=$("dAsk");f.src=url(p);f.hidden=false;$("askR").checked=false;let c="app",chon=false;const pick=v=>()=>{c=v;chon=true;d.close()};$("askY").onclick=pick("gal");$("askA").onclick=pick("app");$("askN").onclick=pick("bo");
+  d.addEventListener("close",()=>{if(chon&&c!=="bo"&&$("askR").checked){st.after=c;keep();setUI()}f.hidden=true;f.removeAttribute("src");ok(c)},{once:true});d.showModal()})}
+function fly(p){const h=$("thumb"),a=$("box").getBoundingClientRect(),b=h.getBoundingClientRect();if(!h.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;$("bay")?.remove();const i=new Image;i.id="bay";i.alt="";i.src=url(p);Object.assign(i.style,{left:a.left+"px",top:a.top+"px",width:a.width+"px",height:a.height+"px",transformOrigin:"0 0"});document.body.append(i);
+  const go=()=>{const m=i.animate([{transform:"none",opacity:1},{transform:"scale(.92)",opacity:1,offset:.2},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width},${b.height/a.height})`,opacity:.85}],{duration:480,easing:"cubic-bezier(.5,0,.2,1)"});m.onfinish=m.oncancel=()=>{i.remove();h.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:220})}};i.decode().then(go,()=>i.remove())}
 /* Lưu thẳng vào thư viện; khi sửa ghi chú thì thay bản vừa lưu */
-let asQ=Promise.resolve();const autoSave=p=>{if(!NAT||!st.autoS)return;asQ=asQ.then(async()=>{const o=mem.find(x=>x.id===p.id);if(!o)return;const u=await NAT.save(p.blob,p.name,st.folder,o.uri);const q=mem.find(x=>x.id===p.id);if(q){q.uri=u;if(cur?.id===p.id)cur.uri=u;tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}}).catch(e=>{loi(e);toast(tr("fail"))})};
+let asQ=Promise.resolve();const autoSave=p=>{if(!NAT)return;asQ=asQ.then(async()=>{const o=mem.find(x=>x.id===p.id);if(!o)return;const u=await NAT.save(p.blob,p.name,st.folder,o.uri);const q=mem.find(x=>x.id===p.id);if(q){q.uri=u;if(cur?.id===p.id)cur.uri=u;tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}}).catch(e=>{loi(e);toast(tr("fail"))})};
 /* Tiếng chụp tạo bằng âm thanh ngắn, không cần tệp */
 let ac=null;function click(){if(!st.oSnd)return;try{ac||=new AudioContext;ac.resume();for(const t of[0,.07]){const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.03,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3*.5;n.buffer=b;n.connect(ac.destination);n.start(ac.currentTime+t)}}catch{}}
 let cd=0;function countdown(n){return new Promise(ok=>{const e=$("count");e.hidden=false;const end=v=>{clearInterval(cd);cd=0;e.hidden=true;countdown.stop=null;ok(v)};countdown.stop=()=>end(false);e.textContent=n;cd=setInterval(()=>{--n?e.textContent=n:end(true)},1000)})}
@@ -468,15 +515,15 @@ async function shoot(){
   if(!stream){if(!noLive){try{await live();return}catch(e){off();noLive=true}}$("cam").click();return}
   if(st.timer&&!(await countdown(st.timer)))return;if(!stream)return;click();
   const d={t:new Date,gps,note:st.note},b=$("box"),R=b.clientWidth/b.clientHeight,vw=V.videoWidth,vh=V.videoHeight;let w=vw,h=w/R;if(h>vh){h=vh;w=h*R}w/=zoom;h/=zoom;
-  await commit(await render(V,(vw-w)/2,(vh-h)/2,w,h,facing==="user"&&st.oMir,d,true,tiltNow()),d)}
+  await commit(await render(V,(vw-w)/2,(vh-h)/2,w,h,facing==="user"&&st.oMir,d,true,tiltNow()),d,"shot")}
 async function files(list,shot){const fs=[...list];for(const f of fs){let im;try{im=await createImageBitmap(f);const x=await exif(f),old=x.t&&Date.now()-x.t>6e5,imported=!shot||!!old;
     const d={t:x.t||(shot?new Date:null),gps:x.gps||(imported?null:gps),imported,note:st.note};let w=im.width,h=im.height;if(!imported){const[a,b]=st.ratio.split(":").map(Number),q=w>h?Math.max(a,b)/Math.min(a,b):Math.min(a,b)/Math.max(a,b);if(w/h>q*1.01)w=h*q;else if(w/h<q/1.01)h=w/q}
-    await commit(await render(im,(im.width-w)/2,(im.height-h)/2,w,h,false,d),d,fs.length===1)}catch(e){loi(e);toast(tr("fail"))}finally{im?.close()}}}
+    await commit(await render(im,(im.width-w)/2,(im.height-h)/2,w,h,false,d),d,imported?fs.length===1:"shot")}catch(e){loi(e);toast(tr("fail"))}finally{im?.close()}}}
 
 /* ---------- Xem ảnh ---------- */
 function show(p,b=null){cur=p;base=b;$("pv").src=url(p);$("vT").textContent=p.nt?tr("noTime"):p.ts?`${day(new Date(p.ts))} ${clock(new Date(p.ts))}`:p.name.slice(7,22).replace(/(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d).*/,"$3/$2/$1 $4:$5");$("vnW").hidden=!b;$("vNote").value=b?b.d.note:"";arm(false);if(!$("dView").open)$("dView").showModal()}
 let armed=false;function arm(v){armed=v;$("vDel").textContent=tr(v?"del2":"del")}
-$("vNote").onchange=async()=>{if(!base)return;const b=base,p=cur;b.d.note=$("vNote").value.trim();const r=await render(b.raw,0,0,b.raw.width,b.raw.height,false,b.d,false);const n={...p,blob:r.blob,url:null,note:b.d.note};if(cur===p){cur=n;$("pv").src=url(n)}await put(n);autoSave(n)};
+$("vNote").onchange=async()=>{if(!base)return;const b=base,p=cur;b.d.note=$("vNote").value.trim();const r=await render(b.raw,0,0,b.raw.width,b.raw.height,false,b.d,false);const n={...p,blob:r.blob,url:null,note:b.d.note};if(cur===p){cur=n;$("pv").src=url(n)}await put(n);if(n.uri||st.after==="gal")autoSave(n)};
 $("vDel").onclick=async()=>{if(!armed)return arm(true);const p=cur;mem=mem.filter(x=>x.id!==p.id);grid();$("dView").close();try{await tx("readwrite",s=>s.delete(p.id))}catch{}};
 let dl=null;const dlReady=Promise.resolve(window.claude?.use?.("downloads")).then(d=>dl=d).catch(()=>{});
 async function saveFile(blob,name){try{if(NAT){await NAT.save(blob,name,st.folder);return toast(tr("saved"))}if(window.claude?.use){if(!dl)await Promise.race([dlReady,new Promise(r=>setTimeout(r,4000))]);if(!dl)throw 0;await dl.save({filename:name,data:blob})}else{const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}toast(tr("saved"))}catch(e){loi(e);toast(tr("fail"))}}
@@ -546,14 +593,14 @@ function setUI(){
   swatch($("cInk"),INKS,"ink");swatch($("cAcc"),ACCS,"acc");
   for(const[i,k]of[["scl","scale"],["ls","ls"],["lo","lo"]]){$(i).value=st[k];$({scl:"scV",ls:"lsV",lo:"loV"}[i]).textContent=st[k]+"%"}
   $("logoW").hidden=!st.logo;
-  btns($("ratio"),RT.map(k=>[k,k]),()=>st.ratio,v=>{st.ratio=v;layout()},k=>k);btns($("timer"),[0,3,5,10].map(k=>[k,k]),()=>st.timer,v=>st.timer=v,k=>k?k+" s":tr("toff"));btns($("filt"),FLT.map((_,i)=>[i,"fl"+i]),()=>st.filt,v=>st.filt=v);
+  btns($("ratio"),RT.map(k=>[k,k]),()=>st.ratio,v=>{st.ratio=v;layout()},k=>k);btns($("timer"),[0,3,5,10].map(k=>[k,k]),()=>st.timer,v=>st.timer=v,k=>k?k+" s":tr("toff"));btns($("after"),["gal","ask","app"].map(k=>[k,"af_"+k]),()=>st.after,v=>st.after=v);btns($("filt"),FLT.map((_,i)=>[i,"fl"+i]),()=>st.filt,v=>st.filt=v);
   $("ql").replaceChildren(...QL.map(([m],i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${tr("ql"+i)}, ${m} × ${m*3/4}`;return o}));$("ql").value=st.ql;
   $("qR").textContent=st.ratio;$("qR").ariaLabel=tr("ratio");$("qT").lastChild.textContent=st.timer?st.timer+" s":"";$("qT").ariaLabel=tr("timer");$("qT").setAttribute("aria-pressed",!!st.timer);$("qG").ariaLabel=tr("grid");$("qG").setAttribute("aria-pressed",st.oGrid);$("qF").lastChild.textContent=st.filt?tr("fl"+st.filt):"";$("qF").ariaLabel=tr("filt");$("qF").setAttribute("aria-pressed",!!st.filt);
-  for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt","autoS"])$(i).checked=st[i];V.style.filter=$("scene").style.filter=FLT[st.filt];$("fnX").textContent=nameOf(new Date)+".jpg"}
+  for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt"])$(i).checked=st[i];V.style.filter=$("scene").style.filter=FLT[st.filt];$("fnX").textContent=nameOf(new Date)+".jpg"}
 const cyc=(k,l)=>{st[k]=l[(l.indexOf(st[k])+1)%l.length];keep();setUI();layout()};
 function places(){$("places").replaceChildren(...st.places.map(v=>{const o=document.createElement("option");o.value=v;return o}))}
 function ui(){document.documentElement.lang=st.lang;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));document.querySelectorAll("[data-a]").forEach(e=>e.ariaLabel=tr(e.dataset.a));
-  for(const i of["shot","torch","flip","gps"])$(i).ariaLabel=tr(i);$("set").ariaLabel=tr("setT");$("hint").textContent=tr("sample");
+  for(const i of["shot","torch","flip","gps"])$(i).ariaLabel=tr(i);$("help").ariaLabel=tr("guide");$("hint").textContent=tr("sample");
   btns($("tabs"),["basic","work","check","stage","mini"].map(k=>[k,k]),()=>st.tpl,v=>st.tpl=v);
   $("stWrap").hidden=!["check","stage"].includes(st.tpl);if(st.tpl==="check")btns($("stWrap"),[["in","in"],["out","out"]],()=>st.check,v=>st.check=v);if(st.tpl==="stage")btns($("stWrap"),["before","during","after"].map(k=>[k,k]),()=>st.stage,v=>st.stage=v);
   btns($("pos"),["tl","tr","bl","br"].map(k=>[k,k]),()=>st.pos,v=>st.pos=v);setUI();
@@ -563,9 +610,13 @@ for(const i of["sDate","sPlace","sGps"]){$(i).checked=st[i];$(i).onchange=()=>{s
 $("lang").onchange=()=>{st.lang=$("lang").value;keep();ui();draw()};$("slang").onchange=()=>{st.slang=$("slang").value;keep();draw();addr()};
 $("qR").onclick=()=>cyc("ratio",RT);$("qT").onclick=()=>cyc("timer",[0,3,5,10]);$("qG").onclick=()=>cyc("oGrid",[false,true]);$("qF").onclick=()=>cyc("filt",[0,1,2,3,4]);
 for(const[i,k]of[["scl","scale"],["ls","ls"],["lo","lo"]])$(i).oninput=()=>{st[k]=+$(i).value;keep();$({scl:"scV",ls:"lsV",lo:"loV"}[i]).textContent=st[k]+"%";draw()};
-for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt","autoS"])$(i).onchange=()=>{st[i]=$(i).checked;keep();setUI();draw();if(i==="autoP"){last=null;addr()}};
+for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt"])$(i).onchange=()=>{st[i]=$(i).checked;keep();setUI();draw();if(i==="autoP"){last=null;addr()}};
 $("folder").value=st.folder;$("folder").oninput=()=>{st.folder=$("folder").value.trim()||"GhiDau";keep()};$("fnP").value=st.fnP;$("fnP").oninput=()=>{st.fnP=$("fnP").value;keep();$("fnX").textContent=nameOf(new Date)+".jpg"};$("ql").onchange=()=>{st.ql=+$("ql").value;keep()};
 $("styB").onclick=()=>{$("dEdit").close();$("dSty").showModal();setUI();styDraw()};$("styR").onclick=()=>{Object.assign(st,{font:0,scale:100,ink:"#ffffff",acc:RED,shade:true,ls:100,lo:100,pos:"bl"});keep();ui();draw()};
+const GI=[["g1","M4 8h3l2-3h6l2 3h3v11H4zM8.500 13a3.500 3.500 0 1 0 7 0 3.500 3.500 0 0 0-7 0"],["g2","M4 6h16v5H4zM4 15h7v3H4zM15 15h5v3h-5z"],["g3","M4 20h4L19 9l-4-4L4 16zM13 7l4 4","edit"],["g4","M3 4h18v16H3zM4 17l5-5 4 4 3-3 4 4","album"],["g5","M6 3h8l5 5v13H6zM9 12h7M9 16h5","rep"],["g6","M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9h8M8 12h8M8 15h5","toolsB"],["g7","M12 8v5M12 16.500v.1M12 3l9.500 17h-19z"]];
+function guide(){$("gl").replaceChildren(...GI.map(([k,d,to])=>{const li=document.createElement("li"),b=document.createElement("b"),p=document.createElement("p");li.innerHTML=`<span class="ph"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg></span>`;b.textContent=tr(k);p.textContent=tr(k+"d");li.append(b,p);if(to){const t=document.createElement("button");t.textContent=tr("gTry");t.onclick=()=>{$("dGuide").close();if(to==="rep")$("album").click();$(to).click()};li.append(t)}return li}));store.set("ghidau.huongdan",1);$("dGuide").showModal()}
+$("help").onclick=guide;$("gOk").onclick=()=>$("dGuide").close();$("moi").hidden=!!store.get("ghidau.dathu",0);
+$("toolsB").addEventListener("click",()=>{store.set("ghidau.dathu",1);$("moi").hidden=true});
 $("edit").onclick=()=>$("dEdit").showModal();$("set").onclick=()=>{setUI();$("dSet").showModal()};$("album").onclick=()=>$("dAlbum").showModal();
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-x]"))d.close()}));
 $("dView").addEventListener("close",()=>{base=null});
@@ -587,7 +638,7 @@ if(NAT){$("erS").checked=NAT.dongY()==="co";$("erS").onchange=()=>NAT.dongY($("e
   NAT.khoiDong().catch(()=>{}).finally(()=>{setTimeout(hoi,4000);setInterval(()=>{hoi();NAT.gui()},60000)})}
 window.gdBack=()=>{if(countdown.stop){countdown.stop();return true}const d=[...document.querySelectorAll("dialog[open]")];if(!d.length)return false;(gdTop.filter(x=>x.open).at(-1)||d.at(-1)).close();return true};
 const gdTop=[],sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){const i=gdTop.indexOf(this);if(i>=0)gdTop.splice(i,1);gdTop.push(this);return sm.call(this)};
-if(NAT){$("ver").textContent=`${tr("ver")} 1.0.${NAT.info.build}`;live().catch(off).finally(()=>locate(true));
+if(NAT){$("ver").textContent=`${tr("ver")} 1.0.${NAT.info.build}`;live().catch(off).finally(()=>{locate(true);if(!store.get("ghidau.huongdan",0))setTimeout(()=>{if(!document.querySelector("dialog[open]"))guide()},1500)});
   if(NAT.info.channel==="apk"&&NAT.info.build&&Date.now()-store.get("ghidau.upd",0)>72e6)fetch("https://api.github.com/repos/future-edu-vn/ghi-dau/releases/latest",{referrerPolicy:"no-referrer",credentials:"omit"}).then(r=>r.ok?r.json():null).then(j=>{store.set("ghidau.upd",Date.now());const n=+(/^v1\.0\.(\d+)$/.exec(j?.tag_name||"")||[])[1];if(n>NAT.info.build){const a=$("upd");a.hidden=false;a.textContent=`${tr("upd")} 1.0.${n}`;toast(a.textContent)}}).catch(()=>{})}
 else if(store.get("ghidau.gps",0)){locate(true)}setInterval(()=>{if(gps&&!document.hidden)locate(true)},30000);
 tx("readonly",s=>s.getAll()).then(a=>{mem=[...mem,...a.sort((x,y)=>y.id-x.id)];grid()}).catch(()=>{});

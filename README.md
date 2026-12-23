@@ -1,31 +1,94 @@
-<img src="logo.svg" width="96" alt="Logo Ghi Dấu">
+<div align="center">
+
+<img src="logo.svg" width="112" alt="Logo Ghi Dấu">
 
 # Ghi Dấu
 
-Camera đóng dấu thời gian, vị trí lên ảnh cho Android. Miễn phí, không quảng cáo, không cần tài khoản, 8 ngôn ngữ.
+**Chụp một tấm, biết ngay lúc nào, ở đâu.**
 
-*Free, ad-free timestamp camera for Android, in 8 languages. No account, no tracking.*
+Camera in giờ, ngày và địa điểm lên ảnh, kèm bộ quét giấy tờ và xử lý PDF.<br>
+Miễn phí, không quảng cáo, không cần tài khoản.
 
-## Tải về
-Tệp `.apk` mới nhất ở mục [Releases](../../releases). Dùng cho Android 7 trở lên.
+[**Tải tệp APK mới nhất**](../../releases/latest) · [Cách dùng](#cách-dùng) · [English](#english)
 
-## Làm được
-- **Đóng dấu ảnh:** 5 mẫu dấu, 6 font, đổi màu, cỡ chữ, logo, ghi chú; tự điền địa chỉ; xoay theo hướng cầm máy.
-- **Báo cáo:** xếp nhiều ảnh thành tệp PDF khổ A4, có chú thích.
-- **Công cụ:** quét tài liệu, thẻ 2 mặt, đọc chữ, mã QR; hợp nhất, tách, ký tên, khóa, nén PDF.
+Android 7 trở lên · 8 ngôn ngữ: Việt, Anh, Trung, Hàn, Nhật, Thái, Indonesia, Tây Ban Nha
+
+</div>
+
+| Chụp có dấu | Mẫu công việc | Báo cáo PDF | Quét và PDF |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/chup.jpg" width="200" alt="Màn hình chụp, giờ và địa điểm in ở góc dưới"> | <img src="docs/congviec.jpg" width="200" alt="Mẫu dấu công việc có tên việc, địa điểm, người thực hiện"> | <img src="docs/baocao.jpg" width="200" alt="Báo cáo hình ảnh nhiều trang"> | <img src="docs/congcu.jpg" width="200" alt="Danh sách công cụ quét và xử lý PDF"> |
+
+*Giao diện thật của ứng dụng. Cảnh phố và tên người là minh họa.*
+
+## Hợp với ai
+
+- **Kỹ thuật, giám sát, bảo trì:** chụp hiện trạng trước và sau khi làm, gom thành báo cáo.
+- **Giao nhận, bán hàng, chấm công:** ảnh có sẵn giờ và địa chỉ.
+- **Bất kỳ ai cần quét giấy tờ:** chụp, cắt mép, ký, ghép PDF ngay trên điện thoại.
+
+## Làm được gì
+
+**Ảnh có dấu**
+- 5 mẫu: Cơ bản, Công việc, Chấm công, Trước / Sau, Một dòng.
+- Tự điền địa chỉ theo vị trí. Thêm ghi chú, người thực hiện, logo.
+- Đổi font, cỡ chữ, màu, vị trí dấu. Dấu tự xoay theo hướng cầm máy.
+- Chụp liên tiếp: ảnh bay về Album, máy sẵn sàng cho tấm sau.
+
+**Báo cáo**
+- Chọn nhiều ảnh, thêm chú thích, xuất một tệp PDF khổ A4.
+
+**Quét và PDF**
+- Quét tài liệu, ghép thẻ hai mặt, lấy chữ trong ảnh, đọc mã QR.
+- Ghép, sắp trang, ký tên, đóng chữ mờ, đặt mật khẩu, giảm dung lượng, đổi PDF thành ảnh.
+
+## Cài đặt
+
+1. Trên điện thoại, mở [bản mới nhất](../../releases/latest) và tải tệp `.apk`.
+2. Mở tệp vừa tải. Nếu máy hỏi, cho phép trình duyệt cài ứng dụng.
+3. Mở Ghi Dấu, cho phép dùng máy ảnh và vị trí.
+
+Chỉ tải từ trang này. Mỗi bản phát hành có mã SHA-256 để đối chiếu.
+
+## Cách dùng
+
+| Muốn | Làm |
+|---|---|
+| Chụp ảnh có dấu | Bấm nút đỏ. Ảnh tự vào Album, chụp tiếp được ngay. |
+| Đổi mẫu dấu | Vuốt hàng nút dưới khung ngắm. |
+| Sửa nội dung, font, màu, logo | Bấm **Sửa dấu**. |
+| Sửa ghi chú tấm vừa chụp | Mở **Album**, chạm vào ảnh đó. |
+| Đóng dấu ảnh có sẵn | **Album** > **Đóng dấu ảnh có sẵn**. |
+| Làm báo cáo nhiều ảnh | **Album** > **Báo cáo PDF**, chọn ảnh theo thứ tự. |
+| Quét giấy tờ, xử lý PDF | Bấm **Quét & PDF**. |
+| Chọn nơi lưu ảnh | **Cài đặt** > **Sau khi chụp**: tự lưu, hỏi mỗi lần, hoặc chỉ giữ trong Album. |
+
+Bấm dấu **?** ở góc trên để xem hướng dẫn này trong ứng dụng.
 
 ## Cần biết
+
 - Giờ và vị trí lấy từ điện thoại nên có thể bị chỉnh. Dấu trên ảnh giúp ghi chép, không thay chứng cứ pháp lý.
 - Chữ ký trong ứng dụng là hình ảnh, không phải chữ ký số.
+- Ảnh chỉ giữ trong Album sẽ mất khi gỡ ứng dụng.
+- Ảnh và tài liệu được xử lý trên máy. Xem [Chính sách quyền riêng tư](CHINH-SACH-RIENG-TU.md).
 
-[Chính sách quyền riêng tư](CHINH-SACH-RIENG-TU.md)
+## English
 
-## Nhà phát triển
-**Đặng Ngọc Sơn**, nhà phát triển cá nhân tại Việt Nam. Liên hệ: sondn3105@gmail.com. Đây là dự án cá nhân, không thuộc công ty nào.
+Ghi Dấu is a free, ad-free timestamp camera for Android 7 and later. It prints the time, date and place on your photos, builds PDF reports from several photos, scans documents and handles everyday PDF jobs on the device. No account needed. The app is available in English and seven other languages. [Download the latest APK](../../releases/latest).
 
-## Dành cho người phát triển
+## Góp ý và liên hệ
+
+Gặp lỗi hoặc muốn thêm tính năng: mở [Issues](../../issues) hoặc viết cho sondn3105@gmail.com.
+
+**Đặng Ngọc Sơn**, nhà phát triển cá nhân tại Việt Nam. Đây là dự án cá nhân, không thuộc công ty nào.
+
+<details>
+<summary>Dành cho người phát triển</summary>
+
 - `web/` toàn bộ ứng dụng. `android-app/` phần đóng gói Android. `tools/` bài thử và ký.
 - Đẩy mã lên `main`: GitHub tự build và bấm thử trên máy ảo.
 - Tự sửa lỗi: quy trình trong [TU-SUA-LOI.md](TU-SUA-LOI.md), mã nhận báo lỗi trong `thu-log/`.
 - Phát hành: sửa `android-app/thay-doi.txt`, rồi bấm Actions > Ghi Dấu > Run workflow.
 - Giấy phép thư viện: `web/lib/GIAY-PHEP.txt`.
+
+</details>

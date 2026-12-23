@@ -1,3 +1,5 @@
-- Khung ngắm tràn hết chiều ngang màn hình, không còn dải đen trên dưới.
-- Các nút trên khung ngắm được căn lại cho thẳng hàng.
-- Bỏ cụm "Đường chưa đặt tên" khỏi địa chỉ tự điền.
+- Chụp liên tiếp: ảnh bay về Album, máy sẵn sàng chụp tấm sau.
+- Có thể chọn hỏi trước khi lưu, tự lưu vào thư viện hoặc chỉ giữ trong Album.
+- Nút Quét & PDF nằm ngay cạnh nút chụp, mỗi công cụ có dòng giải thích.
+- Thêm hướng dẫn sử dụng trong ứng dụng, bấm dấu ? ở góc trên.
+- Logo và tên ứng dụng mới ở góc trái.

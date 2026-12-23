@@ -6,3 +6,5 @@ Tesseract.js 6.0.1, tesseract.js-core 6.1.2 - Apache-2.0
 Du lieu nhan dang chu / Trained data (@tesseract.js-data 1.0.0) - MIT package, tessdata Apache-2.0
 Sua doi / Modified: lib/ocr/worker.min.js, ham initialize doc l.code thay cho l.data (loi thu vien khi nap du lieu tu bo nho).
 Phong chu / Fonts: Be Vietnam Pro, Roboto Condensed, Lora, JetBrains Mono, Patrick Hand, VT323 (Fontsource) - SIL OFL 1.1
+
+Baloo 2 (chữ trong logo, đã đổi thành nét vẽ): SIL Open Font License 1.1
