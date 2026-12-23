@@ -101,7 +101,13 @@ buoc("in", lambda: (js("E('pPrint').click();await D(4000);return 1"), "printspoo
 adb("shell", "input", "keyevent", "4"); time.sleep(2)
 mau = """const c=document.createElement('canvas');c.width=1200;c.height=1600;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1200,1600);x.fillStyle='#111';x.font='600 54px "Be Vietnam Pro"';['Biên bản kiểm tra','Địa điểm: Quảng Ninh','Có 3 vị trí cần thay'].forEach((t,i)=>x.fillText(t,100,300+i*140));
 const f=new File([await new Promise(r=>c.toBlob(r,'image/jpeg',.9))],'m.jpg',{type:'image/jpeg'}),dt=new DataTransfer();dt.items.add(f);"""
-buoc("đọc chữ tiếng Việt", lambda: js("X();E('toolsB').click();HTMLInputElement.prototype.click=()=>{};document.querySelectorAll('.tl button')[2].click();" + mau + "E('fShot').files=dt.files;E('fShot').dispatchEvent(new Event('change'));await C(()=>E('dCrop').open,'cắt');await D(1500);E('cOk').click();await C(()=>E('dOcr').open,'ocr');await D(1500);E('oL').value='vi';E('oGo').click();await C(()=>E('ot').value,'đọc chữ',150000);if(!/Quảng Ninh/.test(E('ot').value))throw new Error(E('ot').value);return E('ot').value.replace(/\\n+/g,' / ')")); anh("6-docchu"); js("X();E('toolsB').click();return 1"); time.sleep(1.5); anh("7-congcu"); js("X();E('edit').click();E('styB').click();return 1"); time.sleep(1.5); anh("8-kieuchu"); js("X();E('toolsB').click();E('dTools').close();E('dDoc').showModal();return 1")
+def giong(t):
+    # Đọc chữ có thể sai vài dấu; dưới 90% mới coi là hỏng
+    import difflib
+    d = difflib.SequenceMatcher(None, t.strip(" /"), "Biên bản kiểm tra / Địa điểm: Quảng Ninh / Có 3 vị trí cần thay").ratio()
+    if d < .9: raise RuntimeError(f"{d:.0%} {t}")
+    return f"giống {d:.0%}: {t}"
+buoc("đọc chữ tiếng Việt", lambda: giong(js("X();E('toolsB').click();HTMLInputElement.prototype.click=()=>{};document.querySelectorAll('.tl button')[2].click();" + mau + "E('fShot').files=dt.files;E('fShot').dispatchEvent(new Event('change'));await C(()=>E('dCrop').open,'cắt');await D(1500);E('cOk').click();await C(()=>E('dOcr').open,'ocr');await D(1500);E('oL').value='vi';E('oGo').click();await C(()=>E('ot').value,'đọc chữ',150000);return E('ot').value.replace(/\\n+/g,' / ')"))); anh("6-docchu"); js("X();E('toolsB').click();return 1"); time.sleep(1.5); anh("7-congcu"); js("X();E('edit').click();E('styB').click();return 1"); time.sleep(1.5); anh("8-kieuchu"); js("X();E('toolsB').click();E('dTools').close();E('dDoc').showModal();return 1")
 buoc("xuất PDF có mật khẩu", lambda: (js("E('dOcr').close();E('dExp').click();E('eName').value='ThuKhoa';E('ePass').value='abc123';E('ePdf').click();await D(9000);X();return 1"), co(r"ThuKhoa\.pdf"))[1])
 
 ket_thuc(0)
