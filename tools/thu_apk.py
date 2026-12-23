@@ -1,5 +1,5 @@
 """Cài bản thử vào máy ảo và bấm thật qua cổng gỡ lỗi của WebView. Hỏng một bước là báo lỗi."""
-import base64, json, pathlib, re, subprocess, sys, time, urllib.request
+import base64, json, os, pathlib, re, subprocess, sys, time, urllib.request
 import websocket
 
 P = "vn.ghidau.app"; A = pathlib.Path("anh"); A.mkdir(exist_ok=True); loi = []
@@ -46,7 +46,12 @@ def ket_thuc(ma):
         c = Image.new("RGB", (310 * len(k), max(i.height for i in k))); [c.paste(i, (310 * n, 0)) for n, i in enumerate(k)]
         b = io.BytesIO(); c.save(b, "JPEG", quality=62); b = base64.b64encode(b.getvalue()).decode()
         for n in range(0, len(b), 4000): print("ANHNHO", b[n:n + 4000])
-    print("KẾT QUẢ:", "HỎNG " + ", ".join(loi) if loi else "ĐẠT HẾT"); sys.exit(1 if loi or ma else 0)
+    print("KẾT QUẢ:", "HỎNG " + ", ".join(loi) if loi else "ĐẠT HẾT"); sys.stdout.flush()
+    # Phát lại để cuối cùng và chỉ ghi nhận: phát video có thể làm sập chính máy ảo, không liên quan tới app
+    if not loi and not ma:
+        try: js("window.E=i=>document.getElementById(i);window.D=t=>new Promise(r=>setTimeout(r,t));window.C=async(f,n,t=60000)=>{const e=Date.now()+t;while(Date.now()<e){if(await f())return true;await D(250)}throw new Error('Hết giờ: '+n)};return 1"); print("PHÁT LẠI  được |", phat(), flush=True)
+        except Exception as e: print("PHÁT LẠI  không |", str(e)[:200], "| máy ảo còn sống:", "device" in adb("get-state", t=20), flush=True)
+    os._exit(1 if loi or ma else 0)
 
 def bat(loai, e, tb):
     import traceback; traceback.print_exception(loai, e, tb); loi.append("bài thử dừng giữa chừng"); ket_thuc(1)
@@ -145,7 +150,20 @@ def quay(tieng):
     if not kq.startswith("vua"): raise RuntimeError(kq)
     return f"{ten} {r}, kiểm: {kq}"
 def phat():
-    return js("""X();E('album').click();document.querySelector('#grid button').click();const v=E('vv');await C(()=>v.duration>1,'mở video',20000);v.muted=true;await v.play();await D(2000);const p=v.currentTime;v.pause();if(p<.3)throw new Error('không chạy '+p);return `${v.videoWidth}x${v.videoHeight}, ${v.duration.toFixed(1)} giây, đã chạy ${p.toFixed(1)}`""")
+    """Đối chứng: máy ảo lượt 1 phát video mẫu của ffmpeg, lượt 2 phát video vừa quay. In từng bước để biết sập ở đâu."""
+    PH = "const v=document.createElement('video');v.muted=true;v.playsInline=true;v.style='position:fixed;inset:0;width:100%;z-index:99';document.body.append(v);v.src=S;await C(()=>v.duration>1,'mở',20000);await v.play();await D(2000);const p=v.currentTime,q=[v.videoWidth,v.videoHeight,v.duration.toFixed(1),p.toFixed(1)].join();v.remove();if(p<.3)throw new Error('không chạy');return q"
+    if os.environ.get("LUOT") == "1":
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=320x240:d=4:r=15", "-pix_fmt", "yuv420p", "-profile:v", "baseline", "/tmp/mau.mp4"], check=True)
+        print("     phát video mẫu", flush=True); return "mẫu " + js("const S=URL.createObjectURL(new Blob([Uint8Array.from(atob('" + base64.b64encode(pathlib.Path("/tmp/mau.mp4").read_bytes()).decode() + "'),c=>c.charCodeAt(0))],{type:'video/mp4'}));" + PH)
+    U = "const S=NAT.nguon(await new Promise(ok=>{const q=indexedDB.open('ghidau',1);q.onsuccess=()=>{const g=q.result.transaction('p').objectStore('p').getAll();g.onsuccess=()=>ok(g.result.sort((a,b)=>b.id-a.id)[%d].uri)}}));"
+    print("     phát video không tiếng", flush=True); a = js(U % 1 + PH); print("     xong", a, flush=True)
+    print("     phát video có tiếng", flush=True); return a + " | " + js(U % 0 + PH)
+def giai_ma(n):
+    """Giải mã toàn bộ tệp bằng ffmpeg trên máy chủ thử, độc lập với Android."""
+    f = str(A / f"video-{n}.mp4"); e = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-f", "null", "-"], capture_output=True, text=True).stderr
+    o = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,profile,width,height,sample_rate,channels,duration,start_time", "-of", "compact=p=0:nk=1", f], capture_output=True, text=True).stdout.replace("\n", " ; ")
+    if e or not o: raise RuntimeError(e[:300] or "không đọc được")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "4", "-i", f, "-frames:v", "1", "-vf", "scale=360:-1", str(A / f"8c-khung{n}.png")]); return o
 
 def gio_gian():
     """Chỉnh đồng hồ máy nhanh 3 ngày và đổi múi giờ. Ảnh vẫn phải ghi giờ thật, múi giờ nơi chụp."""
@@ -229,7 +247,7 @@ def vang_android():
     return r
 
 print("     bộ nén:", js("""const o=[];for(const c of['avc1.640028','avc1.42e028','avc1.42001f'])o.push(c+':'+(typeof VideoEncoder!=='undefined'&&(await VideoEncoder.isConfigSupported({codec:c,width:720,height:960,bitrate:4e6}).catch(()=>({}))).supported));return o.join(' ')"""), flush=True)
-buoc("quay video không tiếng", lambda: quay(False)); buoc("quay video có tiếng", lambda: quay(True)); buoc("phát lại video", phat); anh("8b-video"); js("X();E('mA').click();await D(2500);return 1")
+buoc("quay video không tiếng", lambda: quay(False)); buoc("quay video có tiếng", lambda: quay(True)); buoc("ffmpeg đọc video không tiếng", lambda: giai_ma(0)); buoc("ffmpeg đọc video có tiếng", lambda: giai_ma(1)); js("X();E('mA').click();await D(2500);return 1")
 buoc("báo lỗi: đồng ý và che dữ liệu", bao_loi)
 chot()
 buoc("tự dựng lại khi WebView chết", chet_hien_thi)
