@@ -1,0 +1,74 @@
+"""Cài bản thử vào máy ảo và bấm thật qua cổng gỡ lỗi của WebView. Hỏng một bước là báo lỗi."""
+import base64, json, pathlib, re, subprocess, sys, time, urllib.request
+import websocket
+
+P = "vn.ghidau.app"; A = pathlib.Path("anh"); A.mkdir(exist_ok=True); loi = []
+adb = lambda *a, **k: subprocess.run(["adb", *a], capture_output=True, text=True, timeout=k.get("t", 120)).stdout
+anh = lambda n: (A / f"{n}.png").write_bytes(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout)
+
+print(adb("install", "-r", "-g", "GhiDau-thu.apk", t=300))
+adb("emu", "geo", "fix", "107.98472", "21.53389"); adb("logcat", "-c")
+adb("shell", "am", "start", "-W", "-n", f"{P}/.MainActivity"); time.sleep(12)
+adb("emu", "geo", "fix", "107.98472", "21.53389"); time.sleep(6); anh("1-mo")
+
+def noi():
+    for _ in range(30):
+        m = re.search(r"@(webview_devtools_remote_\d+)", adb("shell", "cat", "/proc/net/unix"))
+        if m:
+            adb("forward", "tcp:9333", f"localabstract:{m[1]}")
+            try:
+                t = [x for x in json.load(urllib.request.urlopen("http://127.0.0.1:9333/json", timeout=10)) if x["type"] == "page"]
+                if t: return websocket.create_connection(t[0]["webSocketDebuggerUrl"], timeout=240, suppress_origin=True)
+            except OSError: pass
+        time.sleep(2)
+    sys.exit("Không nối được WebView")
+
+ws = noi(); so = 0
+def js(ma, t=180):
+    global so; so += 1; n = so
+    ws.send(json.dumps({"id": n, "method": "Runtime.evaluate", "params": {"expression": f"(async()=>{{{ma}}})()", "awaitPromise": True, "returnByValue": True, "userGesture": True, "timeout": t * 1000}}))
+    while True:
+        r = json.loads(ws.recv())
+        if r.get("id") == n:
+            r = r["result"]
+            if "exceptionDetails" in r: raise RuntimeError(r["exceptionDetails"].get("exception", {}).get("description", "lỗi JS"))
+            return r["result"].get("value")
+
+def buoc(ten, f):
+    try:
+        v = f(); print("ĐẠT ", ten, "|", v)
+    except Exception as e:
+        loi.append(ten); print("HỎNG", ten, "|", str(e)[:400])
+        try: anh("hong-" + re.sub(r"\W+", "-", ten))
+        except Exception: pass
+
+js("""window.E=i=>document.getElementById(i);window.D=t=>new Promise(r=>setTimeout(r,t));
+window.C=async(f,n,t=60000)=>{const e=Date.now()+t;while(Date.now()<e){if(await f())return true;await D(250)}throw new Error('Hết giờ: '+n)};
+window.X=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close());return 1""")
+
+def tep(): return adb("shell", "ls", "-R", "/sdcard/Pictures/GhiDau", "/sdcard/Download/GhiDau")
+def co(mau, n=1):
+    for _ in range(20):
+        if len(re.findall(mau, tep())) >= n: return re.findall(mau, tep())
+        time.sleep(1)
+    raise RuntimeError("Không thấy tệp trong máy:\n" + tep())
+
+buoc("cầu nối Android", lambda: js("if(!window.NAT)throw new Error('Không có NAT');return NAT.info.build"))
+buoc("camera tự mở", lambda: js("await C(()=>E('video').videoWidth>0&&!E('video').hidden,'camera');return E('video').videoWidth+'x'+E('video').videoHeight"))
+buoc("vị trí", lambda: js("await C(()=>E('gps').classList.contains('on'),'gps',40000);return GD.st.place||'(máy ảo không trả địa chỉ)'"))
+buoc("chụp và tự lưu", lambda: js("E('shot').click();await C(()=>E('dView').open,'xem ảnh');await D(2500);return E('vT').textContent") + " " + str(co(r"GhiDau_\d{8}_\d{6}[^\s]*\.jpg"))); anh("2-chup")
+buoc("sửa ghi chú không tạo ảnh thừa", lambda: (js("E('vNote').value='Thử ghi chú';E('vNote').dispatchEvent(new Event('change'));await D(4000);X();return 1"), len(set(co(r"GhiDau_[^\s]*\.jpg"))) == 1 or sys.exc_info() and (_ for _ in ()).throw(RuntimeError(tep())))[1])
+buoc("nút Quay lại đóng bảng", lambda: (js("E('set').click();return 1"), adb("shell", "input", "keyevent", "4"), time.sleep(1.5), js("if(E('dSet').open)throw new Error('còn mở');return 'đã đóng'"))[-1])
+buoc("báo cáo PDF", lambda: (js("E('album').click();E('rep').click();E('rAll').click();E('rGo').click();await C(()=>E('dPdf').open,'pdf');E('pSave').click();await D(2500);return 1"), co(r"GhiDau_BaoCao[^\s]*\.pdf"))[1]); anh("3-baocao")
+buoc("chia sẻ", lambda: (js("E('pShare').click();await D(3000);return 1"), "Chooser" in adb("shell", "dumpsys", "activity", "activities") or (_ for _ in ()).throw(RuntimeError("Không mở bảng chia sẻ")))[1]); anh("4-chiase")
+adb("shell", "input", "keyevent", "4"); time.sleep(2)
+buoc("in", lambda: (js("E('pPrint').click();await D(4000);return 1"), "printspooler" in adb("shell", "dumpsys", "activity", "activities") or (_ for _ in ()).throw(RuntimeError("Không mở bảng in")))[1]); anh("5-in")
+adb("shell", "input", "keyevent", "4"); time.sleep(2)
+mau = """const c=document.createElement('canvas');c.width=1200;c.height=1600;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1200,1600);x.fillStyle='#111';x.font='600 54px "Be Vietnam Pro"';['Biên bản kiểm tra','Địa điểm: Quảng Ninh','Có 3 vị trí cần thay'].forEach((t,i)=>x.fillText(t,100,300+i*140));
+const f=new File([await new Promise(r=>c.toBlob(r,'image/jpeg',.9))],'m.jpg',{type:'image/jpeg'}),dt=new DataTransfer();dt.items.add(f);"""
+buoc("đọc chữ tiếng Việt", lambda: js("X();E('toolsB').click();HTMLInputElement.prototype.click=()=>{};document.querySelectorAll('.tl button')[2].click();" + mau + "E('fShot').files=dt.files;E('fShot').dispatchEvent(new Event('change'));await C(()=>E('dCrop').open,'cắt');await D(1500);E('cOk').click();await C(()=>E('dOcr').open,'ocr');await D(1500);E('oL').value='vi';E('oGo').click();await C(()=>E('ot').value,'đọc chữ',150000);if(!/Quảng Ninh/.test(E('ot').value))throw new Error(E('ot').value);return E('ot').value.replace(/\\n+/g,' / ')")); anh("6-docchu")
+buoc("xuất PDF có mật khẩu", lambda: (js("E('dOcr').close();E('dExp').click();E('eName').value='ThuKhoa';E('ePass').value='abc123';E('ePdf').click();await D(9000);X();return 1"), co(r"ThuKhoa\.pdf"))[1])
+
+log = adb("logcat", "-d", t=60); (A / "logcat.txt").write_text(log, encoding="utf-8")
+if re.search(rf"FATAL EXCEPTION.*\n.*Process: {P}", log) or f"ANR in {P}" in log: loi.append("ứng dụng văng hoặc treo")
+print("KẾT QUẢ:", "HỎNG " + ", ".join(loi) if loi else "ĐẠT HẾT"); sys.exit(bool(loi))

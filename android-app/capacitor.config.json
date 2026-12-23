@@ -1,0 +1,7 @@
+{
+  "appId": "vn.ghidau.app",
+  "appName": "Ghi Dấu",
+  "webDir": "www",
+  "loggingBehavior": "none",
+  "android": { "allowMixedContent": false, "backgroundColor": "#241212", "webContentsDebuggingEnabled": false }
+}

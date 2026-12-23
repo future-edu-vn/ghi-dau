@@ -1,0 +1,11 @@
+khoa/
+*.jks
+*.keystore
+*.apk
+*.aab
+ra/
+anh/
+node_modules/
+android-app/www/
+android-app/android/
+android-app/package-lock.json

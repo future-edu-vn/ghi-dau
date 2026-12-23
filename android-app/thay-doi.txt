@@ -1,0 +1,1 @@
+- Bản đầu tiên: camera đóng dấu thời gian, vị trí; báo cáo PDF; bộ công cụ quét và xử lý PDF; 8 ngôn ngữ.

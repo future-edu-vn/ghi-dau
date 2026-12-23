@@ -1,0 +1,13 @@
+# Chính sách quyền riêng tư của Ghi Dấu
+
+Cập nhật: 23/12/2026
+
+- **Không thu thập:** ứng dụng không có tài khoản, quảng cáo hay thống kê. Nhà phát triển không nhận ảnh, vị trí, tài liệu hay nội dung bạn nhập.
+- **Lưu trên máy:** ảnh, tài liệu, chữ ký, cài đặt nằm trong điện thoại của bạn. Gỡ ứng dụng sẽ xóa phần lưu bên trong ứng dụng; ảnh đã lưu vào thư viện vẫn còn.
+- **Camera:** dùng để chụp ảnh, quét tài liệu và mã QR.
+- **Vị trí:** dùng để in tọa độ và địa chỉ lên ảnh.
+- **Tự điền địa chỉ:** dùng dịch vụ địa chỉ có sẵn của Android. Dịch vụ này có thể gửi tọa độ tới nhà cung cấp (thường là Google). Tắt được trong Sửa dấu.
+- **Kiểm tra bản mới:** bản tải từ GitHub hỏi GitHub về phiên bản mới, tối đa khoảng một lần mỗi ngày, không kèm dữ liệu của bạn. Như mọi kết nối mạng, GitHub thấy địa chỉ IP.
+- **Chia sẻ, in:** chỉ gửi tệp khi bạn tự bấm và tự chọn nơi nhận.
+
+Liên hệ: Đặng Ngọc Sơn, sondn3105@gmail.com

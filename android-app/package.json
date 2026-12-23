@@ -1,0 +1,8 @@
+{
+  "name": "ghi-dau-android",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Đóng gói Ghi Dấu thành APK Android (Capacitor)",
+  "dependencies": { "@capacitor/android": "^8.0.0", "@capacitor/core": "^8.0.0" },
+  "devDependencies": { "@capacitor/cli": "^8.0.0" }
+}
