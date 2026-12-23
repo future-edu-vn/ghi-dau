@@ -162,6 +162,21 @@ public class GhiDauPlugin extends Plugin {
         else call.reject("Chưa được cấp quyền lưu");
     }
 
+    /** Ảnh vừa sửa ghi chú: ghi đè đúng tệp cũ do app tạo, giữ nguyên tên. Không ghi được (người dùng đã xóa) thì trả về null để lưu tệp mới. */
+    private Uri ghiDe(File f, String cu) {
+        if (cu == null || cu.isEmpty()) return null;
+        Uri u = Uri.parse(cu);
+        boolean media = cu.startsWith("content://media/");
+        if (!media && !(Build.VERSION.SDK_INT < 29 && "file".equals(u.getScheme()) && u.getPath() != null && new File(u.getPath()).isFile())) return null;
+        try (InputStream in = new FileInputStream(f); OutputStream out = media ? getContext().getContentResolver().openOutputStream(u, "wt") : new FileOutputStream(u.getPath())) {
+            if (out == null) return null;
+            chep(in, out);
+            return u;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     private void luu(PluginCall call) {
         File f = null;
         try {
@@ -170,8 +185,10 @@ public class GhiDauPlugin extends Plugin {
             String mime = call.getString("mime", "application/octet-stream");
             String muc = sach(call.getString("folder"), "GhiDau");
             boolean anh = mime.startsWith("image/");
-            Uri uri;
-            if (Build.VERSION.SDK_INT >= 29) {
+            Uri uri = ghiDe(f, call.getString("replace", ""));
+            if (uri != null) {
+                // Đã ghi đè xong
+            } else if (Build.VERSION.SDK_INT >= 29) {
                 ContentResolver r = getContext().getContentResolver();
                 ContentValues v = new ContentValues();
                 v.put(MediaStore.MediaColumns.DISPLAY_NAME, ten);
@@ -190,13 +207,6 @@ public class GhiDauPlugin extends Plugin {
                 v.clear();
                 v.put(MediaStore.MediaColumns.IS_PENDING, 0);
                 r.update(uri, v, null, null);
-                // Ảnh vừa sửa ghi chú: bỏ bản cũ do chính app tạo ra, chỉ sau khi bản mới đã lưu xong
-                String cu = call.getString("replace", "");
-                if (cu != null && cu.startsWith("content://media/")) {
-                    try {
-                        r.delete(Uri.parse(cu), null, null);
-                    } catch (Exception ignored) {}
-                }
             } else {
                 File d = new File(Environment.getExternalStoragePublicDirectory(anh ? Environment.DIRECTORY_PICTURES : Environment.DIRECTORY_DOWNLOADS), muc);
                 d.mkdirs();

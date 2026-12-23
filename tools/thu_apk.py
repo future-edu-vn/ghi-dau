@@ -57,7 +57,13 @@ buoc("cầu nối Android", lambda: js("if(!window.NAT)throw new Error('Không c
 buoc("camera tự mở", lambda: js("await C(()=>E('video').videoWidth>0&&!E('video').hidden,'camera');return E('video').videoWidth+'x'+E('video').videoHeight"))
 buoc("vị trí", lambda: js("await C(()=>E('gps').classList.contains('on'),'gps',40000);return GD.st.place||'(máy ảo không trả địa chỉ)'"))
 buoc("chụp và tự lưu", lambda: js("E('shot').click();await C(()=>E('dView').open,'xem ảnh');await D(2500);return E('vT').textContent") + " " + str(co(r"GhiDau_\d{8}_\d{6}[^\s]*\.jpg"))); anh("2-chup")
-buoc("sửa ghi chú không tạo ảnh thừa", lambda: (js("E('vNote').value='Thử ghi chú';E('vNote').dispatchEvent(new Event('change'));await D(4000);X();return 1"), len(set(co(r"GhiDau_[^\s]*\.jpg"))) == 1 or sys.exc_info() and (_ for _ in ()).throw(RuntimeError(tep())))[1])
+def mot_anh():
+    co_cu = adb("shell", "stat", "-c", "%s", "/sdcard/Pictures/GhiDau/*.jpg").split()
+    js("E('vNote').value='Thử ghi chú';E('vNote').dispatchEvent(new Event('change'));await D(5000);X();return 1")
+    t = [x for x in tep().splitlines() if x.endswith(".jpg")]; moi = adb("shell", "stat", "-c", "%s", "/sdcard/Pictures/GhiDau/*.jpg").split()
+    if len(t) != 1 or co_cu == moi: raise RuntimeError(f"{t} {co_cu} {moi}")
+    return f"{t[0]}: {co_cu[0]} -> {moi[0]} byte"
+buoc("sửa ghi chú ghi đè đúng ảnh", mot_anh)
 buoc("nút Quay lại đóng bảng", lambda: (js("E('set').click();return 1"), adb("shell", "input", "keyevent", "4"), time.sleep(1.5), js("if(E('dSet').open)throw new Error('còn mở');return 'đã đóng'"))[-1])
 buoc("báo cáo PDF", lambda: (js("E('album').click();E('rep').click();E('rAll').click();E('rGo').click();await C(()=>E('dPdf').open,'pdf');E('pSave').click();await D(2500);return 1"), co(r"GhiDau_BaoCao[^\s]*\.pdf"))[1]); anh("3-baocao")
 buoc("chia sẻ", lambda: (js("E('pShare').click();await D(3000);return 1"), "Chooser" in adb("shell", "dumpsys", "activity", "activities") or (_ for _ in ()).throw(RuntimeError("Không mở bảng chia sẻ")))[1]); anh("4-chiase")
@@ -71,4 +77,11 @@ buoc("xuất PDF có mật khẩu", lambda: (js("E('dOcr').close();E('dExp').cli
 
 log = adb("logcat", "-d", t=60); (A / "logcat.txt").write_text(log, encoding="utf-8")
 if re.search(rf"FATAL EXCEPTION.*\n.*Process: {P}", log) or f"ANR in {P}" in log: loi.append("ứng dụng văng hoặc treo")
+# In ảnh thu nhỏ vào nhật ký để xem mà không cần tải tệp
+import io
+from PIL import Image
+o = [Image.open(f).convert("RGB") for f in sorted(A.glob("*.png"))]; k = [i.resize((300, i.height * 300 // i.width)) for i in o]
+c = Image.new("RGB", (310 * len(k), max(i.height for i in k))); [c.paste(i, (310 * n, 0)) for n, i in enumerate(k)]
+b = io.BytesIO(); c.save(b, "JPEG", quality=62); b = base64.b64encode(b.getvalue()).decode()
+for n in range(0, len(b), 4000): print("ANHNHO", b[n:n + 4000])
 print("KẾT QUẢ:", "HỎNG " + ", ".join(loi) if loi else "ĐẠT HẾT"); sys.exit(bool(loi))

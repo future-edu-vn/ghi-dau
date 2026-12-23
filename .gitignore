@@ -9,3 +9,4 @@ node_modules/
 android-app/www/
 android-app/android/
 android-app/package-lock.json
+__pycache__/
