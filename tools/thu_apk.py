@@ -139,7 +139,7 @@ def quay(tieng):
     js("X();GD.st.oMic=" + ("true" if tieng else "false") + ";if(!E('app').classList.contains('vid')){E('mV').click();await D(4000)}window.__n=document.querySelectorAll('#grid button').length;E('shot').click();await C(()=>E('app').classList.contains('quay'),'bắt đầu quay: '+E('toast').textContent,30000);return 1")
     print("     đang quay", "có tiếng" if tieng else "không tiếng", flush=True); time.sleep(8)
     js("E('shot').click();await C(()=>document.querySelectorAll('#grid button').length===__n+1,'lưu video: '+E('toast').textContent,60000);await D(1000);return 1")
-    ten = [x for x in adb("shell", "ls", "-t", "/sdcard/Movies/GhiDau").split() if x.endswith(".mp4")][0]; d = tempfile.mkdtemp(); adb("pull", f"/sdcard/Movies/GhiDau/{ten}", d + "/a.mp4"); r = mp4(d + "/a.mp4")
+    ten = [x for x in adb("shell", "ls", "-t", "/sdcard/Movies/GhiDau").split() if x.endswith(".mp4")][0]; d = tempfile.mkdtemp(); adb("pull", f"/sdcard/Movies/GhiDau/{ten}", d + "/a.mp4"); r = mp4(d + "/a.mp4"); (A / f"video-{int(tieng)}.mp4").write_bytes(pathlib.Path(d + "/a.mp4").read_bytes())
     if not r["hinh"] or not r["ma"] or r["dai"] < 5 or r["mau"][0] < 20 or tieng and r["tieng"] != "AAC": raise RuntimeError(f"{r} {js('return localStorage.getItem(`ghidau.loi`)')}")
     kq = js("""const f=await(await fetch(NAT.nguon(await new Promise(ok=>{const q=indexedDB.open('ghidau',1);q.onsuccess=()=>{const g=q.result.transaction('p').objectStore('p').getAll();g.onsuccess=()=>ok(g.result.sort((a,b)=>b.id-a.id)[0].uri)}})))).blob();const r=await XT.kiem(f);return r.kq+' '+(r.w||[]).join()""")
     if not kq.startswith("vua"): raise RuntimeError(kq)
