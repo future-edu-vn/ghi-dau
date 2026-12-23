@@ -33,6 +33,15 @@ function flat(im,q,max=2200){const iw=im.width,ih=im.height,P=q.map(p=>[p[0]*iw,
   dst.forEach(([x,y],i)=>{const u=P[i][0]*sk,v=P[i][1]*sk;A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)});const m=solve(A,b),out=c.createImageData(w,h),od=out.data;
   for(let y=0,n=0;y<h;y++)for(let x=0;x<w;x++,n+=4){const z=m[6]*x+m[7]*y+1;let u=(m[0]*x+m[1]*y+m[2])/z,v=(m[3]*x+m[4]*y+m[5])/z;u=u<0?0:u>SW-1.01?SW-1.01:u;v=v<0?0:v>SH-1.01?SH-1.01:v;const i=u|0,j=v|0,fx=u-i,fy=v-j,p=(j*SW+i)*4,r=p+SW*4;const wa=(1-fx)*(1-fy),wb=fx*(1-fy),wc=(1-fx)*fy,we=fx*fy;od[n]=sd[p]*wa+sd[p+4]*wb+sd[r]*wc+sd[r+4]*we;od[n+1]=sd[p+1]*wa+sd[p+5]*wb+sd[r+1]*wc+sd[r+5]*we;od[n+2]=sd[p+2]*wa+sd[p+6]*wb+sd[r+2]*wc+sd[r+6]*we;od[n+3]=255}
   c.putImageData(out,0,0);return o}
+/* Có giống trang giấy không: nền sáng, ít màu, phủ gần hết khung, và phần tối là nét chữ mảnh chứ không phải mảng lớn.
+   Cảnh thường mà làm trắng nền thì cháy sáng, nổi hạt */
+function giay(cv){const k=Math.min(1,640/Math.max(cv.width,cv.height)),W=Math.max(20,Math.round(cv.width*k)),H=Math.max(20,Math.round(cv.height*k)),c=mk(W,H),x=c.getContext("2d",{willReadFrequently:true});x.imageSmoothingQuality="high";x.drawImage(cv,0,0,W,H);const d=x.getImageData(0,0,W,H).data,S=20,cw=Math.floor(W/S),ch=Math.floor(H/S),L=new Float32Array(W*H),o=[];for(let n=0;n<L.length;n++)L[n]=d[n*4]*.3+d[n*4+1]*.59+d[n*4+2]*.11;
+  for(let y=0;y<ch;y++)for(let i=0;i<cw;i++){const l=[];for(let b=0;b<S;b++)for(let a=0;a<S;a++)l.push((y*S+b)*W+i*S+a);l.sort((a,b)=>L[a]-L[b]);const n=l[Math.floor(l.length*.85)],p=n*4,m=Math.max(d[p],d[p+1],d[p+2]);o.push({b:L[n],s:m?(m-Math.min(d[p],d[p+1],d[p+2]))/m:0,m:0})}
+  const t=o.map(v=>v.b).sort((a,b)=>a-b)[Math.floor(o.length*.9)],D=new Uint8Array(W*H);for(let y=0;y<ch*S;y++)for(let i=0;i<cw*S;i++){const n=y*W+i,b=o[Math.floor(y/S)*cw+Math.floor(i/S)].b;if(L[n]<Math.max(b*.7,t*.42))D[n]=1}
+  // Độ dày nét: đoạn tối ngắn nhất theo chiều ngang hoặc dọc
+  const R=new Uint16Array(W*H).fill(9999),quet=(A,B,at)=>{for(let a=0;a<A;a++)for(let b=0;b<B;){if(!D[at(a,b)]){b++;continue}let e=b;while(e<B&&D[at(a,e)])e++;for(let q=b;q<e;q++){const n=at(a,q);if(e-b<R[n])R[n]=e-b}b=e}};quet(H,W,(a,b)=>a*W+b);quet(W,H,(a,b)=>b*W+a);
+  let toi=0,manh=0;for(let n=0;n<D.length;n++)if(D[n]){toi++;if(R[n]<=8){manh++;const v=o[Math.min(ch-1,Math.floor(n/W/S))*cw+Math.min(cw-1,Math.floor(n%W/S))];v.m++}}
+  const g=o.filter(v=>v.b>t*.5&&v.s<.4),n=g.filter(v=>v.m>5).length,kq={t,nen:g.length/o.length,chu:n/Math.max(1,g.length),manh:manh/Math.max(1,toi),o:o.map((v,n)=>[(n%cw+.5)*S/W,(Math.floor(n/cw)+.5)*S/H,v.m>5])};kq.la=t>50&&kq.nen>=.82&&kq.chu>=.06&&kq.manh>=.7;return kq}
 function filter(cv,f){if(!f)return cv;const W=cv.width,H=cv.height,c=cv.getContext("2d",{willReadFrequently:true}),im=c.getImageData(0,0,W,H),d=im.data;
   if(f===2){for(let i=0;i<d.length;i+=4){const v=d[i]*.3+d[i+1]*.59+d[i+2]*.11;d[i]=d[i+1]=d[i+2]=v}c.putImageData(im,0,0);return cv}
   // Ước lượng màu giấy từng vùng rồi chia để khử bóng, làm trắng nền
@@ -40,18 +49,23 @@ function filter(cv,f){if(!f)return cv;const W=cv.width,H=cv.height,c=cv.getConte
   for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const h=[0,1,2].map(()=>new Uint16Array(32));let n=0;for(let j=Math.max(0,(y-.5)*gs|0);j<Math.min(H,(y+.5)*gs);j+=2)for(let i=Math.max(0,(x-.5)*gs|0);i<Math.min(W,(x+.5)*gs);i+=2){const p=(j*W+i)*4;h[0][d[p]>>3]++;h[1][d[p+1]>>3]++;h[2][d[p+2]>>3]++;n++}for(let q=0;q<3;q++){let s=0,v=31;for(;v>0;v--){s+=h[q][v];if(s>=n*.15)break}g[q][y*gw+x]=n?v*8+6:230}}
   const mx=(a,fn)=>{const o=new Float32Array(a.length);for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const l=[];for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const xx=Math.min(gw-1,Math.max(0,x+i)),yy=Math.min(gh-1,Math.max(0,y+j));l.push(a[yy*gw+xx])}o[y*gw+x]=fn(l)}return o},avg=l=>l.reduce((a,b)=>a+b)/9,top=l=>Math.max(...l);
   for(let q=0;q<3;q++)g[q]=mx(mx(g[q],top),avg);
+  // Vùng tối hơn hẳn phần giấy sáng thì chỉ làm sáng có mức, để không khuếch đại hạt nhiễu
+  const sg=Float32Array.from(g[1]).sort(),san=Math.max(40,sg[Math.floor(sg.length*.9)]*.42);
   // Bảng tra sẵn thay cho phép lũy thừa ở từng điểm ảnh; màu giấy nội suy dần theo hàng, không tạo mảng tạm
   const T=new Uint8ClampedArray(2049);for(let i=0;i<=2048;i++){const v=i/1024;T[i]=f===3?Math.min(1,Math.max(0,(v-.6)/.16))*255:255*Math.pow(Math.min(1,Math.max(0,(v-.12)/.8)),1.25)}
   const [g0,g1,g2]=g,R=new Float32Array(gw*3);
   for(let y=0,n=0;y<H;y++){const gy=y/gs,j=Math.min(gh-2,gy|0),fy=gy-j,k=j*gw;for(let i=0;i<gw;i++){R[i*3]=g0[k+i]+(g0[k+gw+i]-g0[k+i])*fy;R[i*3+1]=g1[k+i]+(g1[k+gw+i]-g1[k+i])*fy;R[i*3+2]=g2[k+i]+(g2[k+gw+i]-g2[k+i])*fy}
     for(let i=0,x=0;x<W;i++){const m=i*3,e=i>=gw-2?W:Math.min(W,(i+1)*gs);let a=R[m],b=R[m+1],q=R[m+2];const da=(R[m+3]-a)/gs,db=(R[m+4]-b)/gs,dq=(R[m+5]-q)/gs;
-      for(;x<e;x++,n+=4){let u=d[n]*1024/(a<40?40:a),v=d[n+1]*1024/(b<40?40:b),w=d[n+2]*1024/(q<40?40:q);if(f===3)u=v=w=u*.3+v*.59+w*.11;d[n]=T[u>2048?2048:u|0];d[n+1]=T[v>2048?2048:v|0];d[n+2]=T[w>2048?2048:w|0];a+=da;b+=db;q+=dq}}}
+      for(;x<e;x++,n+=4){let u=d[n]*1024/(a<san?san:a),v=d[n+1]*1024/(b<san?san:b),w=d[n+2]*1024/(q<san?san:q);if(f===3)u=v=w=u*.3+v*.59+w*.11;d[n]=T[u>2048?2048:u|0];d[n+1]=T[v>2048?2048:v|0];d[n+2]=T[w>2048?2048:w|0];a+=da;b+=db;q+=dq}}}
   c.putImageData(im,0,0);return cv}
 const turn=(cv,r)=>{r=((r%360)+360)%360;if(!r)return cv;const s=r%180!==0,o=mk(s?cv.height:cv.width,s?cv.width:cv.height),c=o.getContext("2d");c.translate(o.width/2,o.height/2);c.rotate(r*Math.PI/180);c.drawImage(cv,-cv.width/2,-cv.height/2);return o};
 
+/* Mép tìm được có đáng tin không. Ngoài mép vẫn còn chữ thì đó là đường kẻ trong trang; trong mép không giống giấy thì là cảnh thường */
+const trong=(q,x,y)=>{let r=false;for(let i=0,j=3;i<4;j=i++)if(q[i][1]>y!==q[j][1]>y&&x<(q[j][0]-q[i][0])*(y-q[i][1])/(q[j][1]-q[i][1])+q[i][0])r=!r;return r};
+function tuTim(im,max,giu){const q=findQuad(im),a=flat(im,FULL(),max),ga=giay(a);if(!q)return{q:FULL(),pg:a,la:ga.la};if(ga.la){const n=ga.o.filter(([x,y])=>!trong(q,x,y));if(n.length>ga.o.length*.05&&n.filter(v=>v[2]).length>n.length*.15)return{q:FULL(),pg:a,la:true}}const b=flat(im,q,max);const lb=giay(b).la;return lb||giu?{q,pg:b,la:lb}:{q:FULL(),pg:a,la:ga.la}}
 /* Một trang: đọc ảnh gốc, tìm mép nếu cần, nắn, lọc, nén. Trả về cả ảnh nhỏ để hiện ngay */
-async function page({raw,q,f=0,rot=0,scan=false,max=2200}){const im=await createImageBitmap(raw);try{q=q||(scan&&findQuad(im))||FULL();const c=turn(filter(flat(im,q,max),f),rot),k=Math.min(1,420/Math.max(c.width,c.height)),t=mk(c.width*k,c.height*k),x=t.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(c,0,0,t.width,t.height);const[out,th]=await Promise.all([jpg(c,f===3?.8:.9),jpg(t,.8)]);return{q,out,th}}finally{im.close()}}
+async function page({raw,q,f=0,rot=0,scan=false,giu=false,max=2200}){const im=await createImageBitmap(raw);try{let pg;if(!q&&scan){const v=tuTim(im,max,giu);q=v.q;pg=v.pg;if(!v.la)f=0}else{q=q||FULL();pg=flat(im,q,max)}const c=turn(filter(pg,f),rot),k=Math.min(1,420/Math.max(c.width,c.height)),t=mk(c.width*k,c.height*k),x=t.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(c,0,0,t.width,t.height);const[out,th]=await Promise.all([jpg(c,f===3?.8:.9),jpg(t,.8)]);return{q,f,out,th}}finally{im.close()}}
 const quad=async({im,raw})=>{const b=im||await createImageBitmap(raw);try{return findQuad(b)}finally{b.close?.()}};
-const XL={mk,jpg,turn,sortQ,isFull,FULL,page,quad};
+const XL={giay,flat,findQuad,mk,jpg,turn,sortQ,isFull,FULL,page,quad};
 if(nen)onmessage=async e=>{const{id,op,a}=e.data;try{postMessage({id,v:await XL[op](a)})}catch(x){postMessage({id,e:String(x?.message||x)})}};else window.XL=XL;
 })();

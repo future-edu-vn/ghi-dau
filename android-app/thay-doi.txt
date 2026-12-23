@@ -1,3 +1,5 @@
+- Sửa lỗi quét tài liệu làm ảnh cháy sáng, nổi hạt khi trong khung không có giấy.
+- Quét không còn cắt nhầm trang có bảng kẻ.
 - Mã xác thực cho ảnh và báo cáo PDF: kiểm tra được tệp có bị sửa sau khi lưu không, trong Quét & PDF.
 - Ngày giờ, tọa độ, địa chỉ do app tự ghi, không sửa được. Chỉnh đồng hồ điện thoại không làm đổi giờ trên ảnh.
 - Múi giờ theo nơi chụp, đúng cả ở vùng biên. Ảnh ghi kèm GMT.
