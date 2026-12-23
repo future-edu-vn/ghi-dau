@@ -58,7 +58,7 @@ def ket_thuc(ma):
     van = re.search(rf"FATAL EXCEPTION.*\n.*Process: {P}", log) or f"ANR in {P}" in log
     if van: loi.append("ứng dụng văng hoặc treo")
     if loi:
-        for d in [x for x in log.splitlines() if re.search(r"FATAL|AndroidRuntime|DEBUG   |lowmemorykiller|lmkd|am_kill|Killing|has died|Render process|crash|chromium|OutOfMemory|" + re.escape(P), x)][-90:]: print("NHATKY", d[:260])
+        for d in [x for x in log.splitlines() if re.search(r"FATAL|AndroidRuntime|DEBUG   |lowmemorykiller|lmkd|am_kill|Killing|has died|Render process|libc    |chromium|OutOfMemory|renderer|WebViewGoogle|" + re.escape(P), x) and "crashrecovery" not in x][-90:]: print("NHATKY", d[:260])
     import io
     from PIL import Image
     o = [Image.open(f).convert("RGB") for f in sorted(A.glob("*.png")) if f.stat().st_size > 1000]
@@ -84,6 +84,15 @@ def mot_anh():
     if len(t) != 1 or co_cu == moi: raise RuntimeError(f"{t} {co_cu} {moi}")
     return f"{t[0]}: {co_cu[0]} -> {moi[0]} byte"
 buoc("sửa ghi chú ghi đè đúng ảnh", mot_anh)
+def don_tai():
+    pid = lambda: adb("shell", "pidof", P).strip()
+    a = pid(); n = 8
+    for i in range(n):
+        js(f"E('shot').click();await C(()=>E('dView').open,'xem ảnh {i}');E('vNote').value='Ghi chú {i}';E('vNote').dispatchEvent(new Event('change'));await D(1200);X();await D(300);return 1")
+    time.sleep(4); t = [x for x in tep().splitlines() if x.endswith(".jpg")]; ram = re.search(r"TOTAL PSS:\s+(\d+)", adb("shell", "dumpsys", "meminfo", P))
+    if pid() != a or len(t) != n + 1: raise RuntimeError(f"pid {a} -> {pid()}, {len(t)} ảnh")
+    return f"{n} lần chụp và sửa, {len(t)} ảnh, bộ nhớ {int(ram[1]) // 1024 if ram else '?'} MB"
+buoc("chụp và sửa liên tục", don_tai)
 buoc("nút Quay lại đóng bảng", lambda: (js("E('set').click();return 1"), adb("shell", "input", "keyevent", "4"), time.sleep(1.5), js("if(E('dSet').open)throw new Error('còn mở');return 'đã đóng'"))[-1])
 buoc("báo cáo PDF", lambda: (js("E('album').click();E('rep').click();E('rAll').click();E('rGo').click();await C(()=>E('dPdf').open,'pdf');E('pSave').click();await D(2500);return 1"), co(r"GhiDau_BaoCao[^\s]*\.pdf"))[1]); anh("3-baocao")
 buoc("chia sẻ", lambda: (js("E('pShare').click();await D(3000);return 1"), "Chooser" in adb("shell", "dumpsys", "activity", "activities") or (_ for _ in ()).throw(RuntimeError("Không mở bảng chia sẻ")))[1]); anh("4-chiase")
