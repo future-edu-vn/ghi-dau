@@ -6,10 +6,17 @@
 <meta name="claude:search" content="Ghi Dấu is a free, ad-free timestamp camera in eight languages. Take or import a photo and it is stamped with time, date, place, coordinates, job details or check-in status, then kept in an album to save, share or turn into a PDF photo report. Also scans documents and ID cards, reads text and QR codes, and merges, signs, locks or compresses PDFs. White and seal-red camera interface. Also known as a time mark camera, GPS photo stamp or proof-of-work camera.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="fonts.css">
+<script>
+/* Bù cho WebView cũ: popover (trước Chrome 114) và roundRect (trước Chrome 99) */
+if(!HTMLElement.prototype.showPopover){document.documentElement.classList.add("cu");HTMLElement.prototype.showPopover=function(){const d=[...document.querySelectorAll("dialog[open]")].pop()||document.body;if(this.parentNode!==d)d.append(this);this.classList.add("hien")};HTMLElement.prototype.hidePopover=function(){this.classList.remove("hien")}}
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
+</script>
+<style>.cu [popover]{display:none;z-index:9}.cu [popover].hien{display:block}</style>
 <script src="app.js"></script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1111);--ink:light-dark(#241212,#fbeeec);--soft:light-dark(#f8e9e6,#33201f);--mute:light-dark(#7a5a56,#c9a6a1);--red:#d4291c;--redink:light-dark(#b81f13,#ff8a7c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--red:#d4291c;--bg:#ffffff;--ink:#241212;--soft:#f8e9e6;--mute:#7a5a56;--redink:#b81f13}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1111;--ink:#fbeeec;--soft:#33201f;--mute:#c9a6a1;--redink:#ff8a7c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1111;--ink:#fbeeec;--soft:#33201f;--mute:#c9a6a1;--redink:#ff8a7c}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Be Vietnam Pro",system-ui,"Noto Sans",sans-serif;overflow:hidden}
@@ -26,7 +33,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <div id="app">
 <style>
 .top{display:flex;align-items:center;gap:4px;padding:6px 10px}
-.top h1{font-size:20px;margin:0 auto 0 6px;font-weight:700}
+.top h1{white-space:nowrap;font-size:20px;margin:0 auto 0 6px;font-weight:700}
 .view{position:relative;overflow:hidden;background:#241212}
 .box{position:absolute;overflow:hidden;inset:0;margin:auto}
 .box>*{position:absolute;inset:0;width:100%;height:100%}
@@ -36,6 +43,7 @@ video{object-fit:cover}
 .zoom [aria-pressed=true]{background:#fff;color:#241212}
 .hint{position:absolute;left:10px;top:62px;max-width:72%;background:#fff;color:#241212;border-radius:10px;padding:6px 12px;font-size:14px}
 .on{color:var(--redink)}
+@media(max-width:360px){.top{gap:0;padding:6px 4px}.top h1{font-size:18px}.top button{min-width:40px;padding:0 8px}}
 .qk{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 74px)}.qk button{background:#241212b8;color:#fff;border-radius:22px;padding:0 13px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}.qk svg.i{width:20px;height:20px}.qk [aria-pressed=true]{background:#fff;color:#241212}
 #count{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;color:#fff;font-size:120px;font-weight:700;line-height:1;text-shadow:0 2px 24px #000a}
 </style>

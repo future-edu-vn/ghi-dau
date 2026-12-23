@@ -44,7 +44,7 @@ def buoc(ten, f):
 
 js("""window.E=i=>document.getElementById(i);window.D=t=>new Promise(r=>setTimeout(r,t));
 window.C=async(f,n,t=60000)=>{const e=Date.now()+t;while(Date.now()<e){if(await f())return true;await D(250)}throw new Error('Hết giờ: '+n)};
-window.X=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close());return 1""")
+E("lang").value="vi";E("lang").dispatchEvent(new Event("change"));window.X=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close());return 1""")
 
 def tep(): return adb("shell", "ls", "-R", "/sdcard/Pictures/GhiDau", "/sdcard/Download/GhiDau")
 def co(mau, n=1):
@@ -55,6 +55,7 @@ def co(mau, n=1):
 
 buoc("cầu nối Android", lambda: js("if(!window.NAT)throw new Error('Không có NAT');return NAT.info.build"))
 buoc("camera tự mở", lambda: js("await C(()=>E('video').videoWidth>0&&!E('video').hidden,'camera');return E('video').videoWidth+'x'+E('video').videoHeight"))
+buoc("màu nền, chữ đọc được", lambda: js("""const bad=[];for(const d of document.querySelectorAll('dialog')){d.showModal();const c=getComputedStyle(d),m=c.backgroundColor.match(/[\\d.]+/g).map(Number),t=c.color.match(/[\\d.]+/g).map(Number),l=x=>.3*x[0]+.59*x[1]+.11*x[2];if(m[3]===0||Math.abs(l(m)-l(t))<120)bad.push(d.id+' '+c.backgroundColor+' '+c.color);d.close()}if(bad.length)throw new Error(bad.join('; '));for(const i of ['toast','cover'])if(E(i).offsetHeight)throw new Error(i+' hiện sẵn');return navigator.userAgent.match(/Chrome\\/\\d+/)[0]"""))
 buoc("vị trí", lambda: js("await C(()=>E('gps').classList.contains('on'),'gps',40000);return GD.st.place||'(máy ảo không trả địa chỉ)'"))
 buoc("chụp và tự lưu", lambda: js("E('shot').click();await C(()=>E('dView').open,'xem ảnh');await D(2500);return E('vT').textContent") + " " + str(co(r"GhiDau_\d{8}_\d{6}[^\s]*\.jpg"))); anh("2-chup")
 def mot_anh():
@@ -72,7 +73,7 @@ buoc("in", lambda: (js("E('pPrint').click();await D(4000);return 1"), "printspoo
 adb("shell", "input", "keyevent", "4"); time.sleep(2)
 mau = """const c=document.createElement('canvas');c.width=1200;c.height=1600;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1200,1600);x.fillStyle='#111';x.font='600 54px "Be Vietnam Pro"';['Biên bản kiểm tra','Địa điểm: Quảng Ninh','Có 3 vị trí cần thay'].forEach((t,i)=>x.fillText(t,100,300+i*140));
 const f=new File([await new Promise(r=>c.toBlob(r,'image/jpeg',.9))],'m.jpg',{type:'image/jpeg'}),dt=new DataTransfer();dt.items.add(f);"""
-buoc("đọc chữ tiếng Việt", lambda: js("X();E('toolsB').click();HTMLInputElement.prototype.click=()=>{};document.querySelectorAll('.tl button')[2].click();" + mau + "E('fShot').files=dt.files;E('fShot').dispatchEvent(new Event('change'));await C(()=>E('dCrop').open,'cắt');await D(1500);E('cOk').click();await C(()=>E('dOcr').open,'ocr');await D(1500);E('oL').value='vi';E('oGo').click();await C(()=>E('ot').value,'đọc chữ',150000);if(!/Quảng Ninh/.test(E('ot').value))throw new Error(E('ot').value);return E('ot').value.replace(/\\n+/g,' / ')")); anh("6-docchu")
+buoc("đọc chữ tiếng Việt", lambda: js("X();E('toolsB').click();HTMLInputElement.prototype.click=()=>{};document.querySelectorAll('.tl button')[2].click();" + mau + "E('fShot').files=dt.files;E('fShot').dispatchEvent(new Event('change'));await C(()=>E('dCrop').open,'cắt');await D(1500);E('cOk').click();await C(()=>E('dOcr').open,'ocr');await D(1500);E('oL').value='vi';E('oGo').click();await C(()=>E('ot').value,'đọc chữ',150000);if(!/Quảng Ninh/.test(E('ot').value))throw new Error(E('ot').value);return E('ot').value.replace(/\\n+/g,' / ')")); anh("6-docchu"); js("X();E('toolsB').click();return 1"); time.sleep(1.5); anh("7-congcu"); js("X();E('edit').click();E('styB').click();return 1"); time.sleep(1.5); anh("8-kieuchu"); js("X();E('toolsB').click();E('dTools').close();E('dDoc').showModal();return 1")
 buoc("xuất PDF có mật khẩu", lambda: (js("E('dOcr').close();E('dExp').click();E('eName').value='ThuKhoa';E('ePass').value='abc123';E('ePdf').click();await D(9000);X();return 1"), co(r"ThuKhoa\.pdf"))[1])
 
 log = adb("logcat", "-d", t=60); (A / "logcat.txt").write_text(log, encoding="utf-8")
