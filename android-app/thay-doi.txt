@@ -1,5 +1,6 @@
 - Quay video có dấu: giờ chạy từng giây, vị trí cập nhật khi di chuyển, lưu MP4 vào thư viện.
 - Sửa lỗi quét tài liệu làm ảnh cháy sáng, nổi hạt khi trong khung không có giấy.
+- Sửa lỗi app có thể văng khi đóng màn hình quét ngay sau khi chụp.
 - Quét không còn cắt nhầm trang có bảng kẻ.
 - Mã xác thực cho ảnh và báo cáo PDF: kiểm tra được tệp có bị sửa sau khi lưu không, trong Quét & PDF.
 - Ngày giờ, tọa độ, địa chỉ do app tự ghi, không sửa được. Chỉnh đồng hồ điện thoại không làm đổi giờ trên ảnh.
