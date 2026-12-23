@@ -133,12 +133,31 @@ def bao_loi():
     GIA = "window.G=[];window.F0=window.F0||fetch;window.fetch=async(u,o)=>{if(String(u).includes('script.google.com')){G.push(o.body);return new Response(window.TL||'ok')}return F0(u,o)};"
     js("X();localStorage.removeItem('ghidau.baoloi');localStorage.removeItem('ghidau.loi');" + GIA + "NAT.bao('handled','thu',new TypeError('Lỗi ở 21.53389, a@b.com, '+(GD.st.place||'x')));setTimeout(()=>{throw new Error('Lỗi thử')},0);await C(()=>NAT.coLoi()===2,'ghi lỗi');await NAT.gui();if(G.length)throw new Error('Gửi khi chưa đồng ý');return 1")
     js("NAT.dongY(true);await C(()=>!NAT.coLoi(),'gửi');const s=G.join();if(/21\\.533|a@b|Móng|Liên Khu/.test(s))throw new Error('Lộ dữ liệu: '+s);const o=JSON.parse(G[0]);if(o.app!=='ghidau'||!/^[0-9a-f]{12}$/.test(o.fingerprint)||!/^1\\.0\\.\\d+$/.test(o.version))throw new Error(G[0]);window.TL='qua nhieu';NAT.bao('handled','thu2',new TypeError('b'));await C(()=>NAT.coLoi()===1,'ghi');await NAT.gui();if(NAT.coLoi()!==1)throw new Error('Xóa khi máy chủ chưa nhận');NAT.dongY(false);if(NAT.coLoi())throw new Error('Không xóa khi từ chối');localStorage.removeItem('ghidau.baoloi');return 1")
-    # Văng thật ở phần Android rồi mở lại
-    adb("shell", "am", "crash", P); time.sleep(4); adb("shell", "input", "keyevent", "4")
+    return "ẩn dữ liệu, chỉ xóa khi máy chủ đã nhận, từ chối thì xóa"
+
+DS = "const D=t=>new Promise(r=>setTimeout(r,t));for(let i=0;i<40&&!document.getElementById('dLoi')?.open;i++)await D(500);return JSON.stringify([document.getElementById('dLoi').open,JSON.parse(localStorage.getItem('ghidau.loi')||'[]').map(x=>[x.type,x.where,x.detail.slice(0,160)])])"
+
+def chet_hien_thi():
+    """Tiến trình hiển thị của WebView chết: app phải sống và tự dựng lại màn hình."""
+    global ws
+    a = adb("shell", "pidof", P).strip(); r = adb("shell", "ps", "-A", "-o", "PID,NAME").splitlines()
+    con = [x.split()[0] for x in r if "webview:sandboxed_process" in x]
+    if not con: raise RuntimeError("Không thấy tiến trình hiển thị")
+    adb("shell", "am", "crash", con[-1]); time.sleep(10)
+    if adb("shell", "pidof", P).strip() != a: raise RuntimeError("App bị tắt theo")
+    ws = noi(); r = js(DS)
+    if '"webview"' not in r or not r.startswith("[true"): raise RuntimeError(r)
+    js("NAT.dongY(false);localStorage.removeItem('ghidau.baoloi');document.getElementById('dLoi').close();return 1"); return r
+
+def vang_android():
+    global ws
+    adb("shell", "am", "crash", adb("shell", "pidof", P).strip()); time.sleep(4)
     adb("shell", "am", "force-stop", P); adb("shell", "am", "start", "-W", "-n", f"{P}/.MainActivity"); time.sleep(9)
-    ws = noi(); r = js("const D=t=>new Promise(r=>setTimeout(r,t));for(let i=0;i<20&&!document.getElementById('dLoi').open;i++)await D(500);return JSON.stringify([document.getElementById('dLoi').open,JSON.parse(localStorage.getItem('ghidau.loi')||'[]').map(x=>[x.type,x.where,x.detail.slice(0,160)])])")
-    if '"android"' not in r: print("\n".join("VET " + x[:250] for x in adb("logcat", "-d", t=60).splitlines() if re.search(r"AndroidRuntime|RemoteService|cr_|FATAL", x))[-9000:])
+    ws = noi(); r = js(DS)
     if not r.startswith("[true") or '"android"' not in r or "at " not in r: raise RuntimeError(r)
     return r
-buoc("báo lỗi: hỏi đồng ý, che dữ liệu, nhớ lỗi văng", bao_loi); anh("9-baoloi")
+
+buoc("báo lỗi: đồng ý và che dữ liệu", bao_loi)
+buoc("tự dựng lại khi WebView chết", chet_hien_thi)
+buoc("nhớ vị trí lỗi khi app văng", vang_android); anh("9-baoloi")
 ket_thuc(0)

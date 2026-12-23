@@ -37,6 +37,10 @@ final class BaoLoi {
         });
     }
 
+    static void ghi(Context c, String chiTiet) {
+        c.getSharedPreferences("bao-loi", 0).edit().putString("webview", chiTiet).commit();
+    }
+
     /** Trả về các lỗi của lần chạy trước rồi xóa. */
     static JSONArray lay(Context c) {
         JSONArray a = new JSONArray();
@@ -52,6 +56,14 @@ final class BaoLoi {
             }
         } catch (Exception ignored) {}
         f.delete();
+        try {
+            SharedPreferences p = c.getSharedPreferences("bao-loi", 0);
+            String w = p.getString("webview", "");
+            if (!w.isEmpty()) {
+                them(a, "webview", w);
+                p.edit().remove("webview").commit();
+            }
+        } catch (Exception ignored) {}
         if (Build.VERSION.SDK_INT >= 30) {
             try {
                 SharedPreferences p = c.getSharedPreferences("bao-loi", 0);
