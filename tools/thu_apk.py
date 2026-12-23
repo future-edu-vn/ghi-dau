@@ -150,17 +150,15 @@ def quay(tieng):
     if not kq.startswith("vua"): raise RuntimeError(kq)
     return f"{ten} {r}, kiểm: {kq}"
 def phat():
-    """Đối chứng: máy ảo lượt 1 phát video mẫu của ffmpeg, lượt 2 phát video vừa quay. In từng bước để biết sập ở đâu."""
-    PH = "const v=document.createElement('video');v.muted=true;v.playsInline=true;v.style='position:fixed;inset:0;width:100%;z-index:99';document.body.append(v);v.src=S;await C(()=>v.duration>1,'mở',20000);await v.play();await D(2000);const p=v.currentTime,q=[v.videoWidth,v.videoHeight,v.duration.toFixed(1),p.toFixed(1)].join();v.remove();if(p<.3)throw new Error('không chạy');return q"
-    if os.environ.get("LUOT") == "1":
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=320x240:d=4:r=15", "-pix_fmt", "yuv420p", "-profile:v", "baseline", "/tmp/mau.mp4"], check=True)
-        print("     phát video mẫu", flush=True); return "mẫu " + js("const S=URL.createObjectURL(new Blob([Uint8Array.from(atob('" + base64.b64encode(pathlib.Path("/tmp/mau.mp4").read_bytes()).decode() + "'),c=>c.charCodeAt(0))],{type:'video/mp4'}));" + PH)
-    U = "const S=NAT.nguon(await new Promise(ok=>{const q=indexedDB.open('ghidau',1);q.onsuccess=()=>{const g=q.result.transaction('p').objectStore('p').getAll();g.onsuccess=()=>ok(g.result.sort((a,b)=>b.id-a.id)[%d].uri)}}));"
-    print("     phát video không tiếng", flush=True); a = js(U % 1 + PH); print("     xong", a, flush=True)
-    print("     phát video có tiếng", flush=True); return a + " | " + js(U % 0 + PH)
+    """Phát trong màn hình xem của app. In từng bước để biết sập ở đâu."""
+    bo = os.environ.get("LUOT") == "1"
+    print("     mở màn hình xem,", "bỏ thanh điều khiển" if bo else "có thanh điều khiển", flush=True)
+    js("X();const v=E('vv');v.controls=%s;E('album').click();document.querySelector('#grid button').click();await C(()=>v.duration>1,'mở video',20000);return 1" % ("false" if bo else "true")); print("     đã mở", flush=True); time.sleep(2)
+    js("E('vv').muted=true;await E('vv').play();return 1"); print("     đang phát", flush=True); time.sleep(2)
+    v = js("const v=E('vv');v.pause();return [v.videoWidth,v.videoHeight,v.duration.toFixed(1),v.currentTime.toFixed(1)].join()"); print("     đã dừng", v, flush=True); time.sleep(2); adb("get-state", t=20); return v
 def giai_ma(n):
     """Giải mã toàn bộ tệp bằng ffmpeg trên máy chủ thử, độc lập với Android."""
-    f = str(A / f"video-{n}.mp4"); e = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-f", "null", "-"], capture_output=True, text=True).stderr
+    f = str(A / f"video-{n}.mp4"); e = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-f", "null", "-"], capture_output=True, text=True).stderr; e = "\n".join(l for l in e.splitlines() if "monotonically" not in l)   # nhịp khung không đều, ffmpeg làm tròn khi xuất
     o = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,profile,width,height,sample_rate,channels,duration,start_time", "-of", "compact=p=0:nk=1", f], capture_output=True, text=True).stdout.replace("\n", " ; ")
     if e or not o: raise RuntimeError(e[:300] or "không đọc được")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "4", "-i", f, "-frames:v", "1", "-vf", "scale=360:-1", str(A / f"8c-khung{n}.png")]); return o
