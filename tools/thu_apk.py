@@ -7,11 +7,25 @@ adb = lambda *a, **k: subprocess.run(["adb", *a], capture_output=True, text=True
 anh = lambda n: (A / f"{n}.png").write_bytes(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout)
 
 print(adb("install", "-r", "-g", "GhiDau-thu.apk", t=300))
-adb("emu", "geo", "fix", "107.98472", "21.53389"); adb("logcat", "-c")
+adb("emu", "geo", "fix", "107.98472", "21.53389"); adb("logcat", "-b", "all", "-c")
+
+def mo_lai(n=15):
+    """Mở mới app nhiều lần; đếm số lần tiến trình tự chết trong lúc camera và vị trí khởi động."""
+    chet = 0
+    for i in range(n):
+        adb("shell", "am", "force-stop", P)
+        if i == n // 2: adb("shell", "pm", "clear", P); [adb("shell", "pm", "grant", P, "android.permission." + q) for q in ("CAMERA", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION")]
+        adb("shell", "am", "start", "-W", "-n", f"{P}/.MainActivity"); a = adb("shell", "pidof", P).strip()
+        time.sleep(7)
+        if not a or adb("shell", "pidof", P).strip() != a: chet += 1; print("VĂNG ở lần mở", i + 1)
+    if chet: print("\n".join("VET " + x[:220] for x in adb("logcat", "-b", "crash", "-d", t=60).splitlines()[:110])); loi.append(f"văng {chet}/{n} lần mở")
+    else: print("ĐẠT  mở app", n, "lần không văng")
+mo_lai()
 adb("shell", "am", "start", "-W", "-n", f"{P}/.MainActivity"); time.sleep(12)
 adb("emu", "geo", "fix", "107.98472", "21.53389"); time.sleep(6); anh("1-mo")
 
 def ket_thuc(ma):
+    print("\n".join("VET " + x[:220] for x in adb("logcat", "-b", "crash", "-d", t=60).splitlines()[:60]))
     log = adb("logcat", "-d", t=60); (A / "logcat.txt").write_text(log, encoding="utf-8")
     van = re.search(rf"FATAL EXCEPTION.*\n.*Process: {P}", log) or f"ANR in {P}" in log
     if van: loi.append("ứng dụng văng hoặc treo")
