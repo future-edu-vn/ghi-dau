@@ -11,6 +11,26 @@ adb("emu", "geo", "fix", "107.98472", "21.53389"); adb("logcat", "-c")
 adb("shell", "am", "start", "-W", "-n", f"{P}/.MainActivity"); time.sleep(12)
 adb("emu", "geo", "fix", "107.98472", "21.53389"); time.sleep(6); anh("1-mo")
 
+def ket_thuc(ma):
+    log = adb("logcat", "-d", t=60); (A / "logcat.txt").write_text(log, encoding="utf-8")
+    van = re.search(rf"FATAL EXCEPTION.*\n.*Process: {P}", log) or f"ANR in {P}" in log
+    if van: loi.append("ứng dụng văng hoặc treo")
+    if loi:
+        for d in adb("shell", "dumpsys", "activity", "exit-info", P).splitlines()[:60]: print("LYDO", d[:300])
+        for d in [x for x in log.splitlines() if re.search(r"FATAL|AndroidRuntime|DEBUG   |lowmemorykiller|lmkd|am_kill|Killing|has died|Render process|libc    |chromium|OutOfMemory|renderer|WebViewGoogle|" + re.escape(P), x) and "crashrecovery" not in x][-140:]: print("NHATKY", d[:260])
+    import io
+    from PIL import Image
+    o = [Image.open(f).convert("RGB") for f in sorted(A.glob("*.png")) if f.stat().st_size > 1000]
+    if o:
+        k = [i.resize((300, i.height * 300 // i.width)) for i in o]
+        c = Image.new("RGB", (310 * len(k), max(i.height for i in k))); [c.paste(i, (310 * n, 0)) for n, i in enumerate(k)]
+        b = io.BytesIO(); c.save(b, "JPEG", quality=62); b = base64.b64encode(b.getvalue()).decode()
+        for n in range(0, len(b), 4000): print("ANHNHO", b[n:n + 4000])
+    print("KẾT QUẢ:", "HỎNG " + ", ".join(loi) if loi else "ĐẠT HẾT"); sys.exit(1 if loi or ma else 0)
+
+def bat(loai, e, tb):
+    import traceback; traceback.print_exception(loai, e, tb); loi.append("bài thử dừng giữa chừng"); ket_thuc(1)
+sys.excepthook = bat
 def noi():
     for _ in range(30):
         m = re.search(r"@(webview_devtools_remote_\d+)", adb("shell", "cat", "/proc/net/unix"))
@@ -21,7 +41,7 @@ def noi():
                 if t: return websocket.create_connection(t[0]["webSocketDebuggerUrl"], timeout=240, suppress_origin=True)
             except OSError: pass
         time.sleep(2)
-    sys.exit("Không nối được WebView")
+    raise RuntimeError("Không nối được WebView, pid=" + adb("shell", "pidof", P))
 
 ws = noi(); so = 0
 def js(ma, t=180):
@@ -53,25 +73,6 @@ def co(mau, n=1):
         time.sleep(1)
     raise RuntimeError("Không thấy tệp trong máy:\n" + tep())
 
-def ket_thuc(ma):
-    log = adb("logcat", "-d", t=60); (A / "logcat.txt").write_text(log, encoding="utf-8")
-    van = re.search(rf"FATAL EXCEPTION.*\n.*Process: {P}", log) or f"ANR in {P}" in log
-    if van: loi.append("ứng dụng văng hoặc treo")
-    if loi:
-        for d in [x for x in log.splitlines() if re.search(r"FATAL|AndroidRuntime|DEBUG   |lowmemorykiller|lmkd|am_kill|Killing|has died|Render process|libc    |chromium|OutOfMemory|renderer|WebViewGoogle|" + re.escape(P), x) and "crashrecovery" not in x][-90:]: print("NHATKY", d[:260])
-    import io
-    from PIL import Image
-    o = [Image.open(f).convert("RGB") for f in sorted(A.glob("*.png")) if f.stat().st_size > 1000]
-    if o:
-        k = [i.resize((300, i.height * 300 // i.width)) for i in o]
-        c = Image.new("RGB", (310 * len(k), max(i.height for i in k))); [c.paste(i, (310 * n, 0)) for n, i in enumerate(k)]
-        b = io.BytesIO(); c.save(b, "JPEG", quality=62); b = base64.b64encode(b.getvalue()).decode()
-        for n in range(0, len(b), 4000): print("ANHNHO", b[n:n + 4000])
-    print("KẾT QUẢ:", "HỎNG " + ", ".join(loi) if loi else "ĐẠT HẾT"); sys.exit(1 if loi or ma else 0)
-
-def bat(loai, e, tb):
-    import traceback; traceback.print_exception(loai, e, tb); loi.append("bài thử dừng giữa chừng"); ket_thuc(1)
-sys.excepthook = bat
 buoc("cầu nối Android", lambda: js("if(!window.NAT)throw new Error('Không có NAT');return NAT.info.build"))
 buoc("camera tự mở", lambda: js("await C(()=>E('video').videoWidth>0&&!E('video').hidden,'camera');return E('video').videoWidth+'x'+E('video').videoHeight"))
 buoc("màu nền, chữ đọc được", lambda: js("""const bad=[];for(const d of document.querySelectorAll('dialog')){d.showModal();const c=getComputedStyle(d),m=c.backgroundColor.match(/[\\d.]+/g).map(Number),t=c.color.match(/[\\d.]+/g).map(Number),l=x=>.3*x[0]+.59*x[1]+.11*x[2];if(m[3]===0||Math.abs(l(m)-l(t))<120)bad.push(d.id+' '+c.backgroundColor+' '+c.color);d.close()}if(bad.length)throw new Error(bad.join('; '));for(const i of ['toast','cover'])if(E(i).offsetHeight)throw new Error(i+' hiện sẵn');return navigator.userAgent.match(/Chrome\\/\\d+/)[0]"""))
