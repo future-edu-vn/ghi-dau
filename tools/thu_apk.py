@@ -53,6 +53,25 @@ def co(mau, n=1):
         time.sleep(1)
     raise RuntimeError("Không thấy tệp trong máy:\n" + tep())
 
+def ket_thuc(ma):
+    log = adb("logcat", "-d", t=60); (A / "logcat.txt").write_text(log, encoding="utf-8")
+    van = re.search(rf"FATAL EXCEPTION.*\n.*Process: {P}", log) or f"ANR in {P}" in log
+    if van: loi.append("ứng dụng văng hoặc treo")
+    if loi:
+        for d in [x for x in log.splitlines() if re.search(r"FATAL|AndroidRuntime|DEBUG   |lowmemorykiller|lmkd|am_kill|Killing|has died|Render process|crash|chromium|OutOfMemory|" + re.escape(P), x)][-90:]: print("NHATKY", d[:260])
+    import io
+    from PIL import Image
+    o = [Image.open(f).convert("RGB") for f in sorted(A.glob("*.png")) if f.stat().st_size > 1000]
+    if o:
+        k = [i.resize((300, i.height * 300 // i.width)) for i in o]
+        c = Image.new("RGB", (310 * len(k), max(i.height for i in k))); [c.paste(i, (310 * n, 0)) for n, i in enumerate(k)]
+        b = io.BytesIO(); c.save(b, "JPEG", quality=62); b = base64.b64encode(b.getvalue()).decode()
+        for n in range(0, len(b), 4000): print("ANHNHO", b[n:n + 4000])
+    print("KẾT QUẢ:", "HỎNG " + ", ".join(loi) if loi else "ĐẠT HẾT"); sys.exit(1 if loi or ma else 0)
+
+def bat(loai, e, tb):
+    import traceback; traceback.print_exception(loai, e, tb); loi.append("bài thử dừng giữa chừng"); ket_thuc(1)
+sys.excepthook = bat
 buoc("cầu nối Android", lambda: js("if(!window.NAT)throw new Error('Không có NAT');return NAT.info.build"))
 buoc("camera tự mở", lambda: js("await C(()=>E('video').videoWidth>0&&!E('video').hidden,'camera');return E('video').videoWidth+'x'+E('video').videoHeight"))
 buoc("màu nền, chữ đọc được", lambda: js("""const bad=[];for(const d of document.querySelectorAll('dialog')){d.showModal();const c=getComputedStyle(d),m=c.backgroundColor.match(/[\\d.]+/g).map(Number),t=c.color.match(/[\\d.]+/g).map(Number),l=x=>.3*x[0]+.59*x[1]+.11*x[2];if(m[3]===0||Math.abs(l(m)-l(t))<120)bad.push(d.id+' '+c.backgroundColor+' '+c.color);d.close()}if(bad.length)throw new Error(bad.join('; '));for(const i of ['toast','cover'])if(E(i).offsetHeight)throw new Error(i+' hiện sẵn');return navigator.userAgent.match(/Chrome\\/\\d+/)[0]"""))
@@ -76,13 +95,4 @@ const f=new File([await new Promise(r=>c.toBlob(r,'image/jpeg',.9))],'m.jpg',{ty
 buoc("đọc chữ tiếng Việt", lambda: js("X();E('toolsB').click();HTMLInputElement.prototype.click=()=>{};document.querySelectorAll('.tl button')[2].click();" + mau + "E('fShot').files=dt.files;E('fShot').dispatchEvent(new Event('change'));await C(()=>E('dCrop').open,'cắt');await D(1500);E('cOk').click();await C(()=>E('dOcr').open,'ocr');await D(1500);E('oL').value='vi';E('oGo').click();await C(()=>E('ot').value,'đọc chữ',150000);if(!/Quảng Ninh/.test(E('ot').value))throw new Error(E('ot').value);return E('ot').value.replace(/\\n+/g,' / ')")); anh("6-docchu"); js("X();E('toolsB').click();return 1"); time.sleep(1.5); anh("7-congcu"); js("X();E('edit').click();E('styB').click();return 1"); time.sleep(1.5); anh("8-kieuchu"); js("X();E('toolsB').click();E('dTools').close();E('dDoc').showModal();return 1")
 buoc("xuất PDF có mật khẩu", lambda: (js("E('dOcr').close();E('dExp').click();E('eName').value='ThuKhoa';E('ePass').value='abc123';E('ePdf').click();await D(9000);X();return 1"), co(r"ThuKhoa\.pdf"))[1])
 
-log = adb("logcat", "-d", t=60); (A / "logcat.txt").write_text(log, encoding="utf-8")
-if re.search(rf"FATAL EXCEPTION.*\n.*Process: {P}", log) or f"ANR in {P}" in log: loi.append("ứng dụng văng hoặc treo")
-# In ảnh thu nhỏ vào nhật ký để xem mà không cần tải tệp
-import io
-from PIL import Image
-o = [Image.open(f).convert("RGB") for f in sorted(A.glob("*.png"))]; k = [i.resize((300, i.height * 300 // i.width)) for i in o]
-c = Image.new("RGB", (310 * len(k), max(i.height for i in k))); [c.paste(i, (310 * n, 0)) for n, i in enumerate(k)]
-b = io.BytesIO(); c.save(b, "JPEG", quality=62); b = base64.b64encode(b.getvalue()).decode()
-for n in range(0, len(b), 4000): print("ANHNHO", b[n:n + 4000])
-print("KẾT QUẢ:", "HỎNG " + ", ".join(loi) if loi else "ĐẠT HẾT"); sys.exit(bool(loi))
+ket_thuc(0)
