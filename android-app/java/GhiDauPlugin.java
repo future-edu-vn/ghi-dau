@@ -305,6 +305,8 @@ public class GhiDauPlugin extends Plugin {
             j.put("ds", BaoLoi.lay(getContext()).toString());
             call.resolve(j);
         });
+        // WebView gắn bộ bắt lỗi riêng sau khi khởi động xong. Gắn lại lúc trang đã tải để bộ của app chạy trước, giữ được vị trí lỗi
+        BaoLoi.cai(getContext());
     }
 
     /** Tra địa chỉ bằng dịch vụ có sẵn của Android; máy không có dịch vụ này thì trả về rỗng. */
