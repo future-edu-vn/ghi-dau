@@ -503,27 +503,29 @@ function styDraw(){const e=$("styC"),b=$("box"),R=b.clientWidth/b.clientHeight,r
 let yen=null;const nghi=t=>new Promise(r=>setTimeout(r,t));
 function chupTinh(t){const p=new ImageCapture(t).takePhoto(),y=Promise.all([yen,Promise.race([p.catch(()=>{}),nghi(8000)]).then(()=>nghi(1200))]).then(()=>{if(yen===y)yen=null});yen=y;return p}
 /* Các lần mở camera xếp hàng, không mở chồng lên nhau */
-let hangMo=Promise.resolve();
-function live(){return hangMo=hangMo.catch(()=>{}).then(moCam)}
+let hangMo=Promise.resolve(),dangMo=0,tungMo=false;
+function live(){dangMo++;return hangMo=hangMo.catch(()=>{}).then(moCam).finally(()=>dangMo--)}
+/* Đang bật, hoặc đang mở dở */
+const coCam=()=>!!stream||dangMo>0;
 async function moCam(){
   if(!navigator.mediaDevices?.getUserMedia)throw 0;
   stop();if(yen){await yen;if(document.hidden){resume=true;return}}
   const o={video:{facingMode:facing,...(vid?{width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}:{width:{ideal:3840},height:{ideal:2160}})}},xin=()=>navigator.mediaDevices.getUserMedia(o);
   /* Camera vừa đóng có khi chưa nhả hẳn: đợi một nhịp rồi thử lại một lần */
   const s=await xin().catch(async e=>{if(!/NotReadable|Abort|TrackStart/.test(e.name))throw e;console.warn(e);await nghi(900);return xin()});
-  stream=s;V.srcObject=s;await V.play();V.hidden=false;$("scene").hidden=true;$("hint").hidden=true;$("zoom").hidden=false;$("flip").hidden=false;
+  stream=s;tungMo=true;V.srcObject=s;await V.play();V.hidden=false;$("scene").hidden=true;$("hint").hidden=true;$("zoom").hidden=false;$("flip").hidden=false;
   const tk=s.getVideoTracks()[0];torch=false;$("torch").classList.remove("on");$("torch").hidden=!tk.getCapabilities?.().torch;setZoom(zoom);tk.onended=off;dispatchEvent(new Event("ghidaucam"));
 }
 /* Mượn camera sau cho màn hình quét. Trả lại thì camera chính về như cũ */
-async function camSau(){const bat=!!stream,cu=facing;if(!bat||facing!=="environment"){facing="environment";try{await live();if(!stream)throw new Error("camera")}catch(e){facing=cu;bat&&!document.hidden?live().catch(off):off();throw e}}let xong=false;return{luong:()=>stream,xong(){if(xong)return;xong=true;if(!bat)off();else if(cu!=="environment"){facing=cu;live().catch(off)}}}}
+async function camSau(){const bat=coCam(),cu=facing;if(!stream||facing!=="environment"){facing="environment";try{await live();if(!stream)throw new Error("camera")}catch(e){facing=cu;bat&&!document.hidden?live().catch(off):off();throw e}}let xong=false;return{luong:()=>stream,xong(){if(xong)return;xong=true;if(!bat)off();else if(cu!=="environment"){facing=cu;live().catch(off)}}}}
 function stop(){const ts=stream?.getTracks()||[];stream=null;for(const t of ts)t.onended=null;const x=()=>ts.forEach(t=>t.stop());yen?yen.then(x):x()}
 function off(){stop();V.hidden=true;$("scene").hidden=false;$("hint").hidden=false;for(const i of["zoom","flip","torch"])$(i).hidden=true}
 function setZoom(z){zoom=z;V.style.transform=`scale(${facing==="user"?-z:z},${z})`;document.querySelectorAll("[data-z]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.z===z))}
 /* Chuyển Ảnh / Video. Video dùng khung nhỏ hơn cho nhẹ máy */
-function cheDo(v,mo=true){vid=v;$("app").classList.toggle("vid",v);$("mA").setAttribute("aria-pressed",!v);$("mV").setAttribute("aria-pressed",v);draw();if(mo&&stream)live().catch(off)}
+function cheDo(v,mo=true){vid=v;$("app").classList.toggle("vid",v);$("mA").setAttribute("aria-pressed",!v);$("mV").setAttribute("aria-pressed",v);draw();if(mo&&coCam())live().catch(off)}
 $("mA").onclick=()=>vid&&cheDo(false);$("mV").onclick=()=>{if(vid)return;if(!window.VD?.duoc())return toast(tr("koVd"));cheDo(true)};
 let resume=false;
-document.addEventListener("visibilitychange",()=>{if(document.hidden){if(NAT){gps=null;gia=false}if(stream){resume=true;off()}}else{dongGio().then(draw);if(resume){resume=false;live().catch(off)}}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(NAT){gps=null;gia=false}if(stream||dangMo&&tungMo){resume=true;off()}}else{dongGio().then(draw);if(resume){resume=false;live().catch(off)}}});
 
 /* ---------- EXIF: giờ chụp và tọa độ gốc của ảnh ---------- */
 async function exif(f){const r={};try{const v=new DataView(await f.slice(0,262144).arrayBuffer());if(v.getUint16(0)!==0xffd8)return r;let p=2;
