@@ -20,6 +20,8 @@ def mo_lai(n=15):
         if not a or adb("shell", "pidof", P).strip() != a: chet += 1; print("VĂNG ở lần mở", i + 1)
     if chet: print("\n".join("VET " + x[:220] for x in adb("logcat", "-b", "crash", "-d", t=60).splitlines()[:110])); loi.append(f"văng {chet}/{n} lần mở")
     else: print("ĐẠT  mở app", n, "lần không văng")
+# Vài phút đầu, dịch vụ Google trên máy ảo tự cập nhật và làm văng mọi WebView, kể cả trang trắng (đã đối chứng 23/12/2026)
+time.sleep(200)
 mo_lai()
 adb("shell", "am", "start", "-W", "-n", f"{P}/.MainActivity"); time.sleep(12)
 adb("emu", "geo", "fix", "107.98472", "21.53389"); time.sleep(6); anh("1-mo")
