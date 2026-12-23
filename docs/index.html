@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kiểm tra ảnh Ghi Dấu</title>
+<meta name="description" content="Kiểm tra ảnh và báo cáo PDF tạo bằng ứng dụng Ghi Dấu có bị sửa hay không. Tệp không tải lên mạng.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';img-src 'self'">
+<style>
+:root{--bg:#fff;--ink:#241212;--mute:#6b4f4b;--soft:#f8e8e5;--red:#d4291c}@media(prefers-color-scheme:dark){:root{--bg:#1b1010;--ink:#f7ecea;--mute:#c9b1ad;--soft:#3a2321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}main{max-width:640px;margin:auto;padding:28px 18px 60px;display:grid;gap:18px}
+header{display:flex;align-items:center;gap:12px}header img{width:44px;height:44px}header b{font-size:22px;margin-right:auto}h1{font-size:28px;line-height:1.2;margin:0}p{margin:0}select{font:inherit;color:inherit;background:var(--soft);border:0;border-radius:10px;min-height:44px;padding:0 10px}
+#tha{display:grid;place-items:center;gap:6px;text-align:center;border:2px dashed var(--mute);border-radius:18px;padding:34px 16px;cursor:pointer}#tha.on{background:var(--soft)}#tha b{background:var(--red);color:#fff;border-radius:12px;padding:12px 22px}#tha:focus-within{outline:3px solid var(--red);outline-offset:3px}#tha input{position:absolute;opacity:0;width:1px;height:1px}
+#kq{display:grid;gap:12px}.n{color:var(--mute);font-size:15px}a{color:inherit}ul{margin:0;padding-inline-start:20px}
+</style></head><body><main>
+<header><img src="logo.svg" alt=""><b>Ghi Dấu</b><select id="ng" aria-label="Ngôn ngữ / Language"></select></header>
+<h1 id="h"></h1><p id="i"></p>
+<label id="tha"><b id="c"></b><span class="n" id="k"></span><input type="file" id="f" accept="image/jpeg,application/pdf" multiple></label>
+<div id="kq" role="status"></div>
+<ul class="n"><li id="x1"></li><li id="x2"></li></ul>
+<p class="n"><a href="https://github.com/future-edu-vn/ghi-dau">github.com/future-edu-vn/ghi-dau</a></p>
+</main><script src="xacthuc.js"></script><script>
+const T={vi:["Tiếng Việt","Kiểm tra ảnh và báo cáo","Chọn tệp gốc tạo bằng Ghi Dấu. Trang này kiểm tra ngay trên máy của bạn, không tải tệp lên mạng.","Chọn tệp","JPG hoặc PDF, có thể kéo thả nhiều tệp","Kết quả xác nhận tệp chưa bị sửa từ lúc lưu. Kết quả không xác nhận cảnh trong ảnh là thật, ví dụ khi chụp lại một màn hình.","Kết quả giúp đối chiếu, không thay thế giám định."],
+en:["English","Check photos and reports","Choose original files made with Ghi Dấu. Checking happens on your device; nothing is uploaded.","Choose files","JPG or PDF, drag and drop several at once","The result confirms the file is unchanged since it was saved. It does not confirm the scene is real, for example if someone photographed a screen.","This is a cross-check, not a forensic examination."]};
+const $=i=>document.getElementById(i),s=document.createElement("style");s.textContent=XT.CSS;document.head.append(s);let ng=(navigator.language||"vi").startsWith("vi")?"vi":"en",cu=[];
+for(const k in T){const o=document.createElement("option");o.value=k;o.textContent=T[k][0];$("ng").append(o)}
+const ve=()=>{document.documentElement.lang=$("ng").value=ng;["h","i","c","k","x1","x2"].forEach((i,n)=>$(i).textContent=T[ng][n+1]);document.title=T[ng][1]+" | Ghi Dấu";$("kq").replaceChildren(...cu.map(([k,n])=>XT.the(k,n,ng)))};$("ng").onchange=()=>{ng=$("ng").value;ve()};
+const xem=async fs=>{cu=[];for(const f of fs)cu.push([await XT.kiem(f).catch(()=>({kq:"loi"})),f.name]);ve();$("kq").scrollIntoView({block:"nearest",behavior:"smooth"})};
+$("f").onchange=e=>{const a=[...e.target.files];e.target.value="";a.length&&xem(a)};const t=$("tha");for(const n of["dragover","dragleave","drop"])t.addEventListener(n,e=>{e.preventDefault();t.classList.toggle("on",n==="dragover");if(n==="drop"&&e.dataTransfer.files.length)xem([...e.dataTransfer.files])});ve();
+</script></body></html>

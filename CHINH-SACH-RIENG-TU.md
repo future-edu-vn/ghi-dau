@@ -10,6 +10,7 @@ Cập nhật: 23/12/2026
 - **Giờ chuẩn:** ứng dụng hỏi giờ từ máy chủ giờ công cộng (time.android.com của Google, time.cloudflare.com; mạng chặn thì hỏi GitHub), không kèm dữ liệu của bạn. Như mọi kết nối mạng, máy chủ thấy địa chỉ IP.
 - **Tự điền địa chỉ:** dùng dịch vụ địa chỉ có sẵn của Android. Dịch vụ này có thể gửi tọa độ tới nhà cung cấp (thường là Google). Tắt được trong Sửa dấu.
 - **Kiểm tra bản mới:** bản tải từ GitHub hỏi GitHub về phiên bản mới, tối đa khoảng một lần mỗi ngày, không kèm dữ liệu của bạn. Như mọi kết nối mạng, GitHub thấy địa chỉ IP.
+- **Mã xác thực:** ảnh chụp và báo cáo mang theo chữ ký số, giờ, tọa độ, địa chỉ (trừ phần bạn đã ẩn) và chứng thư khóa của máy. Các tệp ký trên cùng một máy có chung chứng thư, nên người có nhiều tệp có thể nhận ra chúng cùng một máy. Android có thể kết nối Google để cấp chứng thư khóa.
 - **Chia sẻ, in:** chỉ gửi tệp khi bạn tự bấm và tự chọn nơi nhận.
 
 Liên hệ: Đặng Ngọc Sơn, sondn3105@gmail.com

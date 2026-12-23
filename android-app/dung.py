@@ -13,6 +13,7 @@ def thay(f, a, b):
     assert a in s, f"{f.name}: không thấy {a!r}"
     f.write_text(s.replace(a, b, 1), encoding="utf-8")
 
+assert (G / "web/xacthuc.js").read_bytes() == (G / "docs/xacthuc.js").read_bytes(), "docs/xacthuc.js phải giống web/xacthuc.js"
 shutil.rmtree(W, ignore_errors=True); shutil.copytree(G / "web", W)
 i = W / "index.html"
 thay(i, '<script src="app.js"></script>', '<script src="apk-info.js"></script><script src="app.js"></script>')

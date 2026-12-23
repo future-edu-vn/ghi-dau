@@ -12,7 +12,7 @@ window.NAT=on?{
   print:async(b,name)=>call("print",{id:await send(b),name}),
   geocode:async(lat,lon,lang)=>(await call("geocode",{lat,lon,lang})).text||""
   ,shareN:async ps=>{const ds=[];for(const p of ps)ds.push({id:await send(p.blob),name:p.name});return call("shareN",{ds:JSON.stringify(ds)})},
-  gio:()=>call("gio"),batVT:hoi=>call("batVT",{hoi:!!hoi}),
+  ky:du=>call("ky",{du}),gio:()=>call("gio"),batVT:hoi=>call("batVT",{hoi:!!hoi}),
   loi:()=>call("loi")
 }:null;
 

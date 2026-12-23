@@ -65,12 +65,19 @@ import org.json.JSONObject;
 public class GhiDauPlugin extends Plugin implements LocationListener {
 
     private final ExecutorService io = Executors.newSingleThreadExecutor();
+    private final ExecutorService khoa = Executors.newSingleThreadExecutor();
     private OrientationEventListener huong;
     private int gocCu = -1;
 
     @Override
     public void load() {
         layGio();
+        // Tạo khóa ký sẵn ở lần mở đầu tiên, để tấm ảnh đầu không phải chờ
+        khoa.execute(() -> {
+            try {
+                Khoa.chuanBi();
+            } catch (Exception ignored) {}
+        });
         File[] cu = thuMuc().listFiles();
         if (cu != null) for (File f : cu) xoa(f);
 
@@ -119,6 +126,7 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
     protected void handleOnDestroy() {
         thoiVT();
         io.shutdown();
+        khoa.shutdown();
     }
 
     private File thuMuc() {
@@ -341,6 +349,19 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
                 }
             } catch (Exception ignored) {}
             call.resolve(j);
+        });
+    }
+
+    /** Ký nội dung mã xác thực. Xem Khoa.java. */
+    @PluginMethod
+    public void ky(PluginCall call) {
+        String du = call.getString("du", "");
+        khoa.execute(() -> {
+            try {
+                call.resolve(Khoa.ky(du));
+            } catch (Exception e) {
+                call.reject("Không ký được", e);
+            }
         });
     }
 

@@ -118,6 +118,15 @@ buoc("hỏi lưu, bỏ ảnh, nhớ lựa chọn", lambda: js("""X();const N=()=
 E('shot').click();await C(()=>E('dAsk').open,'hỏi');if(E('frz').hidden)throw new Error('Ảnh không đứng yên');E('askN').click();await C(()=>N()===n&&!E('dAsk').open,'bỏ ảnh');await D(500);
 E('shot').click();await C(()=>E('dAsk').open,'hỏi 2');E('askR').checked=true;E('askA').click();await D(900);if(N()!==n+1||GD.st.after!=='app')throw new Error('Không nhớ');
 E('set').click();document.querySelectorAll('#after button')[0].click();E('dSet').close();return 'đạt'"""))
+def ma_xac_thuc():
+    """Khóa thật trong AndroidKeyStore. Máy ảo không có chip bảo mật nên phải ra 'chưa bị sửa, có lưu ý'."""
+    v = js("""X();E('album').click();document.querySelector('#grid button').click();await C(()=>E('pv').naturalWidth>500,'ảnh');await D(500);const f=await(await fetch(E('pv').src)).blob(),r=await XT.kiem(f);if(r.kq!=='vua'||!r.w.includes('phanmem')&&!r.w.includes('khacban'))throw new Error(JSON.stringify(r).slice(0,300));
+const u=new Uint8Array(await f.arrayBuffer());u[u.length-3000]^=1;if((await XT.kiem(new Blob([u]))).kq!=='sua')throw new Error('không nhận ra ảnh bị sửa');const t=performance.now(),k=await NAT.ky('thử');X();return `${r.d.ma}, lưu ý: ${r.w.join()}, ${k.cc.length} chứng thư, ký ${Math.round(performance.now()-t)} ms`""")
+    import tempfile; ten = [x for x in adb("shell", "ls", "-t", "/sdcard/Pictures/GhiDau").split() if x.endswith(".jpg")][0]; d = tempfile.mkdtemp(); adb("pull", f"/sdcard/Pictures/GhiDau/{ten}", d + "/a.jpg")
+    if b"GHIDAU1" not in pathlib.Path(d + "/a.jpg").read_bytes(): raise RuntimeError("tệp trong thư viện không có mã")
+    return v
+buoc("mã xác thực ảnh", ma_xac_thuc)
+
 def gio_gian():
     """Chỉnh đồng hồ máy nhanh 3 ngày và đổi múi giờ. Ảnh vẫn phải ghi giờ thật, múi giờ nơi chụp."""
     n = js("await C(async()=>(await NAT.gio()).tin>0,'giờ chuẩn',90000);return (await NAT.gio()).nguon")

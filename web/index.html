@@ -164,7 +164,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <dialog id="dView" class="full"><div class="head"><h2 id="vT"></h2><button data-x data-a="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="body">
 <img id="pv" alt=""><label class="f" id="vnW"><span data-t="note"></span><input id="vNote" maxlength="240"></label>
 <div class="row"><button class="go" id="vSave" data-t="save"></button><button class="alt" id="vShare" data-t="share"></button><button class="alt" id="vDel" data-t="del"></button></div>
-<p class="note" id="vH"></p></div></dialog>
+<p class="note" id="vK" data-t="kyN" hidden></p><p class="note" id="vH"></p></div></dialog>
 <dialog id="dRep" class="full"><div class="head"><h2 data-t="report"></h2><button data-x data-a="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="body">
 <label class="f"><span data-t="rTitle"></span><input id="rTitle" maxlength="120"></label>
 <label class="f"><span data-t="rBy"></span><input id="rBy" maxlength="120"></label>
@@ -181,7 +181,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <dialog id="dLoi"><div class="head"><h2 data-t="erT"></h2></div><div class="body"><p style="margin:0" data-t="erM"></p><p class="note" data-t="erN"></p><div class="row"><button class="alt" id="erK" data-t="erNo"></button><button class="go" id="erC" data-t="erYes"></button></div></div></dialog>
 <div id="toast" popover="manual" role="status"></div>
 
-<script src="vung.js"></script>
+<script src="vung.js"></script><script src="xacthuc.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -239,6 +239,7 @@ share:["Chia sẻ","Share","分享","공유","共有","แชร์","Bagikan","
 del:["Xóa","Delete","删除","삭제","削除","ลบ","Hapus","Eliminar"],
 del2:["Bấm lần nữa để xóa","Tap again to delete","再次点击以删除","한 번 더 누르면 삭제","もう一度押すと削除","แตะอีกครั้งเพื่อลบ","Ketuk lagi untuk menghapus","Pulse otra vez para eliminar"],
 hold:["Nếu không lưu được, nhấn giữ vào ảnh rồi chọn tải ảnh.","If saving fails, press and hold the photo and choose to download it.","如果无法保存，请长按照片并选择下载。","저장이 안 되면 사진을 길게 눌러 다운로드하세요.","保存できない場合は、写真を長押ししてダウンロードしてください。","หากบันทึกไม่ได้ ให้แตะค้างที่ภาพแล้วเลือกดาวน์โหลด","Jika gagal menyimpan, tekan lama foto lalu pilih unduh.","Si no se guarda, mantenga pulsada la foto y elija descargarla."],
+kyN:["Ảnh có mã xác thực. Zalo, Messenger nén ảnh sẽ làm mất mã, nên hãy gửi dạng tệp hoặc đưa vào báo cáo PDF.", "This photo has an authentication code. Messaging apps that compress photos remove it, so send it as a file or in a PDF report.", "照片带有验证码。会压缩图片的聊天应用会使其丢失，请以文件形式发送或放入 PDF 报告。", "인증 코드가 있는 사진입니다. 메신저가 압축하면 코드가 사라지므로 파일로 보내거나 PDF 보고서에 넣으세요.", "認証コード付きの写真です。圧縮されるとコードが失われるため、ファイルとして送るかPDFレポートに入れてください。", "ภาพมีรหัสยืนยัน แอปแชตที่บีบอัดภาพจะทำให้รหัสหาย ให้ส่งเป็นไฟล์หรือใส่ในรายงาน PDF", "Foto memiliki kode autentikasi. Aplikasi pesan yang mengompres foto akan menghapusnya, jadi kirim sebagai file atau dalam laporan PDF.", "La foto tiene un código de autenticación. Las apps que comprimen fotos lo eliminan; envíela como archivo o en un informe PDF."],
 spot:["Vị trí cụ thể", "Exact spot", "具体位置", "상세 위치", "詳細な場所", "จุดที่แน่นอน", "Titik lokasi", "Punto exacto"],
 spotI:["Vị trí cụ thể (tự nhập, ví dụ: tầng 3)", "Exact spot (typed by you, e.g. floor 3)", "具体位置（自行填写，如 3 楼）", "상세 위치(직접 입력, 예: 3층)", "詳細な場所（手入力、例: 3階）", "จุดที่แน่นอน (พิมพ์เอง เช่น ชั้น 3)", "Titik lokasi (isi sendiri, mis. lantai 3)", "Punto exacto (escrito por usted, p. ej. piso 3)"],
 khoa:["Ngày giờ, tọa độ và địa chỉ do ứng dụng tự ghi, không sửa được. Có thể ẩn địa chỉ hoặc tọa độ khi cần riêng tư.", "Date, time, coordinates and address are recorded by the app and can't be edited. You can hide the address or coordinates for privacy.", "日期、时间、坐标和地址由应用自动记录，不能修改。需要保护隐私时可隐藏地址或坐标。", "날짜, 시간, 좌표, 주소는 앱이 기록하며 수정할 수 없습니다. 개인정보를 위해 주소나 좌표를 숨길 수 있습니다.", "日時、座標、住所はアプリが記録し、編集できません。必要なら住所や座標を非表示にできます。", "วันที่ เวลา พิกัด และที่อยู่แอปบันทึกเอง แก้ไขไม่ได้ ซ่อนที่อยู่หรือพิกัดได้เพื่อความเป็นส่วนตัว", "Tanggal, jam, koordinat, dan alamat dicatat aplikasi dan tidak bisa diubah. Alamat atau koordinat bisa disembunyikan demi privasi.", "La app registra fecha, hora, coordenadas y dirección, y no se pueden editar. Puede ocultar la dirección o las coordenadas por privacidad."],
@@ -515,8 +516,12 @@ async function ganExif(blob,d){try{if(!d.t||d.imported)return blob;const h=new U
   const c=ifd([[0x0131,A("Ghi Dau")],[0x0132,A(lc)],[0x8769,L(0)],...(gp?[[0x8825,L(0)]]:[])]);w.setUint32(c[0x8769],end);ifd(ex);if(gp){w.setUint32(c[0x8825],end);ifd(gp)}
   const n=end+8;return new Blob([new Uint8Array([255,216,255,225,n>>8,n&255,69,120,105,102,0,0]),b.slice(0,end),blob.slice(2)],{type:"image/jpeg"})}catch(e){loi(e);return blob}}
 
+/* Mã xác thực: điện thoại ký lên hình ảnh, giờ và vị trí. Chỉ ảnh chụp bằng camera trong app mới có; ảnh nhập hoặc chụp bằng app khác thì không */
+const ban=()=>`1.0.${NAT?.info.build??0}`;
+async function kyAnh(blob,d,goc){if(!NAT?.ky||!d.t||d.imported||d.ngoai)return blob;try{d.ma||=XT.maMoi();const g=d.gps,an=d.st?.sGps===false,b=await XT.gan(blob,{loai:"anh",ma:d.ma+(goc?"-G":""),t:+d.t,z:d.z,xt:!!d.xt,g:g&&!an?[g.lat,g.lon,g.acc||0]:null,an:!!(g&&an),dc:d.st?.sPlace===false?"":d.dc||"",app:ban(),...(d.sua?{sua:d.sua}:{})},NAT.ky);if(b&&!goc)d.ky=true;return b||blob}catch(e){loi(e);return blob}}
+
 /* ---------- Kho ảnh trên máy ---------- */
-let mem=[];const rec=p=>({id:p.id,name:p.name,blob:p.blob,nt:p.nt,note:p.note,ts:p.ts,uri:p.uri,th:p.th,z:p.z,nk:p.nk,cho:p.cho});
+let mem=[];const rec=p=>({id:p.id,name:p.name,blob:p.blob,nt:p.nt,note:p.note,ts:p.ts,uri:p.uri,th:p.th,z:p.z,nk:p.nk,cho:p.cho,ky:p.ky});
 const DB=new Promise(ok=>{try{const q=indexedDB.open("ghidau",1);q.onupgradeneeded=()=>q.result.createObjectStore("p",{keyPath:"id"});q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch{ok(null)}});
 const tx=async(m,f)=>{const d=await DB;if(!d)throw 0;return new Promise((ok,no)=>{const t=d.transaction("p",m),q=f(t.objectStore("p"));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
 async function put(p){const i=mem.findIndex(x=>x.id===p.id);i<0?mem.unshift(p):mem[i]=p;grid();try{await tx("readwrite",s=>s.put(rec(p)))}catch{toast(tr("full"))}}
@@ -540,11 +545,11 @@ const nameOf=(t,z,dc)=>[clean(st.fnP)||"GhiDau",dau(t,z),st.fnJ&&clean(st.job),s
 let cur=null,base=null;
 async function render(src,sx,sy,sw,sh,mir,d,first=true,rot=0){await fontReady();const[mx,jq]=QL[st.ql],k=Math.min(1,(first?mx:1e5)/Math.max(sw,sh)),W=Math.round(sw*k),H=Math.round(sh*k),e=document.createElement("canvas");const o9=rot%180,FW=o9?H:W,FH=o9?W:H;e.width=FW;e.height=FH;const c=e.getContext("2d");
   c.save();if(rot){c.translate(FW/2,FH/2);c.rotate(rot*Math.PI/180);c.translate(-W/2,-H/2)}if(mir){c.translate(W,0);c.scale(-1,1)}if(first)c.filter=FLT[st.filt];c.imageSmoothingQuality="high";c.drawImage(src,sx,sy,sw,sh,0,0,W,H);c.restore();const raw=document.createElement("canvas");raw.width=FW;raw.height=FH;raw.getContext("2d").drawImage(e,0,0);stamp(c,FW,FH,d);
-  let blob=await new Promise(r=>e.toBlob(r,"image/jpeg",jq));if(!blob)throw 0;blob=await ganExif(blob,d);return{raw,blob,th:await nho(e)}}
+  let blob=await new Promise(r=>e.toBlob(r,"image/jpeg",jq));if(!blob)throw 0;blob=await kyAnh(await ganExif(blob,d),d);return{raw,blob,th:await nho(e)}}
 let seq=0;
-async function commit(res,d,open=true){const id=Math.max(+now()*100+(seq++%100),(mem[0]?.id||0)+2),p={id,z:d.z,nk:!!d.imported,cho:NAT&&st.after==="gal"?1:0,name:nameOf(d.t||now(),d.z||(d.t?"":mui()),d.dc)+(d.t&&!d.imported?"":"_"+String(id).slice(-5))+".jpg",blob:res.blob,th:res.th,nt:!d.t,note:d.note,ts:d.t?+d.t:0};
+async function commit(res,d,open=true){const id=Math.max(+now()*100+(seq++%100),(mem[0]?.id||0)+2),p={id,z:d.z,nk:!!d.imported,ky:d.ky?d.ma:"",cho:NAT&&st.after==="gal"?1:0,name:nameOf(d.t||now(),d.z||(d.t?"":mui()),d.dc)+(d.t&&!d.imported?"":"_"+String(id).slice(-5))+".jpg",blob:res.blob,th:res.th,nt:!d.t,note:d.note,ts:d.t?+d.t:0};
   if(st.place&&!st.places.includes(st.place)){st.places=[st.place,...st.places].slice(0,20);keep();places()}
-  if(st.oOrig){const b=await new Promise(r=>res.raw.toBlob(r,"image/jpeg",QL[st.ql][1])).then(b=>b&&ganExif(b,d));if(b)await put({id:id-1,z:p.z,nk:p.nk,cho:p.cho,name:p.name.replace(/\.jpg$/,"_goc.jpg"),blob:b,nt:p.nt,note:p.note,ts:p.ts})}
+  if(st.oOrig){const b=await new Promise(r=>res.raw.toBlob(r,"image/jpeg",QL[st.ql][1])).then(b=>b&&ganExif(b,d)).then(b=>b&&kyAnh(b,d,true));if(b)await put({id:id-1,z:p.z,nk:p.nk,cho:p.cho,ky:p.ky,name:p.name.replace(/\.jpg$/,"_goc.jpg"),blob:b,nt:p.nt,note:p.note,ts:p.ts})}
   await put(p);last1={id:p.id,b:{raw:res.raw,d}};const both=()=>{autoSave(p);const g=mem.find(x=>x.id===p.id-1);g&&autoSave(g)};
   if(open!=="shot"){if(open)show(p,last1.b);if(st.after==="gal")both();return}
   const c=st.after==="ask"?await askSave(p):st.after;if(c==="bo"){for(const id of[p.id,p.id-1])await drop(id);last1=null;return}if(c==="gal")both();fly(p)}
@@ -567,15 +572,15 @@ async function shoot(){
   await Promise.race([dongGio(),new Promise(r=>setTimeout(r,400))]);const d={...luc(),st:{...st,logo:""},logo},b=$("box"),R=b.clientWidth/b.clientHeight,vw=V.videoWidth,vh=V.videoHeight;let w=vw,h=w/R;if(h>vh){h=vh;w=h*R}w/=zoom;h/=zoom;
   await commit(await render(V,(vw-w)/2,(vh-h)/2,w,h,facing==="user"&&st.oMir,d,true,tiltNow()),d,"shot")}
 async function files(list,shot){const fs=[...list];for(const f of fs){let im;try{im=await createImageBitmap(f);const x=await exif(f),old=x.t&&Date.now()-x.t>6e5,imported=!shot||!!old,l=luc();
-    const d={...(imported?{t:x.t||null,gps:x.gps||null,note:st.note}:l),imported,st:{...st,logo:""},logo};let w=im.width,h=im.height;if(!imported){const[a,b]=st.ratio.split(":").map(Number),q=w>h?Math.max(a,b)/Math.min(a,b):Math.min(a,b)/Math.max(a,b);if(w/h>q*1.01)w=h*q;else if(w/h<q/1.01)h=w/q}
+    const d={...(imported?{t:x.t||null,gps:x.gps||null,note:st.note}:l),imported,ngoai:true,st:{...st,logo:""},logo};let w=im.width,h=im.height;if(!imported){const[a,b]=st.ratio.split(":").map(Number),q=w>h?Math.max(a,b)/Math.min(a,b):Math.min(a,b)/Math.max(a,b);if(w/h>q*1.01)w=h*q;else if(w/h<q/1.01)h=w/q}
     await commit(await render(im,(im.width-w)/2,(im.height-h)/2,w,h,false,d),d,imported?fs.length===1:"shot")}catch(e){loi(e);toast(tr("fail"))}finally{im?.close()}}}
 
 /* ---------- Xem ảnh ---------- */
 /* Hiện ảnh nhỏ ngay, giải mã xong ảnh gốc thì thay vào đúng kích thước đó */
 function pvSet(p){const e=$("pv"),fit=()=>{const w=e.naturalWidth,h=e.naturalHeight;if(w){const k=Math.min((e.parentNode.clientWidth-36||innerWidth-36)/w,innerHeight*.62/h);e.style.width=w*k+"px"}};e.style.width="";e.onload=fit;if(!p.th){e.src=url(p);return}e.src=urlT(p);const i=new Image;i.src=url(p);i.decode().catch(()=>{}).then(()=>{if(cur===p&&$("dView").open)e.src=url(p)})}
-function show(p,b=null){cur=p;base=b;pvSet(p);$("vT").textContent=p.nt?tr("noTime"):p.ts?`${day(new Date(p.ts),p.z)} ${clock(new Date(p.ts),p.z)}`:p.name.slice(7,22).replace(/(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d).*/,"$3/$2/$1 $4:$5");$("vH").textContent=NAT?tr("delN"):tr("hold");$("vnW").hidden=!b;$("vNote").value=b?b.d.note:"";arm(false);if(!$("dView").open)$("dView").showModal()}
+function show(p,b=null){cur=p;base=b;pvSet(p);$("vT").textContent=p.nt?tr("noTime"):p.ts?`${day(new Date(p.ts),p.z)} ${clock(new Date(p.ts),p.z)}`:p.name.slice(7,22).replace(/(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d).*/,"$3/$2/$1 $4:$5");$("vK").hidden=!p.ky;$("vH").textContent=NAT?tr("delN"):tr("hold");$("vnW").hidden=!b;$("vNote").value=b?b.d.note:"";arm(false);if(!$("dView").open)$("dView").showModal()}
 let armed=false;function arm(v){armed=v;$("vDel").textContent=tr(v?"del2":"del")}
-$("vNote").onchange=async()=>{if(!base)return;const b=base,p=cur;b.d.note=$("vNote").value.trim();const r=await render(b.raw,0,0,b.raw.width,b.raw.height,false,b.d,false);const n={...p,blob:r.blob,th:r.th,url:null,urlT:null,note:b.d.note};if(cur===p){cur=n;$("pv").src=url(n)}await put(n);if(n.uri||st.after==="gal")autoSave(n)};
+$("vNote").onchange=async()=>{if(!base)return;const b=base,p=cur;b.d.note=$("vNote").value.trim();b.d.sua=+now();const r=await render(b.raw,0,0,b.raw.width,b.raw.height,false,b.d,false);const n={...p,blob:r.blob,th:r.th,url:null,urlT:null,note:b.d.note};if(cur===p){cur=n;$("pv").src=url(n)}await put(n);if(n.uri||st.after==="gal")autoSave(n)};
 $("vDel").onclick=async()=>{if(!armed)return arm(true);const p=cur;mem=mem.filter(x=>x.id!==p.id);grid();$("dView").close();try{await tx("readwrite",s=>s.delete(p.id))}catch{}};
 let dl=null;const dlReady=Promise.resolve(window.claude?.use?.("downloads")).then(d=>dl=d).catch(()=>{});
 async function saveFile(blob,name){try{if(NAT){await NAT.save(blob,name,st.folder);return toast(tr("saved"))}if(window.claude?.use){if(!dl)await Promise.race([dlReady,new Promise(r=>setTimeout(r,4000))]);if(!dl)throw 0;await dl.save({filename:name,data:blob})}else{const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}toast(tr("saved"))}catch(e){loi(e);toast(tr("fail"))}}
@@ -614,14 +619,14 @@ async function pdfPages(ps,step){const W=1654,H=2339,M=110,per=st.rPer,cols=per>
     y=H}
   await end();
   return{W,H,jpgs:out}}
-async function pdfFile({W,H,jpgs}){const parts=[],off=[];let n=0;const enc=new TextEncoder,w=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);n+=b.length},obj=(i,s)=>{off[i]=n;w(`${i} 0 obj\n${s}\nendobj\n`)};
+async function pdfFile({W,H,jpgs},o=false){const parts=[],off=[];let n=0;const enc=new TextEncoder,w=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);n+=b.length},obj=(i,s)=>{off[i]=n;w(`${i} 0 obj\n${s}\nendobj\n`)};
   w("%PDF-1.4\n");w(new Uint8Array([37,226,227,207,211,10]));const N=jpgs.length;
   obj(1,"<</Type/Catalog/Pages 2 0 R>>");obj(2,`<</Type/Pages/Count ${N}/Kids[${jpgs.map((_,i)=>`${3+i*3} 0 R`).join(" ")}]>>`);
   for(let i=0;i<N;i++){const a=3+i*3,d=new Uint8Array(await jpgs[i].arrayBuffer()),cs="q 595.28 0 0 841.89 0 0 cm /I Do Q";
     obj(a,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${a+1} 0 R>>>>/Contents ${a+2} 0 R>>`);
     off[a+1]=n;w(`${a+1} 0 obj\n<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${d.length}>>\nstream\n`);w(d);w("\nendstream\nendobj\n");
     obj(a+2,`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`)}
-  const x=n,k=3+N*3;w(`xref\n0 ${k}\n0000000000 65535 f \n`);for(let i=1;i<k;i++)w(String(off[i]).padStart(10,"0")+" 00000 n \n");w(`trailer\n<</Size ${k}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+  if(o)obj(3+N*3,XT.oPdf());const x=n,k=3+N*3+(o?1:0);w(`xref\n0 ${k}\n0000000000 65535 f \n`);for(let i=1;i<k;i++)w(String(off[i]).padStart(10,"0")+" 00000 n \n");w(`trailer\n<</Size ${k}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
   return new Blob(parts,{type:"application/pdf"})}
 $("aSel").onclick=()=>{aS=aS?null:[];aX=false;aUI()};$("dAlbum").addEventListener("close",()=>{aS=null;aX=false;aUI()});
 $("aSh").onclick=async()=>{const ps=aS.map(i=>mem.find(p=>p.id===i)).filter(Boolean);try{if(NAT)await NAT.shareN(ps);else await navigator.share({files:ps.map(p=>new File([p.blob],p.name,{type:p.blob.type}))})}catch(e){if(e?.name!=="AbortError")loi(e),toast(tr("fail"))}};
@@ -629,7 +634,8 @@ $("aDel").onclick=async()=>{if(!aX){aX=true;return aUI()}const x=new Set(aS);aS=
 $("rep").onclick=()=>{if(!mem.length)return toast(tr("empty"));repUI();$("dRep").showModal()};
 $("rAll").onclick=()=>{sel=sel.length?[]:[...mem].reverse().map(p=>p.id);repUI()};
 $("rGo").onclick=async()=>{if(making||!sel.length)return;making=true;const g=$("rGo");try{const by=new Map(mem.map(p=>[p.id,p])),r=await pdfPages(sel.map(i=>by.get(i)),i=>g.textContent=`${tr("rBusy")} ${i}/${sel.length}`);
-    pdf={blob:await pdfFile(r),name:`GhiDau_BaoCao_${dau(now(),mui()).slice(0,13)}.pdf`};
+    let pb=await pdfFile(r,!!NAT?.ky);if(NAT?.ky)try{const ps=sel.map(i=>by.get(i));pb=await XT.ganPdf(pb,{loai:"bc",ma:XT.maMoi(),t:+now(),z:mui(),xt:!!gm,n:ps.length,nk:ps.filter(p=>p.ky).length,app:ban()},NAT.ky)||pb}catch(e){loi(e)}
+    pdf={blob:pb,name:`GhiDau_BaoCao_${dau(now(),mui()).slice(0,13)}.pdf`};
     document.querySelectorAll("#pages img").forEach(i=>URL.revokeObjectURL(i.src));$("pages").replaceChildren(...r.jpgs.map((b,i)=>{const m=new Image;m.src=URL.createObjectURL(b);m.alt=`${tr("rPage")} ${i+1}`;return m}));
     $("pdfT").textContent=`${tr("rPage")}: ${r.jpgs.length}, ${(pdf.blob.size/1048576).toFixed(1)} MB`;$("dPdf").showModal()}catch(e){loi(e);toast(tr("fail"))}making=false;g.textContent=tr("rGo")};
 $("pSave").onclick=()=>saveFile(pdf.blob,pdf.name);$("pShare").onclick=()=>shareFile(pdf.blob,pdf.name);$("pPrint").onclick=()=>NAT.print(pdf.blob,pdf.name).catch(e=>{loi(e);toast(tr("fail"))});

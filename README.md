@@ -35,6 +35,10 @@ Android 7 trở lên · 8 ngôn ngữ: Việt, Anh, Trung, Hàn, Nhật, Thái, 
 - Đổi font, cỡ chữ, màu, vị trí dấu. Dấu tự xoay theo hướng cầm máy.
 - Chụp liên tiếp: ảnh bay về Album, máy sẵn sàng cho tấm sau.
 
+**Mã xác thực**
+- Mỗi ảnh chụp và mỗi báo cáo có chữ ký số tạo bằng khóa trong chip bảo mật của điện thoại.
+- Người nhận kiểm tra tệp có bị sửa không bằng **Quét & PDF** > **Kiểm tra ảnh, báo cáo**. Không cần tài khoản, không tải tệp lên mạng.
+
 **Báo cáo**
 - Chọn nhiều ảnh, thêm chú thích, xuất một tệp PDF khổ A4.
 
@@ -72,7 +76,9 @@ Bấm dấu **?** ở góc trên để xem hướng dẫn này trong ứng dụn
 - **Ngày giờ, tọa độ và địa chỉ do ứng dụng tự ghi, không sửa được.** Giờ lấy từ máy chủ giờ hoặc vệ tinh, múi giờ theo nơi chụp. Chỉnh đồng hồ điện thoại không làm đổi giờ trên ảnh.
 - Chưa đối chiếu được giờ, chưa có vị trí hoặc gặp vị trí giả lập thì ảnh ghi rõ điều đó.
 - Máy đã can thiệp hệ thống vẫn có thể qua mặt ứng dụng, và ảnh có thể bị sửa bằng phần mềm khác. Dấu trên ảnh giúp ghi chép, không thay chứng cứ pháp lý.
-- Chữ ký trong ứng dụng là hình ảnh, không phải chữ ký số.
+- Mã xác thực cho biết tệp chưa bị sửa từ lúc lưu. Mã không chứng minh cảnh trong ảnh là thật, ví dụ khi chụp lại một màn hình.
+- Zalo, Messenger nén ảnh sẽ làm mất mã. Hãy gửi dạng tệp hoặc đưa ảnh vào báo cáo PDF.
+- Chữ ký tay đặt lên PDF là hình ảnh, không phải chữ ký số theo quy định.
 - Ảnh chỉ giữ trong Album sẽ mất khi gỡ ứng dụng.
 - Ảnh và tài liệu được xử lý trên máy. Xem [Chính sách quyền riêng tư](CHINH-SACH-RIENG-TU.md).
 
