@@ -49,7 +49,7 @@ def ket_thuc(ma):
     print("KẾT QUẢ:", "HỎNG " + ", ".join(loi) if loi else "ĐẠT HẾT"); sys.stdout.flush()
     # Phát lại để cuối cùng và chỉ ghi nhận: phát video có thể làm sập chính máy ảo, không liên quan tới app
     if not loi and not ma:
-        try: js("window.E=i=>document.getElementById(i);window.D=t=>new Promise(r=>setTimeout(r,t));window.C=async(f,n,t=60000)=>{const e=Date.now()+t;while(Date.now()<e){if(await f())return true;await D(250)}throw new Error('Hết giờ: '+n)};return 1"); print("PHÁT LẠI  được |", phat(), flush=True)
+        try: js("window.E=i=>document.getElementById(i);window.D=t=>new Promise(r=>setTimeout(r,t));window.C=async(f,n,t=60000)=>{const e=Date.now()+t;while(Date.now()<e){if(await f())return true;await D(250)}throw new Error('Hết giờ: '+n)};window.X=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close());return 1"); print("PHÁT LẠI  được |", phat(), flush=True)
         except Exception as e: print("PHÁT LẠI  không |", str(e)[:200], "| máy ảo còn sống:", "device" in adb("get-state", t=20), flush=True)
     os._exit(1 if loi or ma else 0)
 
