@@ -141,7 +141,7 @@ def mp4(tep):
 def quay(tieng):
     """Quay thật bằng bộ nén của máy, kéo tệp từ thư viện về đọc cấu trúc."""
     import tempfile
-    js("X();GD.st.oMic=" + ("true" if tieng else "false") + ";if(!E('app').classList.contains('vid')){E('mV').click();await D(4000)}window.__n=document.querySelectorAll('#grid button').length;E('shot').click();await C(()=>E('app').classList.contains('quay'),'bắt đầu quay: '+E('toast').textContent,30000);return 1")
+    js("X();GD.st.oMic=" + ("true" if tieng else "false") + ";if(!E('app').classList.contains('vid')){E('mV').click();await D(4000)}window.__n=document.querySelectorAll('#grid button').length;const tt=()=>JSON.stringify({cam:!!GD.x.stream,rong:GD.x.V.videoWidth,che:E('app').className,bao:E('toast').textContent});const t0=tt();E('shot').click();try{await C(()=>E('app').classList.contains('quay'),'',30000)}catch{throw new Error('Không bắt đầu quay. Trước: '+t0+' Sau: '+tt())};return 1")
     print("     đang quay", "có tiếng" if tieng else "không tiếng", flush=True); time.sleep(8)
     js("E('shot').click();await C(()=>document.querySelectorAll('#grid button').length===__n+1,'lưu video: '+E('toast').textContent,60000);await D(1000);return 1")
     ten = [x for x in adb("shell", "ls", "-t", "/sdcard/Movies/GhiDau").split() if x.endswith(".mp4")][0]; d = tempfile.mkdtemp(); adb("pull", f"/sdcard/Movies/GhiDau/{ten}", d + "/a.mp4"); r = mp4(d + "/a.mp4"); (A / f"video-{int(tieng)}.mp4").write_bytes(pathlib.Path(d + "/a.mp4").read_bytes())
