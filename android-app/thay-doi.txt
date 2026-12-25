@@ -1,11 +1,5 @@
-- Quay video có dấu: giờ chạy từng giây, vị trí cập nhật khi di chuyển, lưu MP4 vào thư viện.
-- Sửa lỗi quét tài liệu làm ảnh cháy sáng, nổi hạt khi trong khung không có giấy.
-- Sửa lỗi app có thể văng khi đóng màn hình quét ngay sau khi chụp.
-- Quét không còn cắt nhầm trang có bảng kẻ.
-- Mã xác thực cho ảnh và báo cáo PDF: kiểm tra được tệp có bị sửa sau khi lưu không, trong Quét & PDF.
-- Ngày giờ, tọa độ, địa chỉ do app tự ghi, không sửa được. Chỉnh đồng hồ điện thoại không làm đổi giờ trên ảnh.
-- Múi giờ theo nơi chụp, đúng cả ở vùng biên. Ảnh ghi kèm GMT.
-- Nhận ra vị trí giả lập. Chưa có giờ chuẩn hoặc vị trí thì ảnh ghi rõ.
-- Đổi Vào ca / Ra ca, Trước / Sau ngay trên khung ngắm.
-- Chọn nhiều ảnh trong Album để chia sẻ hoặc xóa một lượt.
-- Quét tài liệu bằng camera sau, một trang hoặc hàng loạt. Xoay và xuất PDF nhanh hơn.
+- Trang chủ mới: mở app là thấy mọi chức năng để chọn, chia theo nhóm, có ô tìm kiếm (gõ không dấu cũng được).
+- Camera chỉ bật khi chọn chụp hoặc quét. Muốn vào thẳng camera như trước: Cài đặt > Mở thẳng camera khi vào ứng dụng.
+- Chọn mẫu Công việc, Chấm công, Trước / Sau, Một dòng ngay từ trang chủ. Xem nhanh ảnh gần đây.
+- Màn hình chụp gọn hơn, có nút Trang chủ.
+- Sửa lỗi chữ trôi đè lên thanh trạng thái khi cuộn, và nhãn nút dính vào nhau.

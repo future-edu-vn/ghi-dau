@@ -99,6 +99,8 @@ def co(mau, n=1):
     raise RuntimeError("Không thấy tệp trong máy:\n" + tep())
 
 buoc("cầu nối Android", lambda: js("if(!window.NAT)throw new Error('Không có NAT');return NAT.info.build"))
+buoc("trang chủ khi mở app", lambda: js("if(E('home').hidden||GD.x.stream||!E('hD').textContent.trim())throw new Error('Không ở trang chủ hoặc camera đang bật');return document.querySelectorAll('.hg button').length+' chức năng'"))
+js("E('hShot').click();return 1")
 buoc("camera tự mở", lambda: js("await C(()=>E('video').videoWidth>0&&!E('video').hidden,'camera');return E('video').videoWidth+'x'+E('video').videoHeight"))
 buoc("màu nền, chữ đọc được", lambda: js("""const bad=[];for(const d of document.querySelectorAll('dialog')){d.showModal();const c=getComputedStyle(d),m=c.backgroundColor.match(/[\\d.]+/g).map(Number),t=c.color.match(/[\\d.]+/g).map(Number),l=x=>.3*x[0]+.59*x[1]+.11*x[2];if(m[3]===0||Math.abs(l(m)-l(t))<120)bad.push(d.id+' '+c.backgroundColor+' '+c.color);d.close()}if(bad.length)throw new Error(bad.join('; '));for(const i of ['toast','cover'])if(E(i).offsetHeight)throw new Error(i+' hiện sẵn');return navigator.userAgent.match(/Chrome\\/\\d+/)[0]"""))
 buoc("vị trí", lambda: js("await C(()=>E('gps').classList.contains('on'),'gps',40000);await D(4000);const l=GD.luc();if(l.z!=='Asia/Ho_Chi_Minh')throw new Error('múi giờ '+l.z);return (l.dc||'(máy ảo không trả địa chỉ)')+' | '+l.z"))
@@ -211,6 +213,14 @@ E('cM').children[1].click();for(let i=0;i<3;i++){await C(()=>!E('cS').disabled,'
 document.querySelector('#pgs button').click();await D(2500);const w=E('pp').width,t=performance.now();E('pRot').click();await C(()=>E('pp').width!==w,'xoay',5000);const x=Math.round(performance.now()-t);await D(800);E('dPage').close();E('dExp').click();E('eName').value='QuetLoat';const u=performance.now();E('ePdf').click();await C(()=>R()&&performance.now()-u>300,'lưu',30000);await D(2500);return 'camera '+(m||'?')+', 3 trang, xoay '+x+' ms'""")
     co(r"QuetLoat\.pdf"); return r
 buoc("quét hàng loạt, camera sau, xoay", quet); anh("6a-quet"); js("X();return 1"); time.sleep(3)
+def ra_vao():
+    """Vào ra màn hình chụp nhiều lần: về trang chủ thì camera phải tắt, nút Quay lại không thoát app."""
+    r = js("X();for(let i=0;i<8;i++){E('veNha').click();await D(i*60);E('hShot').click();await D(i*120)}await C(()=>GD.x.stream&&!E('video').hidden,'camera mở lại',30000);E('veNha').click();await D(2500);if(GD.x.stream||E('home').hidden)throw new Error('camera còn bật');E('hShot').click();await C(()=>GD.x.stream,'camera',30000);await D(1500);return '8 lần'")
+    a = adb("shell", "pidof", P); adb("shell", "input", "keyevent", "4"); time.sleep(3)
+    js("if(E('home').hidden||GD.x.stream)throw new Error('Quay lại không về trang chủ');return 1"); anh("6b-trangchu"); js("E('hShot').click();await C(()=>GD.x.stream,'camera',30000);await D(1500);return 1")
+    if adb("shell", "pidof", P) != a: raise RuntimeError("app khởi động lại")
+    return r + ", nút Quay lại về trang chủ"
+buoc("vào ra trang chủ", ra_vao)
 def dong_nhanh():
     """Chụp ảnh tĩnh rồi đóng camera ngay, lặp nhiều lần: từng làm văng app vì WebView còn dựng lại khung ngắm."""
     return js("X();let n=0,tinh=0;const goc=ImageCapture.prototype.takePhoto;ImageCapture.prototype.takePhoto=function(...a){tinh++;return goc.apply(this,a)};" + SAU + """for(let i=0;i<8;i++){E('toolsB').click();document.querySelector('.tl button').click();await C(()=>E('dCam').open&&!E('cS').disabled&&E('cV').videoWidth,'camera quét lần '+i,25000);await D(400);E('cM').children[1].click();E('cS').click();await C(()=>!E('cS').disabled,'chụp lần '+i,15000);await D(i*40);E('dCam').close();X();n++;await D(1500);X()}ImageCapture.prototype.takePhoto=goc;return n+' lần, '+tinh+' ảnh tĩnh'""")

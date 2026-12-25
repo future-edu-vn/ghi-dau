@@ -15,9 +15,9 @@ Android 7 trở lên · 8 ngôn ngữ: Việt, Anh, Trung, Hàn, Nhật, Thái, 
 
 </div>
 
-| Chụp có dấu | Mẫu công việc | Báo cáo PDF | Quét và PDF |
+| Trang chủ | Chụp có dấu | Mẫu công việc | Báo cáo PDF |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/chup.jpg" width="200" alt="Màn hình chụp, giờ và địa điểm in ở góc dưới"> | <img src="docs/congviec.jpg" width="200" alt="Mẫu dấu công việc có tên việc, địa điểm, người thực hiện"> | <img src="docs/baocao.jpg" width="200" alt="Báo cáo hình ảnh nhiều trang"> | <img src="docs/congcu.jpg" width="200" alt="Danh sách công cụ quét và xử lý PDF"> |
+| <img src="docs/trangchu.jpg" width="200" alt="Trang chủ với ô tìm kiếm, nút chụp ảnh, quay video và các nhóm chức năng"> | <img src="docs/chup.jpg" width="200" alt="Màn hình chụp, giờ và địa điểm in ở góc dưới"> | <img src="docs/congviec.jpg" width="200" alt="Mẫu dấu công việc có tên việc, địa điểm, người thực hiện"> | <img src="docs/baocao.jpg" width="200" alt="Báo cáo hình ảnh nhiều trang"> |
 
 *Giao diện thật của ứng dụng. Cảnh phố và tên người là minh họa.*
 
@@ -29,6 +29,10 @@ Android 7 trở lên · 8 ngôn ngữ: Việt, Anh, Trung, Hàn, Nhật, Thái, 
 
 ## Làm được gì
 
+**Mọi việc trên một trang chủ**
+- Mở ứng dụng là thấy toàn bộ chức năng, chia theo nhóm, có ô tìm kiếm (gõ không dấu cũng được).
+- Camera chỉ bật khi bạn chọn chụp hoặc quét. Ai chụp nhiều có thể đặt vào thẳng camera trong Cài đặt.
+
 **Ảnh có dấu**
 - 5 mẫu: Cơ bản, Công việc, Chấm công, Trước / Sau, Một dòng.
 - Tự ghi giờ chuẩn, tọa độ, địa chỉ. Thêm vị trí cụ thể (ví dụ: tầng 3), ghi chú, người thực hiện, logo.
@@ -37,7 +41,7 @@ Android 7 trở lên · 8 ngôn ngữ: Việt, Anh, Trung, Hàn, Nhật, Thái, 
 
 **Mã xác thực**
 - Mỗi ảnh, video và báo cáo có chữ ký số tạo bằng khóa trong chip bảo mật của điện thoại.
-- Người nhận kiểm tra tệp có bị sửa không bằng **Quét & PDF** > **Kiểm tra ảnh, video, báo cáo**. Không cần tài khoản, không tải tệp lên mạng.
+- Người nhận kiểm tra tệp có bị sửa không bằng mục **Kiểm chứng** ở trang chủ. Không cần tài khoản, không tải tệp lên mạng.
 
 **Video có dấu**
 - Giờ chạy theo từng giây, tọa độ và địa chỉ tự cập nhật khi di chuyển.
@@ -62,19 +66,21 @@ Chỉ tải từ trang này. Mỗi bản phát hành có mã SHA-256 để đố
 
 | Muốn | Làm |
 |---|---|
-| Chụp ảnh có dấu | Bấm nút đỏ. Ảnh tự vào Album, chụp tiếp được ngay. |
-| Quay video có dấu | Bấm biểu tượng máy quay cạnh hàng mẫu dấu, bấm nút đỏ để quay và dừng. |
-| Đổi mẫu dấu | Vuốt hàng nút dưới khung ngắm. |
+| Chụp ảnh có dấu | Bấm **Chụp ảnh** ở trang chủ, rồi bấm nút đỏ. Ảnh tự vào Album, chụp tiếp được ngay. |
+| Quay video có dấu | Bấm **Quay video** ở trang chủ, bấm nút đỏ để quay và dừng. |
+| Đổi mẫu dấu | Chọn mẫu ở trang chủ, hoặc vuốt hàng nút dưới khung ngắm. |
+| Đang chụp, muốn làm việc khác | Bấm **Trang chủ** ở góc dưới, hoặc nút Quay lại. |
+| Vào thẳng camera khi mở ứng dụng | **Cài đặt** > **Mở thẳng camera khi vào ứng dụng**. |
 | Sửa nội dung, font, màu, logo | Bấm **Sửa dấu**. |
 | Sửa ghi chú tấm vừa chụp | Mở **Album**, chạm vào ảnh đó. |
-| Đóng dấu ảnh có sẵn | **Album** > **Đóng dấu ảnh có sẵn**. |
+| Đóng dấu ảnh có sẵn | Bấm **Đóng dấu ảnh có sẵn** ở trang chủ. |
 | Chia sẻ hoặc xóa nhiều ảnh | **Album** > **Chọn nhiều**. |
-| Làm báo cáo nhiều ảnh | **Album** > **Báo cáo PDF**, chọn ảnh theo thứ tự. |
-| Quét giấy tờ, xử lý PDF | Bấm **Quét & PDF**. |
-| Quét nhiều trang một lượt | **Quét & PDF** > **Quét tài liệu**, chọn **Hàng loạt**, chụp lần lượt rồi bấm **Xong**. |
+| Làm báo cáo nhiều ảnh | Bấm **Báo cáo PDF** ở trang chủ, chọn ảnh theo thứ tự. |
+| Quét giấy tờ, xử lý PDF | Chọn ngay ở trang chủ. **Xem tất cả** có mô tả từng công cụ và tài liệu gần đây. |
+| Quét nhiều trang một lượt | Bấm **Quét tài liệu**, chọn **Hàng loạt**, chụp lần lượt rồi bấm **Xong**. |
 | Chọn nơi lưu ảnh | **Cài đặt** > **Sau khi chụp**: tự lưu, hỏi mỗi lần, hoặc chỉ giữ trong Album. |
 
-Bấm dấu **?** ở góc trên để xem hướng dẫn này trong ứng dụng.
+Bấm dấu **?** ở góc trên trang chủ để xem hướng dẫn này trong ứng dụng.
 
 ## Cần biết
 
