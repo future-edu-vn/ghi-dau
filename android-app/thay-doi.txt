@@ -1,5 +1,2 @@
-- Giao diện gọn và thống nhất hơn: trang chủ, Cài đặt chia thành từng nhóm rõ ràng.
-- Nút trong Album, xem ảnh, báo cáo có biểu tượng, xếp đều một hàng. Nút Xóa có màu riêng.
-- Bật, tắt tùy chọn bằng công tắc lớn. Vùng chạm rộng hơn, bấm có phản hồi.
-- Hiển thị tốt hơn khi điện thoại đặt cỡ chữ lớn.
-- Báo cáo PDF: nút Tạo PDF luôn ở cuối màn hình, chưa chọn ảnh thì được nhắc.
+- Có bản thử nghiệm cho iPhone, iPad (iOS 16.4 trở lên), cài bằng máy tính. Hướng dẫn có hình tại dangngocson.com/ung-dung/ghi-dau.
+- Android: chỉnh lại phần bên trong để dùng chung mã với bản iPhone, cách dùng không đổi.

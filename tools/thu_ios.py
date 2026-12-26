@@ -12,7 +12,7 @@ print("Máy ảo:", m["name"], "iOS", ban.replace("-", "."), flush=True)
 sc("boot", U); sc("bootstatus", U, "-b", t=600)
 sc("status_bar", U, "override", "--time", "09:41", "--batteryState", "charged", "--batteryLevel", "100")
 sc("install", U, sys.argv[1], kt=True)
-for q in ("photos", "photos-add", "location", "microphone"): print(q, sc("privacy", U, "grant", q, P).strip())
+for q in ("photos", "location", "microphone"): print(q, sc("privacy", U, "grant", q, P).strip())
 sc("location", U, "set", "21.533889,107.984722"); sc("spawn", U, "defaults", "write", "-g", "AppleLanguages", "-array", "vi")
 nk = open(R / "nhat-ky.txt", "w"); subprocess.Popen(["xcrun", "simctl", "launch", "--console-pty", U, P, "-AppleLanguages", "(vi)", "-AppleLocale", "vi_VN"], stdout=nk, stderr=nk, stdin=subprocess.DEVNULL)
 kho = pathlib.Path(sc("get_app_container", U, P, "data", kt=True).strip()); f = kho / "Library/Caches/ghidau/thu"; da = 0; t0 = time.time(); anh = []
