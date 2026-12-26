@@ -48,5 +48,6 @@ if anh:
     for i in ims: c.paste(i, (w, 0)); w += i.width + 10
     b = io.BytesIO(); c.save(b, "JPEG", quality=62); s = base64.b64encode(b.getvalue()).decode()
     for i in range(0, len(s), 4000): print("ANHNHO " + s[i:i + 4000])
+sys.stdout.flush(); subprocess.run(["xcrun", "simctl", "shutdown", U], capture_output=True, timeout=120)  # để máy GitHub kết thúc gọn
 hong = [x for x in l if x.startswith(("HỎNG", "LỖI TRANG"))] + ([] if "XONG" in l else ["chưa xong"])
 print("KẾT QUẢ:", "ĐẠT HẾT" if not hong else f"HỎNG {len(hong)}"); sys.exit(1 if hong else 0)
