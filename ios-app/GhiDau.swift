@@ -430,8 +430,8 @@ enum Gio {
             c.receiveMessage { d, _, _, _ in
                 let t1 = dem()
                 defer { cho.signal() }
-                // Đúng câu trả lời cho câu hỏi vừa gửi, từ máy chủ đã đồng bộ
-                guard let r = d.map([UInt8].init), r.count >= 48, r[0] & 7 == 4, r[0] & 0xC0 != 0xC0, (1...15).contains(r[1]), Array(r[24..<32]) == so else { return }
+                // Đúng câu trả lời cho câu hỏi vừa gửi, từ máy chủ đã đồng bộ, và không đến quá muộn
+                guard t1 - t0 < 2000, let r = d.map([UInt8].init), r.count >= 48, r[0] & 7 == 4, r[0] & 0xC0 != 0xC0, (1...15).contains(r[1]), Array(r[24..<32]) == so else { return }
                 let doc = { (i: Int) in r[i..<i + 4].reduce(0.0) { $0 * 256 + Double($1) } }
                 var giay = doc(40)
                 if giay == 0 { return }
@@ -451,12 +451,13 @@ enum Gio {
         y.httpMethod = "HEAD"
         let cho = DispatchSemaphore(value: 0)
         var ok = false
+        let t0 = dem()
         URLSession.shared.dataTask(with: y) { _, r, _ in
             defer { cho.signal() }
             let f = DateFormatter()
             f.locale = Locale(identifier: "en_US_POSIX")
             f.dateFormat = "EEE, dd MMM yyyy HH:mm:ss zzz"
-            guard let s = (r as? HTTPURLResponse)?.value(forHTTPHeaderField: "Date"), let d = f.date(from: s) else { return }
+            guard dem() - t0 < 4000, let s = (r as? HTTPURLResponse)?.value(forHTTPHeaderField: "Date"), let d = f.date(from: s) else { return }
             ok = dat(d.timeIntervalSince1970 * 1000 + 500, dem())
         }.resume()
         _ = cho.wait(timeout: .now() + 6)

@@ -13,6 +13,11 @@ sc("boot", U); sc("bootstatus", U, "-b", t=600)
 sc("status_bar", U, "override", "--time", "09:41", "--batteryState", "charged", "--batteryLevel", "100")
 sc("install", U, sys.argv[1], kt=True)
 for q in ("photos", "location", "microphone"): print(q, sc("privacy", U, "grant", q, P).strip())
+# simctl ghi quyền Ảnh theo kiểu cũ nên iOS 26 vẫn hỏi lại; đổi sang kiểu "toàn quyền"
+tcc = pathlib.Path(os.path.expanduser(f"~/Library/Developer/CoreSimulator/Devices/{U}/data/Library/TCC/TCC.db"))
+sql = lambda q: subprocess.run(["sqlite3", str(tcc), q], capture_output=True, text=True)
+print("TCC", sql(f"select service,auth_value,auth_reason,auth_version from access where client='{P}'").stdout.split())
+print("TCC", sql(f"update access set auth_value=2, auth_version=2 where client='{P}' and service='kTCCServicePhotos'").stderr or "đã đổi")
 sc("location", U, "set", "21.533889,107.984722"); sc("spawn", U, "defaults", "write", "-g", "AppleLanguages", "-array", "vi")
 nk = open(R / "nhat-ky.txt", "w"); subprocess.Popen(["xcrun", "simctl", "launch", "--console-pty", U, P, "-AppleLanguages", "(vi)", "-AppleLocale", "vi_VN"], stdout=nk, stderr=nk, stdin=subprocess.DEVNULL)
 kho = pathlib.Path(sc("get_app_container", U, P, "data", kt=True).strip()); f = kho / "Library/Caches/ghidau/thu"; da = 0; t0 = time.time(); anh = []

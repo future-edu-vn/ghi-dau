@@ -106,6 +106,7 @@ final class Gio {
             DatagramPacket p = new DatagramPacket(new byte[48], 48);
             s.receive(p);
             long t1 = SystemClock.elapsedRealtime();
+            if (t1 - t0 > 2000) return false;
             ByteBuffer r = ByteBuffer.wrap(p.getData());
             int tang = r.get(1) & 255;
             // Đúng câu trả lời cho câu hỏi vừa gửi, từ máy chủ đã đồng bộ
@@ -129,7 +130,9 @@ final class Gio {
             h.setConnectTimeout(5000);
             h.setReadTimeout(5000);
             h.setUseCaches(false);
+            long t0 = SystemClock.elapsedRealtime();
             h.getResponseCode();
+            if (SystemClock.elapsedRealtime() - t0 > 4000) return false; // trả lời quá muộn thì giờ không còn đúng
             long u = h.getHeaderFieldDate("Date", 0);
             if (u < TOI_THIEU) return false;
             dat(c, u + 500, SystemClock.elapsedRealtime(), true);
