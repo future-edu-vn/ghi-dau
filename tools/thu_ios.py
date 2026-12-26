@@ -21,16 +21,26 @@ print("TCC", sql(f"update access set auth_value=2, auth_version=2 where client='
 sc("location", U, "set", "21.533889,107.984722"); sc("spawn", U, "defaults", "write", "-g", "AppleLanguages", "-array", "vi")
 nk = open(R / "nhat-ky.txt", "w"); subprocess.Popen(["xcrun", "simctl", "launch", "--console-pty", U, P, "-AppleLanguages", "(vi)", "-AppleLocale", "vi_VN"], stdout=nk, stderr=nk, stdin=subprocess.DEVNULL)
 kho = pathlib.Path(sc("get_app_container", U, P, "data", kt=True).strip()); f = kho / "Library/Caches/ghidau/thu"; da = 0; t0 = time.time(); anh = []
+def chup(ten):
+    """Ảnh chỉ để xem lại. Máy ảo treo lệnh chụp thì thôi không chụp nữa, bài thử vẫn chạy."""
+    global hetAnh
+    if hetAnh: return
+    o = R / (ten + ".png")
+    try:
+        sc("io", U, "screenshot", str(o), t=60)
+        if o.exists(): anh.append(o)
+    except subprocess.TimeoutExpired: hetAnh = True; print("Máy ảo không chụp được màn hình")
+hetAnh = False
 while time.time() - t0 < (1200 if f.exists() else 300):
     l = f.read_text(errors="replace").splitlines() if f.exists() else []
     for x in l[da:]:
         print(x, flush=True)
-        if x.startswith("ANH "): time.sleep(1); o = R / (x[4:] + ".png"); sc("io", U, "screenshot", str(o)); anh.append(o)
+        if x.startswith("ANH "): time.sleep(1); chup(x[4:])
     da = max(da, len(l))
     if "XONG" in l: break
     time.sleep(.4)
 else:
-    sc("io", U, "screenshot", str(R / "het-gio.png")); anh.append(R / "het-gio.png"); print("HỎNG không chạy hết kịch bản")
+    chup("het-gio"); print("HỎNG không chạy hết kịch bản")
     print("Trong kho tạm:", [str(x) for x in (kho / "Library/Caches").rglob("*")][:30])
     print("\n".join(y[:400] for y in (R / "nhat-ky.txt").read_text(errors="replace").splitlines()[:120]))
 # Đối chiếu giờ của app: đồng hồ máy thử lệch bao nhiêu so với máy chủ giờ, đo ngay sau khi app đo
