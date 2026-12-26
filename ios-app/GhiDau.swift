@@ -415,7 +415,7 @@ enum Gio {
         if can { hoiLuc = n }
         khoa.unlock()
         if !can { return }
-        mang.async { if ntp("time.apple.com") || ntp("time.cloudflare.com") || http() { xong() } }
+        mang.async { if ntp("time.apple.com") || ntp("time.cloudflare.com") || http("https://www.cloudflare.com/cdn-cgi/trace") || http("https://api.github.com/") { xong() } }
     }
 
     private static func ntp(_ may: String) -> Bool {
@@ -446,9 +446,10 @@ enum Gio {
         return ok
     }
 
-    /// Mạng chặn cổng giờ thì lấy giờ trong phần đầu trả lời của GitHub. Sai số khoảng một giây.
-    private static func http() -> Bool {
-        var y = URLRequest(url: URL(string: "https://api.github.com/")!, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: 5)
+    /// Mạng chặn cổng giờ thì lấy giờ trong phần đầu trả lời của trang web. Sai số khoảng một giây.
+    /// Thêm số ngẫu nhiên và bỏ câu trả lời có Age, vì trang được lưu đệm sẽ mang giờ cũ.
+    private static func http(_ trang: String) -> Bool {
+        var y = URLRequest(url: URL(string: trang + "?" + String(UInt32.random(in: 0...UInt32.max)))!, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: 5)
         y.httpMethod = "HEAD"
         let cho = DispatchSemaphore(value: 0)
         var ok = false
@@ -458,7 +459,7 @@ enum Gio {
             let f = DateFormatter()
             f.locale = Locale(identifier: "en_US_POSIX")
             f.dateFormat = "EEE, dd MMM yyyy HH:mm:ss zzz"
-            guard dem() - t0 < 4000, let s = (r as? HTTPURLResponse)?.value(forHTTPHeaderField: "Date"), let d = f.date(from: s) else { return }
+            guard dem() - t0 < 4000, let h = r as? HTTPURLResponse, (Int(h.value(forHTTPHeaderField: "Age") ?? "0") ?? 0) == 0, let s = h.value(forHTTPHeaderField: "Date"), let d = f.date(from: s) else { return }
             ok = dat(d.timeIntervalSince1970 * 1000 + 500, dem())
         }.resume()
         _ = cho.wait(timeout: .now() + 6)

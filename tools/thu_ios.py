@@ -34,11 +34,11 @@ else:
     print("Trong kho tạm:", [str(x) for x in (kho / "Library/Caches").rglob("*")][:30])
     print("\n".join(y[:400] for y in (R / "nhat-ky.txt").read_text(errors="replace").splitlines()[:120]))
 # Đối chiếu giờ của app: đồng hồ máy thử lệch bao nhiêu so với máy chủ giờ, đo ngay sau khi app đo
-import socket, struct
-for h in ("time.apple.com", "time.cloudflare.com"):
+import email.utils, random, urllib.request
+for h in ("https://www.cloudflare.com/cdn-cgi/trace", "https://api.github.com/", "https://registry.npmjs.org/"):
     try:
-        k = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); k.settimeout(5); a = time.time(); k.sendto(b"\x23" + bytes(47), (h, 123)); d = k.recv(48); b = time.time(); g, p1 = struct.unpack("!II", d[40:48])
-        print(f"Giờ {h} so với máy thử: {(g - 2208988800 + p1 / 2**32 - (a + b) / 2) * 1000:.0f} ms, đi về {(b - a) * 1000:.0f} ms")
+        a = time.time(); r = urllib.request.urlopen(urllib.request.Request(f"{h}?{random.random()}", method="HEAD", headers={"User-Agent": "GhiDau-thu"}), timeout=10); b = time.time()
+        print(f"Giờ {h} so với máy thử: {email.utils.parsedate_to_datetime(r.headers['Date']).timestamp() + .5 - (a + b) / 2:.1f} giây, đi về {b - a:.1f}, Age {r.headers.get('Age')}")
     except Exception as e: print("Giờ", h, e)
 nk.flush(); dg = [y[:200] for y in (R / "nhat-ky.txt").read_text(errors="replace").splitlines()]
 print("Lệnh gọi:", " ".join(y.split("GhiDau ")[1].split()[0] for y in dg if "To Native" in y and "GhiDau " in y and " gio " not in y)[-1500:])

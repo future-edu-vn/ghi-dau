@@ -15,6 +15,8 @@ const ve=()=>{const g=x.createLinearGradient(0,0,0,1440);g.addColorStop(0,"#8fc4
 ve();setInterval(ve,33);let ac;
 /* Máy ảo có camera giả của Apple nhưng toàn màu xám. Từ bài bộ lọc trở đi dùng cảnh vẽ; micro vẫn là micro giả của Apple */
 const g0=MediaDevices.prototype.getUserMedia,camVe=()=>{MediaDevices.prototype.getUserMedia=async function(o){return o.video?c.captureStream(30):g0.call(this,o)}};
+/* Theo dõi bộ nén trong lúc quay */
+{const V0=window.VideoEncoder;window.VideoEncoder=class extends V0{constructor(i){let k=0,cf="";super({error:e=>{ghi("NÉN lỗi "+cf+" "+e.message);i.error(e)},output:(c,m)=>{if(!k++)ghi("NÉN khung đầu "+cf+" "+c.type+" "+c.timestamp+" "+JSON.stringify(Object.keys(m?.decoderConfig||{})));i.output(c,m)}});this.dat=c=>cf=c.codec+" "+c.width+"x"+c.height}configure(c){this.dat(c);super.configure(c)}}}
 /* Đo riêng bộ nén H.264 */
 const nen=async(codec,w,h)=>{let k=0,loi="";const e=new VideoEncoder({output:()=>{k++},error:x=>{loi=x.message}});e.configure({codec,width:w,height:h,bitrate:4e6,framerate:30,latencyMode:"realtime",avc:{format:"avc"}});for(let i=0;i<8;i++){const v=new VideoFrame(c,{timestamp:i*33333});e.encode(v,{keyFrame:!i});v.close();await D(20)}await Promise.race([e.flush().catch(x=>{loi=x.message}),D(5000)]);try{e.close()}catch{}return codec.slice(5)+" "+w+"x"+h+": "+k+loi};
 const ghiMR=async()=>{const m=["video/mp4;codecs=avc1,mp4a.40.2","video/mp4"].find(x=>MediaRecorder.isTypeSupported(x)),r=new MediaRecorder(c.captureStream(30),{mimeType:m});let n=0;r.ondataavailable=e=>{n+=e.data.size};r.start(1000);await D(3000);await Promise.race([new Promise(o=>{r.onstop=o;r.stop()}),D(8000)]);return m+": "+n+" byte"};

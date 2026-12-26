@@ -89,7 +89,7 @@ final class Gio {
             hoiLuc = n;
         }
         MANG.execute(() -> {
-            if (ntp(c, "time.android.com") || ntp(c, "time.cloudflare.com") || http(c)) xong.run();
+            if (ntp(c, "time.android.com") || ntp(c, "time.cloudflare.com") || http(c, "https://www.cloudflare.com/cdn-cgi/trace") || http(c, "https://api.github.com/")) xong.run();
         });
     }
 
@@ -121,11 +121,12 @@ final class Gio {
         }
     }
 
-    /** Mạng chặn cổng giờ thì lấy giờ trong phần đầu trả lời của GitHub, nơi app vẫn hỏi bản mới. Sai số khoảng một giây. */
-    private static boolean http(Context c) {
+    /** Mạng chặn cổng giờ thì lấy giờ trong phần đầu trả lời của trang web. Sai số khoảng một giây.
+     *  Thêm số ngẫu nhiên và bỏ câu trả lời có Age, vì trang được lưu đệm sẽ mang giờ cũ. */
+    private static boolean http(Context c, String trang) {
         HttpURLConnection h = null;
         try {
-            h = (HttpURLConnection) new URL("https://api.github.com/").openConnection();
+            h = (HttpURLConnection) new URL(trang + "?" + new SecureRandom().nextInt(1 << 30)).openConnection();
             h.setRequestMethod("HEAD");
             h.setConnectTimeout(5000);
             h.setReadTimeout(5000);
@@ -133,6 +134,7 @@ final class Gio {
             long t0 = SystemClock.elapsedRealtime();
             h.getResponseCode();
             if (SystemClock.elapsedRealtime() - t0 > 4000) return false; // trả lời quá muộn thì giờ không còn đúng
+            if (h.getHeaderFieldInt("Age", 0) > 0) return false;
             long u = h.getHeaderFieldDate("Date", 0);
             if (u < TOI_THIEU) return false;
             dat(c, u + 500, SystemClock.elapsedRealtime(), true);
