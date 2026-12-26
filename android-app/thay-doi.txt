@@ -1,5 +1,5 @@
-- Trang chủ mới: mở app là thấy mọi chức năng để chọn, chia theo nhóm, có ô tìm kiếm (gõ không dấu cũng được).
-- Camera chỉ bật khi chọn chụp hoặc quét. Muốn vào thẳng camera như trước: Cài đặt > Mở thẳng camera khi vào ứng dụng.
-- Chọn mẫu Công việc, Chấm công, Trước / Sau, Một dòng ngay từ trang chủ. Xem nhanh ảnh gần đây.
-- Màn hình chụp gọn hơn, có nút Trang chủ.
-- Sửa lỗi chữ trôi đè lên thanh trạng thái khi cuộn, và nhãn nút dính vào nhau.
+- Giao diện gọn và thống nhất hơn: trang chủ, Cài đặt chia thành từng nhóm rõ ràng.
+- Nút trong Album, xem ảnh, báo cáo có biểu tượng, xếp đều một hàng. Nút Xóa có màu riêng.
+- Bật, tắt tùy chọn bằng công tắc lớn. Vùng chạm rộng hơn, bấm có phản hồi.
+- Hiển thị tốt hơn khi điện thoại đặt cỡ chữ lớn.
+- Báo cáo PDF: nút Tạo PDF luôn ở cuối màn hình, chưa chọn ảnh thì được nhắc.
