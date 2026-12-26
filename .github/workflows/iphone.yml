@@ -15,7 +15,7 @@ env:
 
 jobs:
   iphone:
-    strategy: { fail-fast: false, matrix: { may: [macos-26-intel, macos-15-intel] } }
+    strategy: { fail-fast: false, matrix: { may: [macos-15-intel, macos-26-intel] } }
     runs-on: ${{ matrix.may }}   # máy arm64 của GitHub hay hết chỗ
     timeout-minutes: 75
     defaults: { run: { shell: bash, working-directory: ios-app } }   # shell: bash để lỗi giữa đường ống không bị bỏ qua

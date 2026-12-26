@@ -7,7 +7,7 @@ import CryptoKit
 import Network
 import Photos
 
-@objc(KhungChinh)
+
 class KhungChinh: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(GhiDauPlugin())

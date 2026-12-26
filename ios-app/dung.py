@@ -21,7 +21,8 @@ if THU: shutil.copy(H / "thu.js", W / "thu.js")
 shutil.rmtree(H / "ios", ignore_errors=True)
 run("npx", "cap", "add", "ios")
 d = A / "AppDelegate.swift"; d.write_text(d.read_text(encoding="utf-8") + (H / "GhiDau.swift").read_text(encoding="utf-8"), encoding="utf-8")
-thay(A / "Base.lproj/Main.storyboard", 'customClass="CAPBridgeViewController" customModule="Capacitor"', 'customClass="KhungChinh" customModule="App" customModuleProvider="target"')
+# Capacitor 8 tạo màn hình chính trong SceneDelegate, không lấy từ storyboard
+thay(A / "SceneDelegate.swift", "rootViewController = CAPBridgeViewController()", "rootViewController = KhungChinh()")
 
 p = A / "Info.plist"; x = plistlib.loads(p.read_bytes())
 doc = ["UIInterfaceOrientationPortrait"]
