@@ -1,0 +1,10 @@
+name: Dò máy macOS
+on: { push: { branches: [do-may] } }
+permissions: { contents: read }
+jobs:
+  may:
+    strategy: { fail-fast: false, matrix: { m: [macos-26, macos-15, macos-14, macos-15-intel, macos-26-intel] } }
+    runs-on: ${{ matrix.m }}
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers; uname -m; ls -d /Applications/Xcode*; xcodebuild -version; xcrun simctl list runtimes | grep iOS
