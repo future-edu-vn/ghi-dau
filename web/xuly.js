@@ -4,7 +4,7 @@ const nen=typeof WorkerGlobalScope!=="undefined";
 const mk=(w,h)=>{w=Math.max(1,Math.round(w));h=Math.max(1,Math.round(h));if(nen)return new OffscreenCanvas(w,h);const c=document.createElement("canvas");c.width=w;c.height=h;return c};
 const jpg=(c,q=.88)=>c.convertToBlob?c.convertToBlob({type:"image/jpeg",quality:q}):new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error("jpeg")),"image/jpeg",q));
 /* ---------- Tìm mép giấy ---------- */
-function findQuad(im){const k=220/Math.max(im.width,im.height),W=Math.round(im.width*k),H=Math.round(im.height*k),c=mk(W,H),x=c.getContext("2d",{willReadFrequently:true});x.imageSmoothingQuality="high";x.filter="blur(1.2px)";x.drawImage(im,0,0,W,H);const d=x.getImageData(0,0,W,H).data;
+function findQuad(im){const k=220/Math.max(im.width,im.height),W=Math.round(im.width*k),H=Math.round(im.height*k),c=mk(W,H),x=c.getContext("2d",{willReadFrequently:true});x.imageSmoothingQuality="high";if("filter"in x){x.filter="blur(1.2px)";x.drawImage(im,0,0,W,H)}else{const b=mk(W/2,H/2),y=b.getContext("2d");y.imageSmoothingQuality="high";y.drawImage(im,0,0,b.width,b.height);x.drawImage(b,0,0,W,H)}const d=x.getImageData(0,0,W,H).data;
   // Biên lấy theo kênh màu thay đổi mạnh nhất, để giấy trắng trên nền sáng màu vẫn thấy được
   const G=new Float32Array(W*H),A=new Float32Array(W*H);
   for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){let bg=0,bx=0,by=0;for(let q=0;q<3;q++){const p=(a,b)=>d[((j+b)*W+i+a)*4+q],gx=p(1,-1)+2*p(1,0)+p(1,1)-p(-1,-1)-2*p(-1,0)-p(-1,1),gy=p(-1,1)+2*p(0,1)+p(1,1)-p(-1,-1)-2*p(0,-1)-p(1,-1),g=Math.hypot(gx,gy);if(g>bg){bg=g;bx=gx;by=gy}}G[j*W+i]=bg;A[j*W+i]=Math.atan2(by,bx)}

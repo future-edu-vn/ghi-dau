@@ -10,3 +10,8 @@ android-app/www/
 android-app/android/
 android-app/package-lock.json
 __pycache__/
+ios-app/www/
+ios-app/ios/
+ios-app/package-lock.json
+*.ipa
+anh-ios/

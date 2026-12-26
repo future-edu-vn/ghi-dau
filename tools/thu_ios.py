@@ -1,0 +1,42 @@
+"""Cài bản thử vào máy ảo iPhone, chờ kịch bản ios-app/thu.js chạy xong, chụp màn hình, soi tệp đã lưu."""
+import base64, glob, io, json, os, pathlib, subprocess, sys, time
+P = "vn.ghidau.app"; R = pathlib.Path("anh-ios"); R.mkdir(exist_ok=True)
+def sc(*a, kt=False, t=300):
+    r = subprocess.run(["xcrun", "simctl", *a], capture_output=True, text=True, timeout=t)
+    if kt and r.returncode: sys.exit(f"simctl {a}: {r.stderr}")
+    return r.stdout
+ds = json.loads(sc("list", "-j", "devices", "available"))["devices"]
+may = [(k.split("iOS-")[-1], d) for k, l in ds.items() if "iOS" in k for d in l if d["name"].startswith("iPhone")]
+may.sort(key=lambda x: [int(y) for y in x[0].split("-")]); ban = may[-1][0]; m = next(d for k, d in may if k == ban); U = m["udid"]
+print("Máy ảo:", m["name"], "iOS", ban.replace("-", "."), flush=True)
+sc("boot", U); sc("bootstatus", U, "-b", t=600)
+sc("status_bar", U, "override", "--time", "09:41", "--batteryState", "charged", "--batteryLevel", "100")
+sc("install", U, sys.argv[1], kt=True)
+for q in ("photos", "photos-add", "location", "microphone"): print(q, sc("privacy", U, "grant", q, P).strip())
+sc("location", U, "set", "21.533889,107.984722"); sc("spawn", U, "defaults", "write", "-g", "AppleLanguages", "-array", "vi")
+sc("launch", U, P, "-AppleLanguages", "(vi)", "-AppleLocale", "vi_VN", kt=True)
+kho = pathlib.Path(sc("get_app_container", U, P, "data", kt=True).strip()); f = kho / "Library/Caches/ghidau/thu"; da = 0; het = time.time() + 900; anh = []
+while time.time() < het:
+    l = f.read_text(errors="replace").splitlines() if f.exists() else []
+    for x in l[da:]:
+        print(x, flush=True)
+        if x.startswith("ANH "): time.sleep(1); o = R / (x[4:] + ".png"); sc("io", U, "screenshot", str(o)); anh.append(o)
+    da = max(da, len(l))
+    if "XONG" in l: break
+    time.sleep(.4)
+else:
+    sc("io", U, "screenshot", str(R / "het-gio.png")); anh.append(R / "het-gio.png"); print("HỎNG không chạy hết kịch bản")
+    print(subprocess.run(["xcrun", "simctl", "spawn", U, "log", "show", "--last", "5m", "--predicate", 'process == "App"', "--style", "compact"], capture_output=True, text=True).stdout[-6000:])
+l = f.read_text(errors="replace").splitlines() if f.exists() else []
+print("Tệp đã lưu:", [str(x.relative_to(kho / "Documents")) for x in (kho / "Documents").rglob("*") if x.is_file()])
+goc = pathlib.Path(os.path.expanduser(f"~/Library/Developer/CoreSimulator/Devices/{U}/data/Media/DCIM"))
+for x in sorted(goc.rglob("*.*")):
+    if x.suffix.lower() in (".mp4", ".mov"): print(x.name, x.stat().st_size, subprocess.run(["avmediainfo", str(x), "--brief"], capture_output=True, text=True).stdout.replace("\n", " ; ")[:900])
+from PIL import Image
+if anh:
+    h = 620; ims = [Image.open(a).convert("RGB") for a in anh]; ims = [i.resize((i.width * h // i.height, h)) for i in ims]; c = Image.new("RGB", (sum(i.width + 10 for i in ims), h)); w = 0
+    for i in ims: c.paste(i, (w, 0)); w += i.width + 10
+    b = io.BytesIO(); c.save(b, "JPEG", quality=62); s = base64.b64encode(b.getvalue()).decode()
+    for i in range(0, len(s), 4000): print("ANHNHO " + s[i:i + 4000])
+hong = [x for x in l if x.startswith(("HỎNG", "LỖI TRANG"))] + ([] if "XONG" in l else ["chưa xong"])
+print("KẾT QUẢ:", "ĐẠT HẾT" if not hong else f"HỎNG {len(hong)}"); sys.exit(1 if hong else 0)

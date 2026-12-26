@@ -1,0 +1,8 @@
+{
+  "name": "ghi-dau-ios",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Đóng gói Ghi Dấu cho iPhone, iPad (Capacitor)",
+  "dependencies": { "@capacitor/core": "8.7.2", "@capacitor/ios": "8.7.2" },
+  "devDependencies": { "@capacitor/cli": "8.7.2" }
+}

@@ -1,11 +1,12 @@
-/* Cầu nối với phần Android. Trên trình duyệt thường thì window.NAT là null và app chạy như trang web. */
+/* Cầu nối với phần Android và iPhone. Trên trình duyệt thường thì window.NAT là null và app chạy như trang web. */
 {
 const C=window.Capacitor,on=!!C?.isNativePlatform?.(),call=(m,a={})=>C.nativePromise("GhiDau",m,a);
-let n=0;
+const ios=on&&C.getPlatform?.()==="ios";let n=0;
 /* Gửi tệp sang Android từng phần, gối đầu 3 phần để không chờ từng lượt mà vẫn không tràn bộ nhớ.
    Mỗi phần chia hết cho 3 byte để ghép đúng. Phần Android ghi lần lượt theo thứ tự nhận */
 async function send(blob){const id=`f${Date.now()}_${n++}`,S=786432,ds=[];let loi=null;for(let o=0;o<blob.size||!o;o+=S){const u=await new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(blob.slice(o,o+S))});if(loi)break;ds.push(call("write",{id,data:u.slice(u.indexOf(",")+1)}).catch(e=>{loi=e}));if(ds.length>2)await ds.shift()}await Promise.all(ds);if(loi)throw loi;return id}
 window.NAT=on?{
+  ios,
   info:window.APK_INFO||{build:0,channel:"apk"},
   save:async(b,name,folder,replace)=>(await call("save",{id:await send(b),name,mime:b.type||"application/octet-stream",folder,replace:replace||""})).uri,
   share:async(b,name)=>call("share",{id:await send(b),name,mime:b.type||"application/octet-stream"}),
@@ -14,7 +15,8 @@ window.NAT=on?{
   ,shareN:async ps=>{const ds=[];for(const p of ps)ds.push(p.v?{uri:p.uri,name:p.name}:{id:await send(p.blob),name:p.name});return call("shareN",{ds:JSON.stringify(ds)})},
   /* Video: ghi từng khúc vào đúng chỗ trong tệp tạm, băm, rồi đưa vào thư viện */
   ghi:async(id,u,pos)=>call("write",{id,pos,data:await new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result.slice(r.result.indexOf(",")+1));r.onerror=no;r.readAsDataURL(new Blob([u]))})}),
-  bam:id=>call("bam",{id}),gui1:b=>send(b),luu1:async(id,name,mime,folder)=>(await call("save",{id,name,mime,folder,replace:""})).uri,nguon:u=>C.convertFileSrc(u),sang:on=>call("sang",{on}),am:a=>call("am",a),
+  bam:id=>call("bam",{id}),gui1:b=>send(b),luu1:async(id,name,mime,folder)=>(await call("save",{id,name,mime,folder,replace:""})).uri,/* iPhone không cho trang web đọc thẳng thư viện: nhờ phần máy chép ra tệp tạm trước */
+  nguon:u=>ios?call("mo",{uri:u}).then(r=>C.convertFileSrc(r.duong)):C.convertFileSrc(u),sang:on=>call("sang",{on}),am:a=>call("am",a),
   ky:du=>call("ky",{du}),gio:()=>call("gio"),batVT:hoi=>call("batVT",{hoi:!!hoi}),
   loi:()=>call("loi")
 }:null;
@@ -33,7 +35,7 @@ if(on){
     const a=doc(KHO,[]).filter(x=>Date.now()-x.t<12096e5);if(a.length>=20||a.some(x=>x.fingerprint===ma))return;a.push({t:Date.now(),type,where,fingerprint:ma,detail});ghi(KHO,a)};
   const N=window.NAT;N.dongY=v=>{if(v===undefined)return doc(DY,"");ghi(DY,v?"co":"khong");if(!v)ghi(KHO,[]);else N.gui()};N.coLoi=()=>doc(KHO,[]).length;
   N.bao=(type,where,e)=>{if(!(e instanceof Error)||BO.includes(e.name)||/Chưa được cấp quyền/.test(e.message))return;luu(type,where,sach(`${e.name}: ${e.message}\n${(e.stack||"").split("\n").filter(l=>/^\s*at |@/.test(l)).slice(0,20).join("\n")}`)).catch(()=>{})};
-  let dang=false;N.gui=async()=>{if(dang||doc(DY,"")!=="co"||!navigator.onLine)return;dang=true;try{for(const x of doc(KHO,[])){const r=await fetch(URL_LOG,{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({app:"ghidau",version:`1.0.${N.info.build}`,os:`${may.os}, WebView ${(navigator.userAgent.match(/Chrome\/(\d+)/)||[])[1]||"?"}`,device:may.may,type:x.type,where:x.where,fingerprint:x.fingerprint,detail:x.detail})});
+  let dang=false;N.gui=async()=>{if(dang||doc(DY,"")!=="co"||!navigator.onLine)return;dang=true;try{for(const x of doc(KHO,[])){const r=await fetch(URL_LOG,{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({app:"ghidau",version:`1.0.${N.info.build}`,os:`${may.os}, WebView ${(navigator.userAgent.match(/(?:Chrome|AppleWebKit)\/(\d+)/)||[])[1]||"?"}`,device:may.may,type:x.type,where:x.where,fingerprint:x.fingerprint,detail:x.detail})});
       /* Chỉ xóa khi máy chủ đã nhận thật */
       if(!r.ok||(await r.text()).trim()!=="ok")break;ghi(KHO,doc(KHO,[]).filter(y=>y.t!==x.t))}}catch{}dang=false};
   addEventListener("error",e=>N.bao("crash","js",e.error));addEventListener("unhandledrejection",e=>N.bao("crash","promise",e.reason));
