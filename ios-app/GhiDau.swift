@@ -325,6 +325,7 @@ class GhiDauPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
 
     @objc func batVT(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
+            self.gocCu = -1 // hướng báo trước khi trang tải xong thì bị mất, báo lại
             self.choVT.append(call)
             if self.vt.authorizationStatus == .notDetermined { self.vt.requestWhenInUseAuthorization() } else { self.sauVT() }
         }

@@ -33,7 +33,7 @@ else:
     sc("io", U, "screenshot", str(R / "het-gio.png")); anh.append(R / "het-gio.png"); print("HỎNG không chạy hết kịch bản")
     print("Trong kho tạm:", [str(x) for x in (kho / "Library/Caches").rglob("*")][:30])
     print("\n".join(y[:400] for y in (R / "nhat-ky.txt").read_text(errors="replace").splitlines()[:120]))
-print("Giờ máy chủ:", subprocess.run(["sntp", "-t", "5", "time.apple.com"], capture_output=True, text=True).stdout.strip()[-200:])
+print("Giờ máy chủ:", subprocess.run(["sntp", "time.apple.com"], capture_output=True, text=True).stdout.strip().splitlines()[-1:])
 nk.flush(); dg = [y[:200] for y in (R / "nhat-ky.txt").read_text(errors="replace").splitlines()]
 print("Lệnh gọi:", " ".join(y.split("GhiDau ")[1].split()[0] for y in dg if "To Native" in y and "GhiDau " in y and " gio " not in y)[-1500:])
 print("\n".join(y for y in dg if "rror" in y or "warn" in y or "fail" in y)[-3000:])
