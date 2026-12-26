@@ -47,4 +47,5 @@ src = Image.open(G / "icon-512.png").convert("RGBA"); bt = Image.new("RGB", (102
 bt.save(A / "Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png")
 for f in (A / "Assets.xcassets/Splash.imageset").glob("*.png"):
     c = Image.new("RGB", (2732, 2732), "#241212"); l = src.resize((480, 480), Image.LANCZOS); c.paste(l, (1126, 1126), l); c.save(f)
+if THU: thay(A / "capacitor.config.json", '"loggingBehavior": "none"', '"loggingBehavior": "debug"')
 print("Đã dựng dự án iPhone", B, "bản thử" if THU else "")

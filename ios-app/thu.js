@@ -2,7 +2,7 @@
    Kết quả ghi vào Caches/ghidau/thu để máy chủ thử đọc; dòng "ANH ten" báo máy chủ chụp màn hình. */
 (()=>{
 const ds=[],E=i=>document.getElementById(i),D=t=>new Promise(r=>setTimeout(r,t));
-const ghi=async d=>{ds.push(d);const u=new TextEncoder().encode(ds.join("\n")+"\n");await NAT.ghi("thu",u,0).catch(()=>{})};
+const ghi=async d=>{ds.push(d);console.log("THU "+d);const u=new TextEncoder().encode(ds.join("\n")+"\n");await NAT.ghi("thu",u,0).catch(()=>{})};
 const C=async(f,ten,ms=20000)=>{const t=Date.now()+ms;while(Date.now()<t){const v=await f();if(v)return v;await D(150)}throw new Error("Hết giờ: "+ten)};
 const X=()=>document.querySelectorAll("dialog[open]").forEach(d=>d.close());
 const anh=async t=>{await ghi("ANH "+t);await D(3500)};
@@ -17,7 +17,7 @@ if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=async o=>{if(o.vid
 if(!localStorage.getItem("ghidau.huongdan"))localStorage.setItem("ghidau.huongdan","1");
 const kiem=async uri=>{const u=await NAT.nguon(uri),b=await(await fetch(u)).blob(),k=await XT.kiem(new File([b],"x"));return[b.size,k.kq,(k.w||[]).join("+")]};
 const chup=async()=>{const n=GD.mem().length;E("shot").click();await C(()=>GD.mem().length>n,"ảnh vào Album");const p=GD.mem()[0];await C(()=>GD.mem()[0].uri,"lưu vào Ảnh",30000);return p};
-addEventListener("load",async()=>{await D(3000);
+addEventListener("load",async()=>{await ghi("BẮT ĐẦU "+Object.keys(window.Capacitor?.Plugins||{})+" "+!!window.NAT);await D(3000);
   await ghi("MÁY "+JSON.stringify(await NAT.loi())+" | "+JSON.stringify({webcodecs:typeof VideoEncoder,tieng:typeof MediaStreamTrackProcessor,recorder:typeof MediaRecorder,offscreen:typeof OffscreenCanvas,loc:"filter"in CanvasRenderingContext2D.prototype,popover:!!HTMLElement.prototype.showPopover,chup:typeof ImageCapture}));
   await buoc("trang chủ khi mở app",()=>{if(E("home").hidden||GD.x.stream)throw new Error("không ở trang chủ");return document.querySelectorAll(".hg button").length+" chức năng"});
   await buoc("vị trí, địa chỉ",async()=>{await C(()=>GD.luc().gps,"vị trí",30000);await C(()=>GD.luc().dc,"địa chỉ",20000).catch(()=>{});const l=GD.luc();return l.gps.lat.toFixed(4)+", "+l.gps.lon.toFixed(4)+" | "+(l.dc||"KHÔNG CÓ ĐỊA CHỈ")+" | "+l.z});

@@ -14,9 +14,9 @@ sc("status_bar", U, "override", "--time", "09:41", "--batteryState", "charged", 
 sc("install", U, sys.argv[1], kt=True)
 for q in ("photos", "photos-add", "location", "microphone"): print(q, sc("privacy", U, "grant", q, P).strip())
 sc("location", U, "set", "21.533889,107.984722"); sc("spawn", U, "defaults", "write", "-g", "AppleLanguages", "-array", "vi")
-sc("launch", U, P, "-AppleLanguages", "(vi)", "-AppleLocale", "vi_VN", kt=True)
-kho = pathlib.Path(sc("get_app_container", U, P, "data", kt=True).strip()); f = kho / "Library/Caches/ghidau/thu"; da = 0; het = time.time() + 900; anh = []
-while time.time() < het:
+nk = open(R / "nhat-ky.txt", "w"); subprocess.Popen(["xcrun", "simctl", "launch", "--console-pty", U, P, "-AppleLanguages", "(vi)", "-AppleLocale", "vi_VN"], stdout=nk, stderr=nk, stdin=subprocess.DEVNULL)
+kho = pathlib.Path(sc("get_app_container", U, P, "data", kt=True).strip()); f = kho / "Library/Caches/ghidau/thu"; da = 0; t0 = time.time(); anh = []
+while time.time() - t0 < (1200 if f.exists() else 300):
     l = f.read_text(errors="replace").splitlines() if f.exists() else []
     for x in l[da:]:
         print(x, flush=True)
@@ -26,7 +26,8 @@ while time.time() < het:
     time.sleep(.4)
 else:
     sc("io", U, "screenshot", str(R / "het-gio.png")); anh.append(R / "het-gio.png"); print("HỎNG không chạy hết kịch bản")
-    print(subprocess.run(["xcrun", "simctl", "spawn", U, "log", "show", "--last", "5m", "--predicate", 'process == "App"', "--style", "compact"], capture_output=True, text=True).stdout[-6000:])
+    print("Trong kho tạm:", [str(x) for x in (kho / "Library/Caches").rglob("*")][:30])
+    print("\n".join(y[:400] for y in (R / "nhat-ky.txt").read_text(errors="replace").splitlines()[:120]))
 l = f.read_text(errors="replace").splitlines() if f.exists() else []
 print("Tệp đã lưu:", [str(x.relative_to(kho / "Documents")) for x in (kho / "Documents").rglob("*") if x.is_file()])
 goc = pathlib.Path(os.path.expanduser(f"~/Library/Developer/CoreSimulator/Devices/{U}/data/Media/DCIM"))
