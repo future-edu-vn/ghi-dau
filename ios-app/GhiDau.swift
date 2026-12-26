@@ -415,7 +415,7 @@ enum Gio {
         if can { hoiLuc = n }
         khoa.unlock()
         if !can { return }
-        mang.async { if ntp("time.apple.com") || ntp("time.cloudflare.com") || http("https://www.cloudflare.com/cdn-cgi/trace") || http("https://api.github.com/") { xong() } }
+        mang.async { if ntp("time.apple.com") || ntp("time.cloudflare.com") || http("https://www.cloudflare.com/cdn-cgi/trace") || http("https://www.google.com/generate_204") { xong() } }
     }
 
     private static func ntp(_ may: String) -> Bool {
@@ -447,9 +447,9 @@ enum Gio {
     }
 
     /// Mạng chặn cổng giờ thì lấy giờ trong phần đầu trả lời của trang web. Sai số khoảng một giây.
-    /// Thêm số ngẫu nhiên và bỏ câu trả lời có Age, vì trang được lưu đệm sẽ mang giờ cũ.
+    /// Chỉ dùng trang không lưu đệm: api.github.com từng trả giờ chậm 10 giây.
     private static func http(_ trang: String) -> Bool {
-        var y = URLRequest(url: URL(string: trang + "?" + String(UInt32.random(in: 0...UInt32.max)))!, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: 5)
+        var y = URLRequest(url: URL(string: trang)!, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: 5)
         y.httpMethod = "HEAD"
         let cho = DispatchSemaphore(value: 0)
         var ok = false

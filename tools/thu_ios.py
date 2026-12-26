@@ -34,10 +34,13 @@ else:
     print("Trong kho tạm:", [str(x) for x in (kho / "Library/Caches").rglob("*")][:30])
     print("\n".join(y[:400] for y in (R / "nhat-ky.txt").read_text(errors="replace").splitlines()[:120]))
 # Đối chiếu giờ của app: đồng hồ máy thử lệch bao nhiêu so với máy chủ giờ, đo ngay sau khi app đo
-import email.utils, random, urllib.request
-for h in ("https://www.cloudflare.com/cdn-cgi/trace", "https://api.github.com/", "https://registry.npmjs.org/"):
+import email.utils, urllib.error, urllib.request
+for h in ("https://www.cloudflare.com/cdn-cgi/trace", "https://www.google.com/generate_204", "https://registry.npmjs.org/"):
     try:
-        a = time.time(); r = urllib.request.urlopen(urllib.request.Request(f"{h}?{random.random()}", method="HEAD", headers={"User-Agent": "GhiDau-thu"}), timeout=10); b = time.time()
+        a = time.time(); 
+        try: r = urllib.request.urlopen(urllib.request.Request(h, method="HEAD", headers={"User-Agent": "GhiDau-thu"}), timeout=10)
+        except urllib.error.HTTPError as e: r = e
+        b = time.time()
         print(f"Giờ {h} so với máy thử: {email.utils.parsedate_to_datetime(r.headers['Date']).timestamp() + .5 - (a + b) / 2:.1f} giây, đi về {b - a:.1f}, Age {r.headers.get('Age')}")
     except Exception as e: print("Giờ", h, e)
 nk.flush(); dg = [y[:200] for y in (R / "nhat-ky.txt").read_text(errors="replace").splitlines()]

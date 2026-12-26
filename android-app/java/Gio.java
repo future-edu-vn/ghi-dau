@@ -89,7 +89,7 @@ final class Gio {
             hoiLuc = n;
         }
         MANG.execute(() -> {
-            if (ntp(c, "time.android.com") || ntp(c, "time.cloudflare.com") || http(c, "https://www.cloudflare.com/cdn-cgi/trace") || http(c, "https://api.github.com/")) xong.run();
+            if (ntp(c, "time.android.com") || ntp(c, "time.cloudflare.com") || http(c, "https://www.cloudflare.com/cdn-cgi/trace") || http(c, "https://www.google.com/generate_204")) xong.run();
         });
     }
 
@@ -122,11 +122,11 @@ final class Gio {
     }
 
     /** Mạng chặn cổng giờ thì lấy giờ trong phần đầu trả lời của trang web. Sai số khoảng một giây.
-     *  Thêm số ngẫu nhiên và bỏ câu trả lời có Age, vì trang được lưu đệm sẽ mang giờ cũ. */
+     *  Chỉ dùng trang không lưu đệm: api.github.com từng trả giờ chậm 10 giây. */
     private static boolean http(Context c, String trang) {
         HttpURLConnection h = null;
         try {
-            h = (HttpURLConnection) new URL(trang + "?" + new SecureRandom().nextInt(1 << 30)).openConnection();
+            h = (HttpURLConnection) new URL(trang).openConnection();
             h.setRequestMethod("HEAD");
             h.setConnectTimeout(5000);
             h.setReadTimeout(5000);

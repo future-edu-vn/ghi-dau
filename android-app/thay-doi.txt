@@ -1,2 +1,2 @@
 - Có bản thử nghiệm cho iPhone, iPad (iOS 16.4 trở lên), cài bằng máy tính. Hướng dẫn có hình tại dangngocson.com/ung-dung/ghi-dau.
-- Android: chỉnh lại phần bên trong để dùng chung mã với bản iPhone, cách dùng không đổi.
+- Sửa lỗi giờ trên ảnh có thể chậm vài giây đến một phút khi mạng chặn máy chủ giờ.
