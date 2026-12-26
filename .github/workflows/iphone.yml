@@ -1,0 +1,40 @@
+name: Ghi Dấu iPhone
+# Thử trên máy ảo iPhone rồi đóng gói tệp .ipa chưa ký. Người dùng ký bằng Apple ID của mình khi cài, nên không cần khóa nào.
+# apk.yml gọi quy trình này mỗi lần đẩy mã. Nhánh iphone-thu để thử riêng phần iPhone.
+on:
+  workflow_call:
+  push:
+    branches: [iphone-thu]
+
+permissions:
+  contents: read
+
+env:
+  BUILD: ${{ github.run_number }}
+
+jobs:
+  iphone:
+    runs-on: macos-26-intel   # máy arm64 của GitHub hay hết chỗ
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build bản thử và tệp IPA
+        run: |
+          xcodebuild -version
+          python3 -m venv /tmp/v && /tmp/v/bin/pip install --quiet pillow
+          cd ios-app && npm install --no-audit --no-fund
+          THU=1 /tmp/v/bin/python dung.py
+          Q="-project ios/App/App.xcodeproj -scheme App CODE_SIGNING_ALLOWED=NO -quiet"
+          xcodebuild $Q -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/thu build
+          /tmp/v/bin/python dung.py
+          xcodebuild $Q -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/that build
+          mkdir -p /tmp/goi/Payload && cp -R /tmp/that/Build/Products/Release-iphoneos/App.app /tmp/goi/Payload/
+          cd /tmp/goi && zip -qry "$GITHUB_WORKSPACE/GhiDau-1.0.$BUILD.ipa" Payload && ls -la "$GITHUB_WORKSPACE"/*.ipa && plutil -p Payload/App.app/Info.plist | grep -i "version\|identifier\|MinimumOS"
+      - name: Bấm thử trên máy ảo iPhone
+        timeout-minutes: 35
+        run: /tmp/v/bin/python -u tools/thu_ios.py /tmp/thu/Build/Products/Debug-iphonesimulator/App.app
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: ban-iphone, path: "GhiDau-*.ipa", if-no-files-found: error }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with: { name: anh-thu-ios, path: anh-ios/ }

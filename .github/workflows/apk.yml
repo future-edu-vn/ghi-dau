@@ -57,32 +57,9 @@ jobs:
         if: always()
         with: { name: "anh-thu-${{ matrix.luot }}", path: anh/ }
 
-  # iPhone: thử trên máy ảo rồi đóng gói tệp .ipa chưa ký. Người dùng ký bằng Apple ID của mình khi cài, nên không cần khóa nào
+  # iPhone: build, thử, đóng gói .ipa. Xem iphone.yml
   thu-ios:
-    runs-on: macos-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Build bản thử và tệp IPA
-        run: |
-          xcodebuild -version
-          python3 -m venv /tmp/v && /tmp/v/bin/pip install --quiet pillow
-          cd ios-app && npm install --no-audit --no-fund
-          THU=1 /tmp/v/bin/python dung.py
-          Q="-project ios/App/App.xcodeproj -scheme App CODE_SIGNING_ALLOWED=NO -quiet"
-          xcodebuild $Q -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/thu build
-          /tmp/v/bin/python dung.py
-          xcodebuild $Q -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/that build
-          mkdir -p /tmp/goi/Payload && cp -R /tmp/that/Build/Products/Release-iphoneos/App.app /tmp/goi/Payload/
-          cd /tmp/goi && zip -qry "$GITHUB_WORKSPACE/GhiDau-1.0.$BUILD.ipa" Payload && ls -la "$GITHUB_WORKSPACE"/*.ipa && plutil -p Payload/App.app/Info.plist | grep -i "version\|identifier\|MinimumOS"
-      - name: Bấm thử trên máy ảo iPhone
-        timeout-minutes: 30
-        run: /tmp/v/bin/python -u tools/thu_ios.py /tmp/thu/Build/Products/Debug-iphonesimulator/App.app
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with: { name: ban-iphone, path: "GhiDau-*.ipa", if-no-files-found: error }
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: always()
-        with: { name: anh-thu-ios, path: anh-ios/ }
+    uses: ./.github/workflows/iphone.yml
 
   # Đi hết đường phát hành bằng khóa tạm dùng một lần, không đăng gì
   thu-ky:
