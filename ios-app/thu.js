@@ -15,7 +15,8 @@ ve();setInterval(ve,33);let ac;
 /* Máy ảo có camera giả của Apple nhưng toàn màu xám. Từ bài bộ lọc trở đi dùng cảnh vẽ; micro vẫn là micro giả của Apple */
 const g0=MediaDevices.prototype.getUserMedia,camVe=()=>{MediaDevices.prototype.getUserMedia=async function(o){return o.video?c.captureStream(30):g0.call(this,o)}};
 /* Đo riêng bộ nén H.264 */
-const nen=async lat=>{let k=0,by=0,loi="";const e=new VideoEncoder({output:u=>{k++;by+=u.byteLength},error:x=>{loi=x.message}});e.configure({codec:"avc1.4d0028",width:720,height:960,bitrate:4e6,framerate:30,latencyMode:lat,avc:{format:"avc"}});const t=performance.now();for(let i=0;i<30;i++){const v=new VideoFrame(c,{timestamp:i*33333});e.encode(v,{keyFrame:!i});v.close();await D(20)}const r=await Promise.race([e.flush().then(()=>"flush xong",x=>"flush lỗi "+x.message),D(15000).then(()=>"FLUSH TREO")]);const kq=lat+": "+k+" khung, "+by+" byte, "+r+" "+Math.round(performance.now()-t)+" ms "+loi;try{e.close()}catch{}return kq};
+const nen=async(codec,w,h)=>{let k=0,loi="";const e=new VideoEncoder({output:()=>{k++},error:x=>{loi=x.message}});e.configure({codec,width:w,height:h,bitrate:4e6,framerate:30,latencyMode:"realtime",avc:{format:"avc"}});for(let i=0;i<8;i++){const v=new VideoFrame(c,{timestamp:i*33333});e.encode(v,{keyFrame:!i});v.close();await D(20)}await Promise.race([e.flush().catch(x=>{loi=x.message}),D(5000)]);try{e.close()}catch{}return codec.slice(5)+" "+w+"x"+h+": "+k+loi};
+const ghiMR=async()=>{const m=["video/mp4;codecs=avc1,mp4a.40.2","video/mp4"].find(x=>MediaRecorder.isTypeSupported(x)),r=new MediaRecorder(c.captureStream(30),{mimeType:m});let n=0;r.ondataavailable=e=>{n+=e.data.size};r.start(1000);await D(3000);await Promise.race([new Promise(o=>{r.onstop=o;r.stop()}),D(8000)]);return m+": "+n+" byte"};
 if(!localStorage.getItem("ghidau.huongdan"))localStorage.setItem("ghidau.huongdan","1");
 const kiem=async uri=>{const u=await NAT.nguon(uri),b=await(await fetch(u)).blob(),k=await XT.kiem(new File([b],"x"));return[b.size,k.kq,(k.w||[]).join("+")]};
 const chup=async()=>{const n=GD.mem().length;E("shot").click();await C(()=>GD.mem().length>n,"ảnh vào Album");const p=GD.mem()[0];await C(()=>GD.mem()[0].uri,"lưu vào Ảnh",30000);return p};
@@ -38,7 +39,7 @@ addEventListener("load",async()=>{await ghi("BẮT ĐẦU "+Object.keys(window.C
   await buoc("xem lại video trong app",async()=>{X();E("album").click();E("grid").querySelector("button").click();const v=E("vv");await C(()=>v.videoWidth,"mở video");v.muted=true;await v.play();await D(1500);v.pause();if(v.currentTime<.3)throw new Error("không chạy");return v.currentTime.toFixed(1)});
   await anh("6-video");X();
   await buoc("bảng chia sẻ",async()=>{const p=GD.mem()[0];await NAT.shareN([p]);return"đã mở"});await anh("7-chiase");
-  await buoc("bộ nén H.264",async()=>await nen("quality"));
+  await buoc("bộ nén H.264",async()=>{const r=[];for(const q of["avc1.640028","avc1.4d0028","avc1.42e028","avc1.42001f"])for(const[w,h]of[[320,240],[720,960]])r.push(await nen(q,w,h));r.push(await ghiMR());return r.join(" | ")});
   await buoc("đồng hồ chạy đều",async()=>{const a=await NAT.gio(),p=performance.now();await D(20000);const b=await NAT.gio(),q=performance.now();return"20 giây: chuẩn "+Math.round(b.tin-a.tin)+", máy "+Math.round(b.he-a.he)+", trang "+Math.round(q-p)+" ms; lệch "+Math.round(b.tin-b.he)});
   await ghi("XONG");
 });

@@ -33,7 +33,9 @@ else:
     sc("io", U, "screenshot", str(R / "het-gio.png")); anh.append(R / "het-gio.png"); print("HỎNG không chạy hết kịch bản")
     print("Trong kho tạm:", [str(x) for x in (kho / "Library/Caches").rglob("*")][:30])
     print("\n".join(y[:400] for y in (R / "nhat-ky.txt").read_text(errors="replace").splitlines()[:120]))
-print("Giờ máy chủ:", subprocess.run(["sntp", "time.apple.com"], capture_output=True, text=True).stdout.strip().splitlines()[-1:])
+try:
+    import email.utils, urllib.request; print("Đồng hồ máy thử so với GitHub:", round(email.utils.parsedate_to_datetime(urllib.request.urlopen("https://github.com/robots.txt", timeout=10).headers["Date"]).timestamp() - time.time(), 1), "giây")
+except Exception as e: print("Giờ:", e)
 nk.flush(); dg = [y[:200] for y in (R / "nhat-ky.txt").read_text(errors="replace").splitlines()]
 print("Lệnh gọi:", " ".join(y.split("GhiDau ")[1].split()[0] for y in dg if "To Native" in y and "GhiDau " in y and " gio " not in y)[-1500:])
 print("\n".join(y for y in dg if "rror" in y or "warn" in y or "fail" in y)[-3000:])
@@ -48,6 +50,8 @@ if anh:
     for i in ims: c.paste(i, (w, 0)); w += i.width + 10
     b = io.BytesIO(); c.save(b, "JPEG", quality=62); s = base64.b64encode(b.getvalue()).decode()
     for i in range(0, len(s), 4000): print("ANHNHO " + s[i:i + 4000])
-sys.stdout.flush(); subprocess.run(["xcrun", "simctl", "shutdown", U], capture_output=True, timeout=120)  # để máy GitHub kết thúc gọn
+sys.stdout.flush()
+try: subprocess.run(["xcrun", "simctl", "shutdown", U], capture_output=True, timeout=60)
+except subprocess.TimeoutExpired: subprocess.run(["killall", "-9", "Simulator", "com.apple.CoreSimulator.CoreSimulatorService"], capture_output=True)
 hong = [x for x in l if x.startswith(("HỎNG", "LỖI TRANG"))] + ([] if "XONG" in l else ["chưa xong"])
 print("KẾT QUẢ:", "ĐẠT HẾT" if not hong else f"HỎNG {len(hong)}"); sys.exit(1 if hong else 0)
