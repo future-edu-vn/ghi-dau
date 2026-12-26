@@ -11,30 +11,44 @@ permissions:
 
 env:
   BUILD: ${{ github.run_number }}
+  Q: -project ios/App/App.xcodeproj -scheme App CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO
 
 jobs:
   iphone:
-    runs-on: macos-26-intel   # máy arm64 của GitHub hay hết chỗ
+    strategy: { fail-fast: false, matrix: { may: [macos-26-intel, macos-15-intel] } }
+    runs-on: ${{ matrix.may }}   # máy arm64 của GitHub hay hết chỗ
     timeout-minutes: 75
+    defaults: { run: { working-directory: ios-app } }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Build bản thử và tệp IPA
+      - name: Dựng dự án Xcode
+        timeout-minutes: 6
         run: |
+          [ -d /Applications/Xcode_26.3.app ] && sudo xcode-select -s /Applications/Xcode_26.3.app
           xcodebuild -version
           python3 -m venv /tmp/v && /tmp/v/bin/pip install --quiet pillow
-          cd ios-app && npm install --no-audit --no-fund
+          npm install --no-audit --no-fund
           THU=1 /tmp/v/bin/python dung.py
-          Q="-project ios/App/App.xcodeproj -scheme App CODE_SIGNING_ALLOWED=NO -quiet"
-          xcodebuild $Q -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/thu build
+      - name: Tải thư viện Swift
+        timeout-minutes: 8
+        run: xcodebuild $Q -resolvePackageDependencies -clonedSourcePackagesDirPath /tmp/goi-swift
+      - name: Build bản thử
+        timeout-minutes: 15
+        run: xcodebuild $Q -clonedSourcePackagesDirPath /tmp/goi-swift -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' ARCHS=x86_64 -derivedDataPath /tmp/thu build | grep -v "^ \|^$\|^builtin\|^note"
+      - name: Build bản iPhone, đóng gói IPA
+        timeout-minutes: 15
+        run: |
           /tmp/v/bin/python dung.py
-          xcodebuild $Q -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/that build
+          xcodebuild $Q -clonedSourcePackagesDirPath /tmp/goi-swift -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/that build | grep -v "^ \|^$\|^builtin\|^note"
           mkdir -p /tmp/goi/Payload && cp -R /tmp/that/Build/Products/Release-iphoneos/App.app /tmp/goi/Payload/
           cd /tmp/goi && zip -qry "$GITHUB_WORKSPACE/GhiDau-1.0.$BUILD.ipa" Payload && ls -la "$GITHUB_WORKSPACE"/*.ipa && plutil -p Payload/App.app/Info.plist | grep -i "version\|identifier\|MinimumOS"
       - name: Bấm thử trên máy ảo iPhone
-        timeout-minutes: 35
+        timeout-minutes: 30
+        working-directory: .
         run: /tmp/v/bin/python -u tools/thu_ios.py /tmp/thu/Build/Products/Debug-iphonesimulator/App.app
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: matrix.may == 'macos-26-intel'
         with: { name: ban-iphone, path: "GhiDau-*.ipa", if-no-files-found: error }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
-        with: { name: anh-thu-ios, path: anh-ios/ }
+        with: { name: "anh-thu-ios-${{ matrix.may }}", path: anh-ios/ }
