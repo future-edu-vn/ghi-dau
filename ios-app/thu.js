@@ -43,6 +43,7 @@ addEventListener("load",async()=>{await ghi("BẮT ĐẦU "+Object.keys(window.C
   await anh("6-video");X();
   await buoc("bảng chia sẻ",async()=>{const p=GD.mem()[0];await NAT.shareN([p]);return"đã mở"});await anh("7-chiase");
   await buoc("bộ nén H.264",async()=>{const r=[];for(const q of["avc1.640028","avc1.4d0028","avc1.42e028","avc1.42001f"])for(const[w,h]of[[320,240],[720,960]])r.push(await nen(q,w,h));r.push(await ghiMR());return r.join(" | ")});
+  await buoc("đứng yên vẫn có vị trí",async()=>{let mat=0;for(let i=0;i<50;i++){if(!GD.luc().gps)mat++;await D(3000)}if(mat>8)throw new Error("mất vị trí "+mat+"/50 lần");return"mất "+mat+"/50 lần trong 150 giây"});
   await buoc("đồng hồ chạy đều",async()=>{const a=await NAT.gio(),p=performance.now();await D(20000);const b=await NAT.gio(),q=performance.now();return"20 giây: chuẩn "+Math.round(b.tin-a.tin)+", máy "+Math.round(b.he-a.he)+", trang "+Math.round(q-p)+" ms; lệch "+Math.round(b.tin-b.he)});
   await ghi("XONG");
 });

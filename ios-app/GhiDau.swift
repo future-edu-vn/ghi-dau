@@ -32,7 +32,7 @@ class GhiDauPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
     private let io = DispatchQueue(label: "ghidau.io"), tieng = DispatchQueue(label: "ghidau.tieng"), khoa = DispatchQueue(label: "ghidau.khoa")
     private let nenAm = NenAm()
     private let vt = CLLocationManager(), cam = CMMotionManager(), tra = CLGeocoder()
-    private var muonVT = false, choVT: [CAPPluginCall] = [], gocCu = -1
+    private var lucVT = Date.distantPast, muonVT = false, choVT: [CAPPluginCall] = [], gocCu = -1
 
     override func load() {
         layGio()
@@ -42,6 +42,13 @@ class GhiDauPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
         DispatchQueue.main.async {
             self.vt.delegate = self
             self.vt.desiredAccuracy = kCLLocationAccuracyBest
+            self.vt.pausesLocationUpdatesAutomatically = false
+            // Máy đứng yên thì iOS thôi báo, mà vị trí cũ quá 2 phút không được in lên ảnh. Hỏi lại để có vị trí mới
+            Timer.scheduledTimer(withTimeInterval: 20, repeats: true) { [weak self] _ in
+                guard let self, self.muonVT, UIApplication.shared.applicationState == .active, Date().timeIntervalSince(self.lucVT) > 40 else { return }
+                self.vt.stopUpdatingLocation()
+                self.vt.startUpdatingLocation()
+            }
             self.theoHuong()
         }
         let t = NotificationCenter.default
@@ -349,6 +356,7 @@ class GhiDauPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
         guard let l = ds.last, l.horizontalAccuracy >= 0 else { return }
         let tuoi = max(0, -l.timestamp.timeIntervalSinceNow) * 1000
         if tuoi > 60_000 { return }
+        lucVT = l.timestamp
         var gia = l.sourceInformation?.isSimulatedBySoftware ?? false
         #if targetEnvironment(simulator)
         gia = false
