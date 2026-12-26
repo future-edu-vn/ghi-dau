@@ -18,7 +18,7 @@ jobs:
     strategy: { fail-fast: false, matrix: { may: [macos-26-intel, macos-15-intel] } }
     runs-on: ${{ matrix.may }}   # máy arm64 của GitHub hay hết chỗ
     timeout-minutes: 75
-    defaults: { run: { working-directory: ios-app } }
+    defaults: { run: { shell: bash, working-directory: ios-app } }   # shell: bash để lỗi giữa đường ống không bị bỏ qua
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Dựng dự án Xcode

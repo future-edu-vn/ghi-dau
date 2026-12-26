@@ -540,7 +540,7 @@ final class NenAm {
         var goi: AVAudioPCMBuffer?
         if n > 0, let b = AVAudioPCMBuffer(pcmFormat: vao, frameCapacity: AVAudioFrameCount(n)) {
             b.frameLength = AVAudioFrameCount(n)
-            pcm.withUnsafeBytes { b.int16ChannelData![0].withMemoryRebound(to: UInt8.self, capacity: n * co) { d in _ = memcpy(d, $0.baseAddress!, n * co) } }
+            pcm.withUnsafeBytes { s in b.int16ChannelData![0].withMemoryRebound(to: UInt8.self, capacity: n * co) { d in _ = memcpy(d, s.baseAddress!, n * co) } }
             goi = b
         }
         var ds: [String] = []
