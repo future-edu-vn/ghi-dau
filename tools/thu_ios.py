@@ -33,9 +33,13 @@ else:
     sc("io", U, "screenshot", str(R / "het-gio.png")); anh.append(R / "het-gio.png"); print("HỎNG không chạy hết kịch bản")
     print("Trong kho tạm:", [str(x) for x in (kho / "Library/Caches").rglob("*")][:30])
     print("\n".join(y[:400] for y in (R / "nhat-ky.txt").read_text(errors="replace").splitlines()[:120]))
-try:
-    import email.utils, urllib.request; print("Đồng hồ máy thử so với GitHub:", round(email.utils.parsedate_to_datetime(urllib.request.urlopen("https://github.com/robots.txt", timeout=10).headers["Date"]).timestamp() - time.time(), 1), "giây")
-except Exception as e: print("Giờ:", e)
+# Đối chiếu giờ của app: đồng hồ máy thử lệch bao nhiêu so với máy chủ giờ, đo ngay sau khi app đo
+import socket, struct
+for h in ("time.apple.com", "time.cloudflare.com"):
+    try:
+        k = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); k.settimeout(5); a = time.time(); k.sendto(b"\x23" + bytes(47), (h, 123)); d = k.recv(48); b = time.time(); g, p1 = struct.unpack("!II", d[40:48])
+        print(f"Giờ {h} so với máy thử: {(g - 2208988800 + p1 / 2**32 - (a + b) / 2) * 1000:.0f} ms, đi về {(b - a) * 1000:.0f} ms")
+    except Exception as e: print("Giờ", h, e)
 nk.flush(); dg = [y[:200] for y in (R / "nhat-ky.txt").read_text(errors="replace").splitlines()]
 print("Lệnh gọi:", " ".join(y.split("GhiDau ")[1].split()[0] for y in dg if "To Native" in y and "GhiDau " in y and " gio " not in y)[-1500:])
 print("\n".join(y for y in dg if "rror" in y or "warn" in y or "fail" in y)[-3000:])

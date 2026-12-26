@@ -8,6 +8,7 @@ const X=()=>document.querySelectorAll("dialog[open]").forEach(d=>d.close());
 const anh=async t=>{await ghi("ANH "+t);await D(3500)};
 const buoc=async(ten,f)=>{try{const r=await f();await ghi("ĐẠT  "+ten+" | "+(r??""))}catch(e){await ghi("HỎNG "+ten+" | "+(e?.message||e)+" | "+String(e?.stack||"").slice(0,300).replace(/\n/g," > "))}};
 addEventListener("error",e=>ghi("LỖI TRANG "+e.message+" "+(e.filename||"").split("/").pop()+":"+e.lineno));addEventListener("unhandledrejection",e=>ghi("LỖI TRANG "+(e.reason?.message||e.reason)));
+const w0=console.warn;console.warn=(...a)=>{ghi("CẢNH BÁO "+a.map(e=>e?.message?e.name+": "+e.message+" "+String(e.stack||"").slice(0,300).replace(/\n/g," > "):String(e)).join(" "));w0(...a)};
 /* Camera và micro giả */
 const c=document.createElement("canvas");c.width=1080;c.height=1440;const x=c.getContext("2d");let n=0;
 const ve=()=>{const g=x.createLinearGradient(0,0,0,1440);g.addColorStop(0,"#8fc4de");g.addColorStop(1,"#6d7a55");x.fillStyle=g;x.fillRect(0,0,1080,1440);x.fillStyle="#efcf8e";x.fillRect(180,520,720,560);x.fillStyle="#a9492f";x.beginPath();x.moveTo(120,520);x.lineTo(540,280);x.lineTo(960,520);x.fill();x.fillStyle="#5f7f8c";for(let i=0;i<3;i++)x.fillRect(260+i*210,620,140,150);x.fillStyle="#7a4632";x.fillRect(460,840,160,240);x.fillStyle="#fff";x.beginPath();x.arc(120+(n++*9)%840,180,46,0,7);x.fill()};
